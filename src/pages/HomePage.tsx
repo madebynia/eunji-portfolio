@@ -79,8 +79,8 @@ export function HomePage() {
           </div>
           <div className="reviewer-feature__next">
             <p className="eyebrow">관련 프로젝트</p>
-            <Link to="/projects/nia-work" aria-label="협업 도구 사례 읽기">
-              <strong>Nia Work</strong><span>역할별 AI의 작업과 결과를 한곳에서 확인하는 Windows 앱 · 제작 중</span>
+            <Link to="/projects/nia-world" aria-label="협업 도구 사례 읽기">
+              <strong>Nia World</strong><span>여러 AI 비서의 의견을 모아 확인하는 Android 앱 · 프로토타입</span>
             </Link>
             <Link to="/#ai-highlights" aria-label="공식 수상과 대회 예선 기록 보기">
               <strong>수상과 참가 기록</strong><span>AI 페스티벌 장려상과 카카오 봇 예선 프로젝트</span>

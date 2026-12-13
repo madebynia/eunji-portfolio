@@ -50,7 +50,7 @@ export const portfolio: PortfolioEntry[] = [
     sections: [
       { title: '규칙으로 찾을 수 있는 건 먼저 찾기', body: 'DVS와 DB Spec 사이의 차이처럼 규칙으로 확인할 수 있는 것은 도구가 먼저 찾아 표로 보여줍니다. 문서 수정은 사람이 직접 합니다.' },
       { title: '가리고 되돌리는 익명화', body: '과제명, 약물명, 사람 이름 같은 값을 자동으로 가렸다가 결과를 받은 뒤 원래 값으로 되돌리는 익명화 기능을 Rust로 만들었습니다. 기능 검증은 가상 문서로 합니다.' },
-      { title: '지금은 Nia Work 안으로', body: 'DM Tool의 화면과 기능은 Nia Work의 “DM 도구”로 옮겨, 앞으로는 한곳에서 관리합니다.' },
+      { title: '검토와 수정은 구분', body: '비교 결과는 검토 자료로 사용하고, 원본이나 사내 양식을 자동으로 변경하지 않습니다.' },
     ],
     note: '현재 제작 중인 개인 프로젝트입니다. 화면 시연과 기능 검증은 가상 문서로 합니다.',
   },
@@ -90,16 +90,16 @@ export const portfolio: PortfolioEntry[] = [
     note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
   },
   {
-    slug: 'nia-work', kind: 'projects', group: 'products', number: '03',
-    title: 'Nia Work', label: 'PERSONAL PRODUCT / AI TEAM DESKTOP',
-    summary: '문서 검토·데이터 검증·일정 관리 요청을 역할별 AI에 나누고, 같은 작업창에서 결과를 확인하는 Windows 앱입니다.',
-    tags: ['Tauri', 'Rust', 'TypeScript', 'Multi-agent'],
+    slug: 'nia-world', kind: 'projects', group: 'products', number: '03',
+    title: 'Nia World', label: 'PERSONAL PRODUCT / ANDROID',
+    summary: '여러 AI 비서의 의견을 한 업무방에서 모으고, 휴대폰에서 대화와 진행 상황을 확인하는 개인용 앱입니다.',
+    tags: ['Android', 'Capacitor', 'AI Collaboration'],
     sections: [
-      { title: '역할이 있는 AI 팀', body: '일정·메일, 시스템 설정, Data Validation, 문서 담당 AI가 한 방에서 일하고, 요청 내용에 맞는 담당이 먼저 답합니다.' },
-      { title: '익명화한 뒤에만 AI로', body: 'AI에 요청하기 전에 과제명, 약물명, 사람 이름 같은 값을 자동으로 가리고, 답을 받은 뒤 원래 값으로 복원합니다. 어떤 값을 가릴지는 과제마다 직접 확인합니다.' },
-      { title: '승인과 독립 QC', body: 'GitHub 이슈에서 시작하는 개발 작업이 사용자 승인, 작업, 빌드와 테스트, 독립 QC 순서로 진행되도록 설계했습니다.' },
+      { title: '앱을 오가지 않고 의견 모으기', body: '공용 업무방에 주제를 올리고, 필요한 비서를 불러 각자 다른 자료나 의견을 모으는 흐름을 만들었습니다.' },
+      { title: '요약을 먼저 보고, 필요한 대화만 열기', body: 'Android 앱의 비서진 탭에서 업무방 요약을 먼저 보고, 상세 대화가 필요할 때 들어가도록 구성했습니다.' },
+      { title: '정리와 최종 판단은 분리', body: '예를 들어 여러 비서가 공모전 후보를 모으면, 한 비서가 중복을 정리하고 사용자가 원문과 지원 여부를 확인합니다.' },
     ],
-    note: '현재 제작 중인 개인 프로젝트입니다. 업무에 쓸 때는 회사가 승인한 범위 안에서 익명화한 뒤 사용하며, 화면 시연과 기능 검증은 가상 데이터로 합니다.',
+    note: '개인 프로젝트입니다. Android 테스트 APK 빌드를 확인했습니다. 실기기 검증과 회의 결과의 자동 게시 기능은 검증 범위에 포함하지 않습니다.',
   },
 ];
 
@@ -144,9 +144,9 @@ export const projectCases: Record<string, { problem: string; built: string; veri
     "built": "영어 패턴 두 개와 표현 하나를 보여주는 학습 흐름을 만들고 있습니다.",
     "verified": "제작 중인 개인 앱입니다. 학습 효과를 검증했다는 의미는 아닙니다."
   },
-  "nia-work": {
-    "problem": "여러 비서에게 요청을 넘기면 진행 상황과 누가 검수했는지가 끊겼습니다.",
-    "built": "업무별 AI 배정과 결과 미리보기, 승인과 독립 검수를 한 화면에 묶었습니다.",
-    "verified": "시연과 검증은 가상 데이터로 진행합니다. 실제 업무 적용 여부와는 구분합니다."
+  "nia-world": {
+    "problem": "여러 AI 앱에 같은 내용을 설명하고, 서로 다른 답을 다시 모아 비교해야 했습니다.",
+    "built": "공용 업무방을 Android 앱에 연결하고, 요약을 먼저 보고 대화에 들어가는 흐름을 만들었습니다.",
+    "verified": "Android 테스트 빌드를 확인했습니다. 공개 시연에는 가상 대화만 사용합니다."
   }
 };

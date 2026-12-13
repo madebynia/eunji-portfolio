@@ -4,7 +4,7 @@ import { entryPath, portfolio } from '../content/portfolio';
 import { profile } from '../content/profile';
 import { experience, skillGroups } from '../content/work';
 
-const resumeProjects = ['dm-skills', 'dm-tool', 'ddf-knowledge', 'nia-work'];
+const resumeProjects = ['dm-skills', 'dm-tool', 'ddf-knowledge', 'nia-world'];
 
 export function ResumePage() {
   const work = portfolio.filter(entry => entry.kind === 'work');

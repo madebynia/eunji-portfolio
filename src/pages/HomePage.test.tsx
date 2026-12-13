@@ -20,7 +20,7 @@ describe('HomePage', () => {
     expect(screen.getAllByRole('link', { name: '이력서 보기' })[0]).toHaveAttribute('href', '/resume');
     expect(screen.getByRole('link', { name: /AKA/ })).toHaveAttribute('href', '/projects/aka');
     expect(screen.getByRole('link', { name: /무카랭/ })).toHaveAttribute('href', '/projects/mukalang');
-    expect(screen.getByRole('link', { name: /Nia Work/ })).toHaveAttribute('href', '/projects/nia-work');
+    expect(screen.getByRole('link', { name: /Nia World/ })).toHaveAttribute('href', '/projects/nia-world');
   });
 
   it('shows the work-born tools, side builds and working principles', () => {

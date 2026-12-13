@@ -28,16 +28,23 @@ describe('portfolio routes', () => {
   });
 
 
-  it.each(['dm-tool','nia-work','aka','mukalang','ddf-knowledge','dm-skills'])('shows the problem, contribution, and validation scope for %s', slug => {
+  it.each(['dm-tool','nia-world','aka','mukalang','ddf-knowledge','dm-skills'])('shows the problem, contribution, and validation scope for %s', slug => {
     renderRoute('/projects/' + slug);
     const card = screen.getByRole('region', { name: '프로젝트 한눈에 보기' });
     for (const label of ['해결하려 한 문제', '직접 만든 것', '확인 범위']) {
       expect(within(card).getByText(label)).toBeVisible();
     }
   });
-  it('links each project to the next one in the same group', () => {
+  it('keeps the old Nia Work link useful and limits claims to the mobile prototype', async () => {
     renderRoute('/projects/nia-work');
-    expect(screen.getByRole('heading', { level: 1, name: 'Nia Work' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Nia World' })).toBeVisible();
+    expect(screen.getByText(/Android 테스트 APK/)).toBeVisible();
+    expect(screen.queryByText(/Nia Teams|실제 과제/)).not.toBeInTheDocument();
+  });
+
+  it('links each project to the next one in the same group', () => {
+    renderRoute('/projects/nia-world');
+    expect(screen.getByRole('heading', { level: 1, name: 'Nia World' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /다음 프로젝트/ })).toHaveAttribute('href', '/projects/aka');
     cleanup();
     renderRoute('/projects/ddf-knowledge');
@@ -77,7 +84,7 @@ describe('portfolio routes', () => {
     expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).toBeNull();
     expect(screen.getByText('약 30건')).toBeInTheDocument();
     expect(screen.getByText('3시간 → 1시간')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Nia Work' })).toHaveAttribute('href', '/projects/nia-work');
+    expect(screen.getByRole('link', { name: 'Nia World' })).toHaveAttribute('href', '/projects/nia-world');
     expect(screen.queryByRole('link', { name: 'AKA' })).toBeNull();
     expect(screen.getByRole('link', { name: 'eunji921020@gmail.com' })).toHaveAttribute('href', 'mailto:eunji921020@gmail.com');
     expect(screen.getByRole('button', { name: 'PDF로 저장' })).toBeInTheDocument();
@@ -86,7 +93,7 @@ describe('portfolio routes', () => {
     expect(screen.queryByText(/010-|1992|naver/)).toBeNull();
     const projects = screen.getByRole('heading', { name: '업무 도구와 대표 프로젝트' }).closest('section')!;
     expect(within(projects).getAllByRole('heading', { level: 3 }).map(h => h.querySelector('a')?.textContent))
-      .toEqual(['DM Skills', 'DM Tool', 'DDF Knowledge', 'Nia Work']);
+      .toEqual(['DM Skills', 'DM Tool', 'DDF Knowledge', 'Nia World']);
   });
 
   it('moves to the top of the resume when it is opened from the home page', async () => {
