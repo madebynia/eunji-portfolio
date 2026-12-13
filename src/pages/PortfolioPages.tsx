@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Chips, EntryList, ProjectGroups } from '../components/EntryList';
-import { entryPath, portfolio } from '../content/portfolio';
+import { entryPath, portfolio, projectCases } from '../content/portfolio';
 
 export function PortfolioIndex({ kind }: { kind: 'work' | 'projects' }) {
   const isWork = kind === 'work';
@@ -9,8 +9,8 @@ export function PortfolioIndex({ kind }: { kind: 'work' | 'projects' }) {
       <Link className="back-link" to="/">← 홈으로</Link>
       <header className="page-head">
         <p className="eyebrow">{isWork ? 'Work' : 'Projects'}</p>
-        <h1>{isWork ? '업무 경험' : '만들고 있는 것'}</h1>
-        <p className="lead">{isWork ? 'Clinical Data를 다루며, 일하는 방식을 더 낫게 만든 경험입니다.' : '업무와 일상에서 느낀 불편을 직접 기획하고 만들어 가는 기록입니다.'}</p>
+        <h1>{isWork ? '업무 경험' : '프로젝트'}</h1>
+        <p className="lead">{isWork ? 'Clinical Data를 다루며, 일하는 방식을 더 낫게 만든 경험입니다.' : '어떤 문제를 보고 무엇을 만들었는지, 어디까지 확인했는지 프로젝트별로 정리했습니다.'}</p>
         {isWork && <p className="role-caption">Data Management Associate</p>}
       </header>
       {isWork ? <>
@@ -29,6 +29,7 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
   if (!entry) return <NotFoundPage />;
   const siblings = entries.filter(item => item.group === entry.group);
   const other = siblings.length > 1 ? siblings[(siblings.indexOf(entry) + 1) % siblings.length] : undefined;
+  const projectCase = kind === 'projects' ? projectCases[entry.slug] : undefined;
   const noun = kind === 'work' ? '작업' : '프로젝트';
   return (
     <main id="main-content" className="page" tabIndex={-1}>
@@ -39,6 +40,14 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
         <p className="lead">{entry.summary}</p>
         <Chips items={entry.tags} />
       </header>
+      {projectCase && <section className="case-summary" aria-labelledby="case-heading">
+        <h2 id="case-heading">프로젝트 한눈에 보기</h2>
+        <dl>
+          <div><dt>해결하려 한 문제</dt><dd>{projectCase.problem}</dd></div>
+          <div><dt>직접 만든 것</dt><dd>{projectCase.built}</dd></div>
+          <div><dt>확인 범위</dt><dd>{projectCase.verified}</dd></div>
+        </dl>
+      </section>}
       <ol className="detail-sections">
         {entry.sections.map((section, index) => (
           <li key={section.title}>

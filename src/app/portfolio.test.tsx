@@ -24,9 +24,17 @@ describe('portfolio routes', () => {
     expect(screen.getByText(/현재 제작 중인 개인 프로젝트/)).toBeInTheDocument();
     await waitFor(() => expect(document.title).toBe('AKA | EUNJI'));
     fireEvent.click(screen.getByRole('button', { name: '브라우저 뒤로' }));
-    expect(screen.getByRole('heading', { level: 1, name: '만들고 있는 것' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: '프로젝트' })).toBeInTheDocument();
   });
 
+
+  it.each(['dm-tool','nia-work','aka','mukalang','ddf-knowledge','dm-skills'])('shows the problem, contribution, and validation scope for %s', slug => {
+    renderRoute('/projects/' + slug);
+    const card = screen.getByRole('region', { name: '프로젝트 한눈에 보기' });
+    for (const label of ['해결하려 한 문제', '직접 만든 것', '확인 범위']) {
+      expect(within(card).getByText(label)).toBeVisible();
+    }
+  });
   it('links each project to the next one in the same group', () => {
     renderRoute('/projects/nia-work');
     expect(screen.getByRole('heading', { level: 1, name: 'Nia Work' })).toBeInTheDocument();
@@ -100,7 +108,7 @@ describe('portfolio routes', () => {
   it.each([
     ['/work#clinical-data', 'Clinical Data & Standardization'],
     ['/work#automation', 'Excel Workflow Automation'],
-    ['/work#products', '만들고 있는 것'],
+    ['/work#products', '프로젝트'],
   ])('keeps the old %s link useful', async (path, title) => {
     renderRoute(path);
     expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
@@ -110,6 +118,6 @@ describe('portfolio routes', () => {
     renderRoute(path);
     expect(screen.getByRole('heading', { name: '페이지를 찾을 수 없어요.' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: '홈으로 돌아가기 →' }));
-    expect(screen.getByRole('heading', { level: 1, name: /임상 데이터의 기준을 세우고/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /임상 데이터의 반복 검증을/ })).toBeInTheDocument();
   });
 });

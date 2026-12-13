@@ -34,7 +34,7 @@ export const portfolio: PortfolioEntry[] = [
   {
     slug: 'dm-skills', kind: 'projects', group: 'tools', number: '01',
     title: 'DM Skills', label: 'DM WORK / AI SKILLS',
-    summary: 'DM 업무에서 자주 하는 판단과 글쓰기를 AI가 일정한 기준으로 돕도록 업무 스킬로 정리했습니다.',
+    summary: '변수 이름 추천, 쿼리 문구 작성, 문서 검토에 같은 기준을 적용하도록 임상시험 DM 업무를 AI 스킬로 정리했습니다.',
     tags: ['Clinical DM', 'CDASH · SDTM', 'AI Skills'],
     sections: [
       { title: '무엇을 담았나', body: 'CRF 변수 코드 추천(CDASH·SDTM 우선), DM 문서 검토, Query Message 작성, EDC 변경 절차 점검, UAT 스크립트와 결과 정리, 주간 보고처럼 실제로 자주 하는 일을 스킬 단위로 나눴습니다.' },
@@ -45,7 +45,7 @@ export const portfolio: PortfolioEntry[] = [
   {
     slug: 'dm-tool', kind: 'projects', group: 'tools', number: '02',
     title: 'DM Tool', label: 'DM WORK / DESKTOP TOOL',
-    summary: 'DVS 점검, DB Spec 대조, Excel 비교, 문서 익명화처럼 DM 업무에서 손으로 확인하던 일을 모은 데스크톱 도구입니다.',
+    summary: '검증 규칙과 데이터 정의서를 대조해 차이가 나는 항목을 표로 보여주는 데스크톱 도구입니다.',
     tags: ['Tauri', 'Rust', 'Anonymization'],
     sections: [
       { title: '규칙으로 찾을 수 있는 건 먼저 찾기', body: 'DVS와 DB Spec 사이의 차이처럼 규칙으로 확인할 수 있는 것은 도구가 먼저 찾아 표로 보여줍니다. 문서 수정은 사람이 직접 합니다.' },
@@ -57,7 +57,7 @@ export const portfolio: PortfolioEntry[] = [
   {
     slug: 'ddf-knowledge', kind: 'projects', group: 'tools', number: '03',
     title: 'DDF Knowledge', label: 'STANDARDS / LEARNING',
-    summary: 'CDISC 표준, Digital Data Flow(DDF), USDM, ICH M11 관련 레포와 자료를 한곳에서 찾을 수 있게 만든 개인 색인입니다.',
+    summary: '임상시험 데이터 표준을 다시 찾기 쉽게, CDISC·DDF·USDM·ICH M11의 출처와 버전을 기록한 색인입니다.',
     tags: ['CDISC', 'DDF · USDM', 'ICH M11'],
     sections: [
       { title: '공부하면서 만든 지도', body: '외부 레포는 복사하지 않고 용도, 라이선스, 확인한 커밋만 목록으로 관리하다가 필요할 때 내려받습니다.' },
@@ -68,7 +68,7 @@ export const portfolio: PortfolioEntry[] = [
   {
     slug: 'aka', kind: 'projects', group: 'products', number: '01',
     title: 'AKA', label: 'PERSONAL PRODUCT / ANDROID',
-    summary: '흩어진 일정과 기록을 모아, 휴대폰 안의 AI가 삶의 영역별 트리로 정리해 주는 개인 기록 앱입니다.',
+    summary: '일정과 메모를 휴대폰 안의 AI로 분류해, 흩어진 생활 기록을 주제별로 다시 찾는 Android 앱입니다.',
     tags: ['React Native · Expo', 'On-device AI', 'Android'],
     sections: [
       { title: '기록에서 흐름으로', body: '하루의 기록을 주제와 흐름으로 묶고, 삶의 다섯 영역으로 나눈 트리로 보여줍니다.' },
@@ -80,7 +80,7 @@ export const portfolio: PortfolioEntry[] = [
   {
     slug: 'mukalang', kind: 'projects', group: 'products', number: '02',
     title: '무카랭', label: 'PERSONAL PRODUCT / LANGUAGE LEARNING',
-    summary: '매일 영어 패턴 두 개와 구동사·표현 하나를 익히는 언어 학습 앱입니다. 유료 AI API 없이 기기 안의 AI만 씁니다.',
+    summary: '매일 영어 패턴 두 개와 표현 하나를 연습하는 언어 학습 앱입니다. 학습용 AI는 기기 안에서 실행합니다.',
     tags: ['React Native · Expo', 'On-device AI', 'Language Learning'],
     sections: [
       { title: '단계별 패턴 노트', body: '일상에서 쓰는 영어 패턴을 단계별로 쌓을 수 있게 패턴 노트를 만들고 있고, 일본어 문법 노트와 내 카드도 함께 둡니다.' },
@@ -92,7 +92,7 @@ export const portfolio: PortfolioEntry[] = [
   {
     slug: 'nia-work', kind: 'projects', group: 'products', number: '03',
     title: 'Nia Work', label: 'PERSONAL PRODUCT / AI TEAM DESKTOP',
-    summary: '여러 AI가 역할을 나눠 일정, 문서, DM 업무를 돕는 Windows 데스크톱 앱입니다.',
+    summary: '문서 검토·데이터 검증·일정 관리 요청을 역할별 AI에 나누고, 같은 작업창에서 결과를 확인하는 Windows 앱입니다.',
     tags: ['Tauri', 'Rust', 'TypeScript', 'Multi-agent'],
     sections: [
       { title: '역할이 있는 AI 팀', body: '일정·메일, 시스템 설정, Data Validation, 문서 담당 AI가 한 방에서 일하고, 요청 내용에 맞는 담당이 먼저 답합니다.' },
@@ -117,3 +117,36 @@ export const workPrinciples = [
 ];
 
 export const entryPath = (entry: PortfolioEntry) => `/${entry.kind}/${entry.slug}`;
+
+export const projectCases: Record<string, { problem: string; built: string; verified: string }> = {
+  "dm-skills": {
+    "problem": "변수명이나 쿼리 문구를 만들 때마다 업무 기준을 다시 설명해야 했습니다.",
+    "built": "CDASH·SDTM을 우선하는 변수명 추천과 쿼리·문서 검토 절차를 스킬로 정리했습니다.",
+    "verified": "공개 표준을 참고해 초안을 만들고 담당자가 최종 판단하도록 설계했습니다."
+  },
+  "dm-tool": {
+    "problem": "검증 규칙과 데이터 정의서를 오가며 같은 항목을 반복해서 확인했습니다.",
+    "built": "규칙 기반 문서 대조와 식별정보 가림·복원 기능을 데스크톱 도구로 구현했습니다.",
+    "verified": "화면과 기능은 가상 문서로 확인했습니다. 실제 과제 자료는 공개하지 않습니다."
+  },
+  "ddf-knowledge": {
+    "problem": "관련 표준과 도구를 다시 찾을 때 원본과 버전을 구별하기 어려웠습니다.",
+    "built": "출처, 라이선스, 확인한 커밋을 기록하는 개인 색인을 만들었습니다.",
+    "verified": "개인 학습 자료입니다. 회사 적용이나 공식 표준 적합성 검증을 의미하지 않습니다."
+  },
+  "aka": {
+    "problem": "캘린더와 메모에 흩어진 기록을 맥락별로 다시 보기 어려웠습니다.",
+    "built": "기기 내 AI와 한국어 규칙으로 생활 기록을 주제별 트리로 정리하도록 만들었습니다.",
+    "verified": "Android 위젯과 일정 기능을 개발 중입니다. 공개 가능한 데모는 준비 중입니다."
+  },
+  "mukalang": {
+    "problem": "매일 공부할 내용이 너무 많으면 짧게라도 연습하기 어려웠습니다.",
+    "built": "영어 패턴 두 개와 표현 하나를 보여주는 학습 흐름을 만들고 있습니다.",
+    "verified": "제작 중인 개인 앱입니다. 학습 효과를 검증했다는 의미는 아닙니다."
+  },
+  "nia-work": {
+    "problem": "여러 비서에게 요청을 넘기면 진행 상황과 누가 검수했는지가 끊겼습니다.",
+    "built": "업무별 AI 배정과 결과 미리보기, 승인과 독립 검수를 한 화면에 묶었습니다.",
+    "verified": "시연과 검증은 가상 데이터로 진행합니다. 실제 업무 적용 여부와는 구분합니다."
+  }
+};

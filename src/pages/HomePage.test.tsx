@@ -14,7 +14,7 @@ describe('HomePage', () => {
     );
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /임상 데이터의 기준을 세우고/ }),
+      screen.getByRole('heading', { level: 1, name: /임상 데이터의 반복 검증을/ }),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '경력' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: '이력서 보기' })[0]).toHaveAttribute('href', '/resume');
@@ -84,5 +84,16 @@ describe('AI awards and competition experience', () => {
     expect(within(section).getByText('예선 프로젝트')).toBeInTheDocument();
     expect(within(section).getByRole('heading', { name: 'AI TOP 100 2026 카카오 봇' })).toBeInTheDocument();
     expect(within(section).queryByText(/Be My Agent|랄프톤/)).not.toBeInTheDocument();
+  });
+});
+
+describe('reviewer-first homepage', () => {
+  it('leads with the DM Tool problem, the output and human review, without claiming production', () => {
+    render(<MemoryRouter><HomePage /></MemoryRouter>);
+    const feature = screen.getByRole('region', { name: '첫 번째로 볼 프로젝트' });
+    expect(within(feature).getByRole('heading', { name: 'DM Tool' })).toBeInTheDocument();
+    expect(within(feature).getByText('제작 중 · 가상 문서로 확인')).toBeInTheDocument();
+    expect(within(feature).getByText(/차이가 나는 항목을 표로/)).toBeInTheDocument();
+    expect(within(feature).getByRole('link', { name: '대표 사례 읽기' })).toHaveAttribute('href', '/projects/dm-tool');
   });
 });

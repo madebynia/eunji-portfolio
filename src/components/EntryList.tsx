@@ -21,8 +21,8 @@ export function EntryList({ entries, level = 'h3' }: { entries: PortfolioEntry[]
                 <Title className="entry-title" id={id}>{entry.title}</Title>
                 <span className="entry-arrow" aria-hidden="true">→</span>
               </div>
-              <p className="entry-label">{entry.label}</p>
               <p className="entry-summary" id={`${id}-summary`}>{entry.summary}</p>
+              <p className="entry-label">{entry.label}</p>
               <Chips items={entry.tags} />
             </Link>
           </li>

@@ -236,3 +236,46 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .section, .section + .section { padding: 16px 0; }
   .entry, .row-list > li, .row-list > div, .also-list li, .principle-list li, .detail-sections li { break-inside: avoid; }
 }
+
+/* Editorial type hierarchy: lead with the work, then supporting metadata. */
+.page h1 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
+.page h2 { font-size: clamp(24px, 2.8vw, 31px); line-height: 1.25; letter-spacing: -.025em; text-wrap: balance; }
+.page .prose, .page-head .lead { max-width: 60ch; }
+.page-head .lead { line-height: 1.65; }
+.page .entry-title { font-size: clamp(18px, 2.4vw, 23px); line-height: 1.28; letter-spacing: -.025em; }
+.entry-summary { max-width: 62ch; line-height: 1.6; }
+.entry-label { margin: 10px 0 6px; }
+.case-summary { margin: 28px 0 42px; padding: clamp(18px, 4vw, 32px); background: var(--accent-wash); border: 1px solid var(--accent-line); border-radius: var(--radius); }
+.case-summary h2 { margin: 0 0 15px; font-size: clamp(19px, 2.2vw, 24px); }
+.case-summary dl { margin: 0; }
+.case-summary dl div { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: 12px; padding: 11px 0; }
+.case-summary dl div + div { border-top: 1px solid var(--line); }
+.case-summary dt { font-weight: 700; color: var(--accent-hover); }
+.case-summary dd { margin: 0; color: var(--text); }
+#ai-highlights { scroll-margin-top: var(--sticky-header, 100px); }
+#ai-highlights .row-title { font-size: clamp(18px, 2.5vw, 23px); line-height: 1.3; }
+.avatar { object-fit: cover; }
+@media (max-width: 560px) {
+  .page h1 { font-size: clamp(30px, 7.5vw, 40px); }
+  .case-summary dl div { grid-template-columns: 1fr; gap: 4px; }
+  #ai-highlights { scroll-margin-top: 132px; }
+}
+@media print {
+  .case-summary { break-inside: avoid; border-color: var(--line); }
+}
+
+/* A compact reviewer path: evidence beside the featured case, never above it on mobile. */
+.reviewer-feature { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); margin-top:22px; gap:22px; padding:20px 22px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--accent) 5%,var(--bg)); }
+.reviewer-feature .eyebrow { margin:0 0 6px; font-size:11px; line-height:1.3; letter-spacing:.08em; }
+.reviewer-feature h3 { margin:0; font-size:1.35rem; line-height:1.25; }
+.reviewer-feature p { margin:5px 0; font-size:.89rem; }
+.reviewer-feature__state { color:var(--accent); font-weight:650; }
+.reviewer-feature__copy .button { margin-top:9px; }
+.reviewer-feature__next { border-left:1px solid var(--line); padding-left:18px; }
+.reviewer-feature__next a { display:block; padding:8px 0; text-decoration:none; }
+.reviewer-feature__next a:hover strong { text-decoration:underline; }
+.reviewer-feature__next span { display:block; font-size:.83rem; color:var(--text-2); }
+@media (max-width:620px) {
+ .reviewer-feature { grid-template-columns:minmax(0,1fr); gap:14px; margin-top:16px; padding:16px; }
+ .reviewer-feature__next { border-left:0; border-top:1px solid var(--line); padding:12px 0 0; }
+}

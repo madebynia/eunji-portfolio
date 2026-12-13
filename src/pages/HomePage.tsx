@@ -68,6 +68,25 @@ export function HomePage() {
         <p className="eyebrow">About</p>
         <h1 id="about-heading">{profile.headline[0]}<br />{profile.headline[1]}</h1>
         <div className="prose">{profile.intro.map(text => <p key={text}>{text}</p>)}</div>
+        <section className="reviewer-feature" aria-labelledby="reviewer-project">
+          <div className="reviewer-feature__copy">
+            <h2 id="reviewer-project" className="eyebrow">첫 번째로 볼 프로젝트</h2>
+            <h3>DM Tool</h3>
+            <p className="reviewer-feature__state">제작 중 · 가상 문서로 확인</p>
+            <p><strong>문제:</strong> 검증 규칙과 데이터 정의서가 서로 맞는지 사람이 일일이 대조해야 했습니다.</p>
+            <p><strong>만든 것:</strong> 차이가 나는 항목을 표로 보여주고, 수정 여부는 사람이 검수합니다.</p>
+            <Link className="button" to="/projects/dm-tool">대표 사례 읽기</Link>
+          </div>
+          <div className="reviewer-feature__next">
+            <p className="eyebrow">관련 프로젝트</p>
+            <Link to="/projects/nia-work" aria-label="협업 도구 사례 읽기">
+              <strong>Nia Work</strong><span>역할별 AI의 작업과 결과를 한곳에서 확인하는 Windows 앱 · 제작 중</span>
+            </Link>
+            <Link to="/#ai-highlights" aria-label="공식 수상과 대회 예선 기록 보기">
+              <strong>수상과 참가 기록</strong><span>AI 페스티벌 장려상과 카카오 봇 예선 프로젝트</span>
+            </Link>
+          </div>
+        </section>
         <dl className="facts">
           {profile.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
         </dl>
@@ -81,7 +100,7 @@ export function HomePage() {
 
       <section id="projects" className="section" aria-labelledby="projects-heading">
         <p className="eyebrow">Projects</p>
-        <h2 id="projects-heading">만들고 있는 것</h2>
+        <h2 id="projects-heading">대표 프로젝트</h2>
         <ProjectGroups level="h3" />
       </section>
 
