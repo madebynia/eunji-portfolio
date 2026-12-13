@@ -18,7 +18,7 @@ export function AIHighlights({ variant = 'home' }: Props) {
         <li>
           <p className="period">2026</p>
           <div>
-            <h3 className="row-title">AI TOP 100 2026 카카오 봇</h3>
+            <h3 id="kakao-bot-project" className="row-title">AI TOP 100 2026 카카오 봇</h3>
             <p className="row-meta"><span className="chip">예선 프로젝트</span>{' '}Python · Cloud Run</p>
             <p className="row-body">대회 예선용 카카오 채널 에이전트를 제작해 Cloud Run에 배포하고, 실제 카카오 채널에서 동작을 테스트했습니다.</p>
           </div>

@@ -88,12 +88,17 @@ describe('AI awards and competition experience', () => {
 });
 
 describe('reviewer-first homepage', () => {
-  it('leads with the DM Office custom ribbon without claiming runtime verification', () => {
+  it('features three approved projects in order with their own destinations', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>);
-    const feature = screen.getByRole('region', { name: '첫 번째로 볼 프로젝트' });
-    expect(within(feature).getByRole('heading', { name: 'DM Office' })).toBeInTheDocument();
-    expect(within(feature).getByText('Windows 테스트용 · 리본 정적 검사 완료')).toBeInTheDocument();
-    expect(within(feature).getByText(/위쪽 정렬, 변경 표시/)).toBeInTheDocument();
-    expect(within(feature).getByRole('link', { name: '대표 사례 읽기' })).toHaveAttribute('href', '/projects/dm-office');
+    const feature = screen.getByRole('region', { name: '대표 프로젝트' });
+    const cards = within(feature).getAllByRole('listitem');
+    expect(cards.map(card => within(card).getByRole('heading', { level: 3 }).textContent))
+      .toEqual(['Nia World', 'DM Office', 'AI TOP 100 카카오 봇']);
+    expect(cards.map(card => within(card).getByRole('link').getAttribute('href')))
+      .toEqual(['/projects/nia-world', '/projects/dm-office', '/#kakao-bot-project']);
+    expect(within(cards[2]).getByText(/대회 예선 프로젝트/)).toBeInTheDocument();
+    expect(document.getElementById('kakao-bot-project')).toHaveTextContent('AI TOP 100 2026 카카오 봇');
+    expect(within(feature).queryByText(/Nia Teams|JNPMEDI/)).not.toBeInTheDocument();
+    expect(feature.querySelector('video')).toBeNull();
   });
 });

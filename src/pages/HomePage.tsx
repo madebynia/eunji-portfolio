@@ -68,30 +68,34 @@ export function HomePage() {
         <p className="eyebrow">About</p>
         <h1 id="about-heading">{profile.headline[0]}<br />{profile.headline[1]}</h1>
         <div className="prose">{profile.intro.map(text => <p key={text}>{text}</p>)}</div>
-        <section className="reviewer-feature" aria-labelledby="reviewer-project">
-          <div className="reviewer-feature__copy">
-            <h2 id="reviewer-project" className="eyebrow">첫 번째로 볼 프로젝트</h2>
-            <h3>DM Office</h3>
-            <p className="reviewer-feature__state">Windows 테스트용 · 리본 정적 검사 완료</p>
-            <p><strong>문제:</strong> Excel에서 설명이 긴 셀을 정렬하고, Word에서 같은 문서 서식을 반복 적용해야 했습니다.</p>
-            <p><strong>만든 것:</strong> 위쪽 정렬, 변경 표시, 제목·표·목차를 내 업무 순서에 맞춘 리본 버튼으로 묶었습니다.</p>
-            <Link className="button" to="/projects/dm-office">대표 사례 읽기</Link>
-          </div>
-          <div className="reviewer-feature__next">
-            <p className="eyebrow">관련 프로젝트</p>
-            <Link to="/projects/nia-world" aria-label="협업 도구 사례 읽기">
-              <strong>Nia World</strong><span>여러 AI 비서의 의견을 모아 확인하는 Android 앱 · 프로토타입</span>
-            </Link>
-            <Link to="/#ai-highlights" aria-label="공식 수상과 대회 예선 기록 보기">
-              <strong>수상과 참가 기록</strong><span>AI 페스티벌 장려상과 카카오 봇 예선 프로젝트</span>
-            </Link>
-          </div>
+        <section className="featured-projects" aria-labelledby="featured-projects-heading">
+          <h2 id="featured-projects-heading">대표 프로젝트</h2>
+          <ol className="featured-projects__list" role="list">
+            <li className="featured-projects__card">
+              <p className="featured-projects__meta"><span aria-hidden="true">01</span> Android 프로토타입</p>
+              <h3>Nia World</h3>
+              <p className="featured-projects__description">여러 AI 비서의 의견을 한 업무방에 모으고, 요약을 보고 대화에 들어가는 앱입니다.</p>
+              <Link className="button button-primary" to="/projects/nia-world">협업 흐름 보기</Link>
+            </li>
+            <li className="featured-projects__card">
+              <p className="featured-projects__meta"><span aria-hidden="true">02</span> Excel · Word Add-in</p>
+              <h3>DM Office</h3>
+              <p className="featured-projects__description">위쪽 정렬, 표 테두리, 제목과 목차 정리처럼 자주 쓰는 작업을 리본 버튼으로 묶었습니다.</p>
+              <Link className="button" to="/projects/dm-office">리본 도구 보기</Link>
+            </li>
+            <li className="featured-projects__card">
+              <p className="featured-projects__meta"><span aria-hidden="true">03</span> 대회 예선 프로젝트</p>
+              <h3>AI TOP 100 카카오 봇</h3>
+              <p className="featured-projects__description">Python으로 만든 봇을 Cloud Run에 배포하고, 실제 카카오 채널에서 답장을 확인했습니다.</p>
+              <Link className="button" to="/#kakao-bot-project">대회 프로젝트 보기</Link>
+            </li>
+          </ol>
         </section>
         <dl className="facts">
           {profile.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
         </dl>
         <div className="actions">
-          <Link className="button button-primary" to="/#projects">프로젝트 보기</Link>
+          <Link className="button button-primary" to="/#projects">전체 프로젝트 보기</Link>
           <Link className="button" to="/resume">이력서 보기</Link>
           <Link className="button" to="/#ai-highlights">AI 수상 · 대회 프로젝트</Link>
           <Link className="button" to="/story">커리어 이야기</Link>
@@ -100,7 +104,7 @@ export function HomePage() {
 
       <section id="projects" className="section" aria-labelledby="projects-heading">
         <p className="eyebrow">Projects</p>
-        <h2 id="projects-heading">대표 프로젝트</h2>
+        <h2 id="projects-heading">전체 프로젝트</h2>
         <ProjectGroups level="h3" />
       </section>
 
