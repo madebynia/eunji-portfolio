@@ -34,7 +34,7 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 3, name: '불편에서 시작한 제품' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '이메일 보내기' })).toHaveAttribute('href', 'mailto:eunji921020@gmail.com');
     expect(screen.getByRole('button', { name: '주소 복사' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 4 }).length).toBe(6);
+    expect(screen.getAllByRole('heading', { level: 4 }).length).toBe(7);
   });
 });
 
@@ -88,12 +88,12 @@ describe('AI awards and competition experience', () => {
 });
 
 describe('reviewer-first homepage', () => {
-  it('leads with the DM Tool problem, the output and human review, without claiming production', () => {
+  it('leads with the DM Office custom ribbon without claiming runtime verification', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>);
     const feature = screen.getByRole('region', { name: '첫 번째로 볼 프로젝트' });
-    expect(within(feature).getByRole('heading', { name: 'DM Tool' })).toBeInTheDocument();
-    expect(within(feature).getByText('제작 중 · 가상 문서로 확인')).toBeInTheDocument();
-    expect(within(feature).getByText(/차이가 나는 항목을 표로/)).toBeInTheDocument();
-    expect(within(feature).getByRole('link', { name: '대표 사례 읽기' })).toHaveAttribute('href', '/projects/dm-tool');
+    expect(within(feature).getByRole('heading', { name: 'DM Office' })).toBeInTheDocument();
+    expect(within(feature).getByText('Windows 테스트용 · 리본 정적 검사 완료')).toBeInTheDocument();
+    expect(within(feature).getByText(/위쪽 정렬, 변경 표시/)).toBeInTheDocument();
+    expect(within(feature).getByRole('link', { name: '대표 사례 읽기' })).toHaveAttribute('href', '/projects/dm-office');
   });
 });

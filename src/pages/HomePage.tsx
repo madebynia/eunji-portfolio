@@ -71,11 +71,11 @@ export function HomePage() {
         <section className="reviewer-feature" aria-labelledby="reviewer-project">
           <div className="reviewer-feature__copy">
             <h2 id="reviewer-project" className="eyebrow">첫 번째로 볼 프로젝트</h2>
-            <h3>DM Tool</h3>
-            <p className="reviewer-feature__state">제작 중 · 가상 문서로 확인</p>
-            <p><strong>문제:</strong> 검증 규칙과 데이터 정의서가 서로 맞는지 사람이 일일이 대조해야 했습니다.</p>
-            <p><strong>만든 것:</strong> 차이가 나는 항목을 표로 보여주고, 수정 여부는 사람이 검수합니다.</p>
-            <Link className="button" to="/projects/dm-tool">대표 사례 읽기</Link>
+            <h3>DM Office</h3>
+            <p className="reviewer-feature__state">Windows 테스트용 · 리본 정적 검사 완료</p>
+            <p><strong>문제:</strong> Excel에서 설명이 긴 셀을 정렬하고, Word에서 같은 문서 서식을 반복 적용해야 했습니다.</p>
+            <p><strong>만든 것:</strong> 위쪽 정렬, 변경 표시, 제목·표·목차를 내 업무 순서에 맞춘 리본 버튼으로 묶었습니다.</p>
+            <Link className="button" to="/projects/dm-office">대표 사례 읽기</Link>
           </div>
           <div className="reviewer-feature__next">
             <p className="eyebrow">관련 프로젝트</p>
