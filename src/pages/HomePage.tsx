@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AIHighlights } from '../components/AIHighlights';
 import { ProjectGroups } from '../components/EntryList';
 import { workPrinciples } from '../content/portfolio';
 import { profile } from '../content/profile';
@@ -73,6 +74,7 @@ export function HomePage() {
         <div className="actions">
           <Link className="button button-primary" to="/#projects">프로젝트 보기</Link>
           <Link className="button" to="/resume">이력서 보기</Link>
+          <Link className="button" to="/#ai-highlights">AI 수상 · 대회 프로젝트</Link>
           <Link className="button" to="/story">커리어 이야기</Link>
         </div>
       </section>
@@ -82,6 +84,8 @@ export function HomePage() {
         <h2 id="projects-heading">만들고 있는 것</h2>
         <ProjectGroups level="h3" />
       </section>
+
+      <AIHighlights />
 
       <section id="principles" className="section" aria-labelledby="principles-heading">
         <p className="eyebrow">How I work</p>

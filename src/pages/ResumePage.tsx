@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { AIHighlights } from '../components/AIHighlights';
 import { entryPath, portfolio } from '../content/portfolio';
 import { profile } from '../content/profile';
 import { experience, skillGroups } from '../content/work';
@@ -87,6 +88,8 @@ export function ResumePage() {
           </ul>
           <p className="resume-more">그 밖의 개인 프로젝트와 제작 과정은 <Link to="/#projects">EUNJI 홈</Link>에 있습니다.</p>
         </section>
+
+        <AIHighlights variant="resume" />
 
         <section className="resume-block" aria-labelledby="resume-education">
           <h2 id="resume-education">학력 · 자격</h2>

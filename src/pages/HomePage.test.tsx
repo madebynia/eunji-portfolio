@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -69,5 +69,20 @@ describe('contact email copy', () => {
     fireEvent.click(screen.getByRole('button', { name: '주소 복사' }));
     expect(await screen.findByText(/복사하지 못했어요/)).toBeInTheDocument();
     expect(document.querySelector('textarea')).toBeNull();
+  });
+});
+
+import { ResumePage } from './ResumePage';
+
+describe('AI awards and competition experience', () => {
+  it.each([HomePage, ResumePage])('separates a verified award from a contest project', Page => {
+    render(<MemoryRouter><Page /></MemoryRouter>);
+    const section = screen.getByRole('region', { name: 'AI 수상 · 대회 프로젝트' });
+    expect(within(section).getByText('장려상')).toBeInTheDocument();
+    expect(within(section).getByRole('heading', { name: '엄마보다 먼저 온 달' })).toBeInTheDocument();
+    expect(within(section).getByRole('link', { name: '공식 수상작 보기' })).toHaveAttribute('href', 'https://sites.google.com/cdledu.org/metaaifesta/수상작-보기');
+    expect(within(section).getByText('예선 프로젝트')).toBeInTheDocument();
+    expect(within(section).getByRole('heading', { name: 'AI TOP 100 2026 카카오 봇' })).toBeInTheDocument();
+    expect(within(section).queryByText(/Be My Agent|랄프톤/)).not.toBeInTheDocument();
   });
 });

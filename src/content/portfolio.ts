@@ -108,7 +108,6 @@ export const alsoBuilding = [
   { title: 'Momo Files', body: '작업 공간 중심의 Windows 파일 탐색기', tags: 'Rust · Tauri 2' },
   { title: 'AI Studio', body: '콘텐츠 제작 과정을 한 화면에 모으는 데스크톱 작업실 (프로토타입)', tags: 'Tauri · Rust' },
   { title: 'Personal AI Agents', body: '자료를 모으는 Knowledge Lab과 공모전을 찾는 Contest Hunter, 두 개의 로컬 우선 에이전트 (MVP)', tags: 'Python' },
-  { title: 'AI TOP 100 2026 카카오 봇', body: '대회 예선용 카카오 채널 에이전트. Cloud Run에 배포하고 실제 카카오 채널에서 테스트했습니다.', tags: 'Python · Cloud Run' },
 ];
 
 export const workPrinciples = [
