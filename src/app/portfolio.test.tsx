@@ -79,6 +79,13 @@ describe('portfolio routes', () => {
     await waitFor(() => expect(document.activeElement?.id).toBe('career'));
   });
 
+  it('marks How I work as a desktop-only menu item so the phone menu fits', () => {
+    renderRoute('/');
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
+    expect(within(nav).getByRole('link', { name: 'How I work' }).closest('li')).toHaveClass('nav-item--wide');
+    expect(within(nav).getByRole('link', { name: 'Story' }).closest('li')).not.toHaveClass('nav-item--wide');
+  });
+
   it('marks the projects nav item as current on a project page', () => {
     renderRoute('/projects/aka');
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
@@ -95,6 +102,9 @@ describe('portfolio routes', () => {
     expect(screen.queryByRole('link', { name: 'AKA' })).toBeNull();
     expect(screen.getByRole('link', { name: 'eunji921020@gmail.com' })).toHaveAttribute('href', 'mailto:eunji921020@gmail.com');
     expect(screen.getByRole('button', { name: 'PDF로 저장' })).toBeInTheDocument();
+    const move = screen.getByRole('navigation', { name: '포트폴리오로 이동' });
+    expect(within(move).getByRole('link', { name: '← 포트폴리오 홈' })).toHaveAttribute('href', '/');
+    expect(within(move).getByRole('link', { name: '프로젝트 보기' })).toHaveAttribute('href', '/#projects');
     expect(screen.getByRole('heading', { name: '수원대학교 간호학과' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '간호사 면허' })).toBeInTheDocument();
     expect(screen.queryByText(/010-|1992|naver/)).toBeNull();

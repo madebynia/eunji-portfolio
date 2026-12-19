@@ -16,14 +16,18 @@ export function EntryList({ entries, level = 'h3' }: { entries: PortfolioEntry[]
         const id = `entry-${entry.slug}`;
         return (
           <li key={entry.slug}>
-            <Link className="entry" to={entryPath(entry)} aria-labelledby={id} aria-describedby={`${id}-summary`}>
-              <div className="entry-head">
-                <Title className="entry-title" id={id}>{entry.title}</Title>
-                <span className="entry-arrow" aria-hidden="true">→</span>
+            <Link className={entry.screen ? 'entry has-thumb' : 'entry'} to={entryPath(entry)} aria-labelledby={id} aria-describedby={`${id}-summary`}>
+              <div className="entry-body">
+                <p className="entry-label">{entry.label}</p>
+                <div className="entry-head">
+                  <Title className="entry-title" id={id}>{entry.title}</Title>
+                  <span className="entry-arrow" aria-hidden="true">→</span>
+                </div>
+                {entry.status && <span className="entry-status">{entry.status}</span>}
+                <p className="entry-summary" id={`${id}-summary`}>{entry.summary}</p>
+                <Chips items={entry.tags} />
               </div>
-              <p className="entry-summary" id={`${id}-summary`}>{entry.summary}</p>
-              <p className="entry-label">{entry.label}</p>
-              <Chips items={entry.tags} />
+              {entry.screen && <img className="entry-thumb" src={entry.screen.src} alt="" width={96} height={96} loading="lazy" decoding="async" />}
             </Link>
           </li>
         );

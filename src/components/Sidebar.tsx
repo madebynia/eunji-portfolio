@@ -79,7 +79,7 @@ export function Sidebar() {
         <nav className="sidebar-nav" aria-label="Primary navigation" ref={navRef}>
           <ul>
             {navItems.map(item => (
-              <li key={item.key}>
+              <li key={item.key} className={item.key === 'principles' ? 'nav-item--wide' : undefined}>
                 <Link
                   className={active === item.key ? 'nav-link is-active' : 'nav-link'}
                   aria-current={active === item.key ? (isHome ? 'location' : 'true') : undefined}

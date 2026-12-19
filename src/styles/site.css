@@ -265,20 +265,50 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 }
 
 /* A shared neutral grid, with a single primary action for the lead project. */
-.featured-projects { margin:22px 0 0; }
-.featured-projects h2 { margin:0 0 12px; font-size:1.1rem; line-height:1.35; }
-.featured-projects__list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
-.featured-projects__card { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
-.featured-projects__meta { display:flex; flex-wrap:wrap; gap:7px; align-items:baseline; margin:0 0 8px; color:var(--text-2); font-size:.76rem; font-weight:650; }
-.featured-projects__meta span { font-variant-numeric:tabular-nums; }
-.featured-projects__card h3 { margin:0; font-size:1.13rem; line-height:1.35; overflow-wrap:anywhere; }
-.featured-projects__description { margin:7px 0 14px; color:var(--text-2); font-size:.89rem; line-height:1.55; }
-.featured-projects__card .button { margin-top:auto; min-height:44px; max-width:100%; }
-.featured-projects__card .button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-@media (max-width:900px) {
- .featured-projects__list { grid-template-columns:minmax(0,1fr); gap:10px; }
- .featured-projects__card { padding:13px 15px; }
- .featured-projects__description { margin-bottom:8px; }
+/* 홈 대표 프로젝트: 첫 카드는 화면 캡처와 함께 넓게, 나머지 둘은 나란히 */
+.featured-projects { margin: 28px 0 0; }
+.featured-projects h2 { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.35; }
+.featured-projects__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.featured-projects__card { min-width: 0; }
+.featured-projects__card--lead { grid-column: 1 / -1; }
+.featured-projects__link { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; transition: border-color .15s ease; }
+.featured-projects__link:hover { border-color: var(--accent); }
+.featured-projects__link:hover .featured-projects__more { color: var(--accent-hover); }
+.featured-projects__shot { width: 100%; height: auto; aspect-ratio: 1200 / 840; object-fit: cover; object-position: top; background: var(--accent-wash); border-bottom: 1px solid var(--line); }
+.featured-projects__text { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.featured-projects__meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: baseline; margin: 0 0 8px; color: var(--text-2); font-size: 12px; font-weight: 650; }
+.featured-projects__meta span { font-variant-numeric: tabular-nums; }
+.featured-projects__card h3 { margin: 0; font-size: 1.13rem; line-height: 1.35; overflow-wrap: anywhere; }
+.featured-projects__description { margin: 7px 0 12px; color: var(--text-2); font-size: 14px; line-height: 1.55; }
+.featured-projects__more { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--accent); }
+@media (min-width: 961px) {
+  .featured-projects__card--lead .featured-projects__link { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .featured-projects__card--lead .featured-projects__shot { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+  .featured-projects__card--lead .featured-projects__text { justify-content: center; padding: 24px; }
+}
+@media (max-width: 640px) {
+  .featured-projects__list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+.career-facts { margin: 0 0 28px; }
+
+/* 프로젝트 목록 카드: 라벨 → 제목 → 상태 → 요약, 화면이 있으면 오른쪽 작은 그림 */
+.entry.has-thumb { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 0 18px; }
+.entry.has-thumb > .entry-body { min-width: 0; }
+.entry-thumb { width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); background: var(--accent-wash); }
+.entry .entry-label { margin: 0 0 4px; }
+.entry-status { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
+@media (max-width: 640px) {
+  .entry.has-thumb { grid-template-columns: minmax(0, 1fr) 64px; gap: 0 12px; }
+  .entry-thumb { width: 64px; height: 64px; }
+}
+
+/* 이력서 상단 이동 */
+.resume-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+
+/* 폰 상단 메뉴: 핵심 항목만, 넘치면 오른쪽이 흐려져 밀 수 있다는 걸 보여준다 */
+@media (max-width: 960px) {
+  .nav-item--wide { display: none; }
+  .sidebar-nav { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
 }
 
 /* 프로젝트 상세의 실제 화면 캡처 */
