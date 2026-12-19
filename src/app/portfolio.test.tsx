@@ -28,7 +28,7 @@ describe('portfolio routes', () => {
   });
 
 
-  it.each(['dm-office','dm-tool','nia-world','aka','mukalang','ddf-knowledge','dm-skills'])('shows the problem, contribution, and validation scope for %s', slug => {
+  it.each(['dm-tool','nia-world','aka','mukalang','ddf-knowledge','dm-skills'])('shows the problem, contribution, and validation scope for %s', slug => {
     renderRoute('/projects/' + slug);
     const card = screen.getByRole('region', { name: '프로젝트 한눈에 보기' });
     for (const label of ['해결하려 한 문제', '직접 만든 것', '확인 범위']) {
@@ -48,21 +48,28 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('link', { name: /다음 프로젝트/ })).toHaveAttribute('href', '/projects/aka');
     cleanup();
     renderRoute('/projects/ddf-knowledge');
-    expect(screen.getByRole('link', { name: /다음 프로젝트/ })).toHaveAttribute('href', '/projects/dm-office');
+    expect(screen.getByRole('link', { name: /다음 프로젝트/ })).toHaveAttribute('href', '/projects/dm-skills');
+  });
+
+  it('sends the retired DM Office link to the projects index and keeps Nia Teams items off the site', () => {
+    renderRoute('/projects/dm-office');
+    expect(screen.getByRole('heading', { level: 1, name: '프로젝트' })).toBeInTheDocument();
+    expect(screen.queryByText(/DM Office|Momo Files|Nia Teams/)).not.toBeInTheDocument();
   });
 
   it('groups the projects index into tools, products and other builds', () => {
     renderRoute('/projects');
     const groups = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent ?? '');
     expect(groups).toEqual(expect.arrayContaining(['업무에서 시작한 도구', '불편에서 시작한 제품', '그 밖에 만들고 있는 것']));
-    const more = screen.getByText('4개 프로젝트 보기').closest('details');
+    const more = screen.getByText('3개 프로젝트 보기').closest('details');
     expect(more).not.toHaveAttribute('open');
     window.dispatchEvent(new Event('beforeprint'));
     expect(more).toHaveAttribute('open');
     window.dispatchEvent(new Event('afterprint'));
     expect(more).not.toHaveAttribute('open');
-    expect(screen.getAllByRole('heading', { level: 3 }).length).toBe(7);
-    expect(screen.getByText('Momo Files').closest('ul')?.children.length).toBe(4);
+    expect(screen.getAllByRole('heading', { level: 3 }).length).toBe(6);
+    expect(screen.getByText('Sticky Memo').closest('ul')?.children.length).toBe(3);
+    expect(screen.queryByText('Momo Files')).not.toBeInTheDocument();
   });
 
   it('moves keyboard focus to the section a sidebar link jumps to', async () => {
@@ -93,7 +100,7 @@ describe('portfolio routes', () => {
     expect(screen.queryByText(/010-|1992|naver/)).toBeNull();
     const projects = screen.getByRole('heading', { name: '업무 도구와 대표 프로젝트' }).closest('section')!;
     expect(within(projects).getAllByRole('heading', { level: 3 }).map(h => h.querySelector('a')?.textContent))
-      .toEqual(['DM Office', 'DM Skills', 'DDF Knowledge', 'Nia World']);
+      .toEqual(['DM Skills', 'DM Tool', 'DDF Knowledge', 'Nia World']);
   });
 
   it('moves to the top of the resume when it is opened from the home page', async () => {

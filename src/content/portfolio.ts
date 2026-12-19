@@ -32,19 +32,7 @@ export const portfolio: PortfolioEntry[] = [
     note: '업무에서 접근한 방식만 소개합니다. 실제 업무 데이터, 수식과 사내 템플릿은 공개하지 않습니다.',
   },
   {
-    slug: 'dm-office', kind: 'projects', group: 'tools', number: '01',
-    title: 'DM Office', label: 'CLINICAL DM / OFFICE ADD-IN',
-    summary: 'Excel과 Word에서 반복하던 문서 작업을 내 업무 순서에 맞춰 리본 버튼으로 묶은 로컬 VBA 애드인입니다.',
-    tags: ['Excel', 'Word', 'VBA · Ribbon'],
-    sections: [
-      { title: 'Excel: 위쪽 정렬부터 변경 표시까지', body: '긴 설명이 들어간 시트는 위쪽 정렬 버튼으로 정리하고, 표 테두리는 선택한 표에만 적용합니다. 변경된 문구는 원문에 취소선을, 새 문구에 빨간색을 표시해 나란히 확인할 수 있게 했습니다.' },
-      { title: 'Word: 자주 쓰는 서식을 리본에', body: '제목과 본문 스타일, 표 삽입과 서식, 목차와 필드 업데이트를 한 탭에 모았습니다. 문서를 작성하던 창에서 필요한 기능을 바로 고를 수 있습니다.' },
-      { title: '반복 작업은 버튼으로, 검토와 저장은 사람에게', body: '별도 웹 서비스나 AI 호출 없이 데스크톱 Office에서 실행되도록 만들었습니다. 변경 표시 도구는 파일을 자동 저장하지 않아 검토 후 저장할 수 있습니다.' },
-    ],
-    note: 'R71 Windows 테스트용 빌드입니다. 리본 구조와 버튼 연결 등 정적 검사 13개가 통과했습니다. Windows Office에서 설치와 버튼 동작은 아직 검증하지 않았습니다. 회사 문서와 실제 과제 데이터는 공개하지 않습니다.',
-  },
-  {
-    slug: 'dm-skills', kind: 'projects', group: 'tools', number: '02',
+    slug: 'dm-skills', kind: 'projects', group: 'tools', number: '01',
     title: 'DM Skills', label: 'DM WORK / AI SKILLS',
     summary: '변수 이름 추천, 쿼리 문구 작성, 문서 검토에 같은 기준을 적용하도록 임상시험 DM 업무를 AI 스킬로 정리했습니다.',
     tags: ['Clinical DM', 'CDASH · SDTM', 'AI Skills'],
@@ -55,7 +43,7 @@ export const portfolio: PortfolioEntry[] = [
     note: '실제 과제 정보와 사내 문서는 이 페이지에 공개하지 않습니다.',
   },
   {
-    slug: 'dm-tool', kind: 'projects', group: 'tools', number: '03',
+    slug: 'dm-tool', kind: 'projects', group: 'tools', number: '02',
     title: 'DM Tool', label: 'DM WORK / DESKTOP TOOL',
     summary: '검증 규칙과 데이터 정의서를 대조해 차이가 나는 항목을 표로 보여주는 데스크톱 도구입니다.',
     tags: ['Tauri', 'Rust', 'Anonymization'],
@@ -67,7 +55,7 @@ export const portfolio: PortfolioEntry[] = [
     note: '현재 제작 중인 개인 프로젝트입니다. 화면 시연과 기능 검증은 가상 문서로 합니다.',
   },
   {
-    slug: 'ddf-knowledge', kind: 'projects', group: 'tools', number: '04',
+    slug: 'ddf-knowledge', kind: 'projects', group: 'tools', number: '03',
     title: 'DDF Knowledge', label: 'STANDARDS / LEARNING',
     summary: '임상시험 데이터 표준을 다시 찾기 쉽게, CDISC·DDF·USDM·ICH M11의 출처와 버전을 기록한 색인입니다.',
     tags: ['CDISC', 'DDF · USDM', 'ICH M11'],
@@ -117,7 +105,6 @@ export const portfolio: PortfolioEntry[] = [
 
 export const alsoBuilding = [
   { title: 'Sticky Memo', body: '작은 캐릭터가 있는 Windows 데스크톱 메모 앱', tags: 'Tauri 2' },
-  { title: 'Momo Files', body: '작업 공간 중심의 Windows 파일 탐색기', tags: 'Rust · Tauri 2' },
   { title: 'AI Studio', body: '콘텐츠 제작 과정을 한 화면에 모으는 데스크톱 작업실 (프로토타입)', tags: 'Tauri · Rust' },
   { title: 'Personal AI Agents', body: '자료를 모으는 Knowledge Lab과 공모전을 찾는 Contest Hunter, 두 개의 로컬 우선 에이전트 (MVP)', tags: 'Python' },
 ];
@@ -131,11 +118,6 @@ export const workPrinciples = [
 export const entryPath = (entry: PortfolioEntry) => `/${entry.kind}/${entry.slug}`;
 
 export const projectCases: Record<string, { problem: string; built: string; verified: string }> = {
-  "dm-office": {
-    "problem": "Excel에서 셀을 다시 정렬하고 Word에서 같은 서식을 반복 적용하느라 문서 작업 흐름이 끊겼습니다.",
-    "built": "시트 위쪽 정렬, 변경 표시, Word 제목·표·목차처럼 자주 쓰는 작업을 맞춤 리본에 모았습니다.",
-    "verified": "R71 정적 검사 13개 통과. Windows Office 설치와 버튼 실행은 아직 검증하지 않았습니다."
-  },
   "dm-skills": {
     "problem": "변수명이나 쿼리 문구를 만들 때마다 업무 기준을 다시 설명해야 했습니다.",
     "built": "CDASH·SDTM을 우선하는 변수명 추천과 쿼리·문서 검토 절차를 스킬로 정리했습니다.",

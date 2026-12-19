@@ -78,10 +78,10 @@ export function HomePage() {
               <Link className="button button-primary" to="/projects/nia-world">협업 흐름 보기</Link>
             </li>
             <li className="featured-projects__card">
-              <p className="featured-projects__meta"><span aria-hidden="true">02</span> Excel · Word Add-in</p>
-              <h3>DM Office</h3>
-              <p className="featured-projects__description">위쪽 정렬, 표 테두리, 제목과 목차 정리처럼 자주 쓰는 작업을 리본 버튼으로 묶었습니다.</p>
-              <Link className="button" to="/projects/dm-office">리본 도구 보기</Link>
+              <p className="featured-projects__meta"><span aria-hidden="true">02</span> 데스크톱 도구</p>
+              <h3>DM Tool</h3>
+              <p className="featured-projects__description">검증 규칙과 데이터 정의서를 대조해 차이를 표로 보여주고, 식별정보를 가렸다가 되돌리는 도구입니다.</p>
+              <Link className="button" to="/projects/dm-tool">대조 도구 보기</Link>
             </li>
             <li className="featured-projects__card">
               <p className="featured-projects__meta"><span aria-hidden="true">03</span> 대회 예선 프로젝트</p>
