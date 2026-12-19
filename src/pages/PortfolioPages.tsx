@@ -40,6 +40,10 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
         <p className="lead">{entry.summary}</p>
         <Chips items={entry.tags} />
       </header>
+      {entry.screen && <figure className="project-screen">
+        <img src={entry.screen.src} width={entry.screen.width} height={entry.screen.height} alt={entry.screen.alt} loading="lazy" decoding="async" />
+        <figcaption>{entry.screen.caption}</figcaption>
+      </figure>}
       {projectCase && <section className="case-summary" aria-labelledby="case-heading">
         <h2 id="case-heading">프로젝트 한눈에 보기</h2>
         <dl>
