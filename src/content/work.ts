@@ -1,3 +1,5 @@
+// 홈과 이력서가 같이 쓰는 경력 사실(기간, 직함, 기관).
+// body는 이력서(/resume)에만 보인다.
 export const experience = [
   {
     period: '2016 — 2017',
@@ -47,22 +49,3 @@ export const automation = {
     '사람이 최종 확인해야 하는 지점을 더 분명하게 만들기',
   ],
 };
-
-export const skillGroups = [
-  {
-    title: 'Clinical',
-    items: ['Oncology', 'Protocol Review', 'eCRF 설계 · DB 구축', 'Data Cleaning · DB Lock', 'DVS Logic QC', 'Query Management', 'Study Setup · Validation', 'PMS', 'IIT', 'CDISC 표준 (학습 중)'],
-  },
-  {
-    title: 'EDC',
-    items: ['myTrial', 'CRScube', 'Maven'],
-  },
-  {
-    title: 'Workflow',
-    items: ['Workflow Standardization', 'SOP / Manual', 'QC', 'Rule Design', 'Process Improvement'],
-  },
-  {
-    title: 'Build',
-    items: ['SAS', 'Excel Automation', 'AI-assisted Development', 'React · TypeScript', 'Tauri · Rust'],
-  },
-];
