@@ -87,15 +87,15 @@ export const portfolio: PortfolioEntry[] = [
     slug: 'mukalang', kind: 'projects', group: 'products', number: '02',
     status: '제작 중',
     title: '무카랭', label: 'PERSONAL PRODUCT / LANGUAGE LEARNING',
-    summary: '매일 영어 패턴 두 개와 표현 하나를 연습하는 언어 학습 앱입니다. 학습용 AI는 기기 안에서 실행합니다.',
+    summary: '영어와 일본어를 한 앱에서 바꿔 가며 매일 10분씩 연습하는 언어 학습 앱입니다. 학습용 AI는 기기 안에서 실행합니다.',
     tags: ['React Native · Expo', 'On-device AI', 'Language Learning'],
     sections: [
-      { title: '단계별 패턴 노트', body: '일상에서 쓰는 영어 패턴을 단계별로 쌓을 수 있게 패턴 노트를 만들고 있고, 일본어 문법 노트와 내 카드도 함께 둡니다.' },
+      { title: '영어와 일본어를 한 앱에서', body: '오른쪽 위 버튼으로 언어를 바꿉니다. 영어는 단계별 핵심 표현과 패턴 노트로, 일본어는 가나부터 시작해 문장과 문법 노트로 이어집니다.' },
       { title: '주제가 있는 연습', body: '홈에서 주간 테마에 맞춘 오늘의 추천 연습을 보여줍니다.' },
       { title: '무료로, 기기 안에서', body: '유료 AI API를 쓰지 않고, 학습용 AI는 기기 안에서 돌아가도록 만들고 있습니다.' },
     ],
     note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
-    screen: { src: '/images/projects/mukalang.webp', width: 480, height: 906, alt: '무카랭 앱에서 일본어 문장을 떠올린 뒤 카드로 확인하는 복습 화면', caption: '실기기 화면 · 예시 데이터. 문장을 먼저 떠올리고 카드로 확인하는 복습 화면.' },
+    screen: { src: '/images/projects/mukalang.webp', width: 912, height: 900, alt: '무카랭 앱에서 일본어 홈 화면과 영어 홈 화면을 나란히 놓은 모습', caption: '실기기 화면. 일본어 홈(왼쪽)과 영어 홈(오른쪽), 오른쪽 위 버튼으로 언어를 바꿉니다.' },
   },
   {
     slug: 'nia-world', kind: 'projects', group: 'products', number: '03',
@@ -150,7 +150,7 @@ export const projectCases: Record<string, { problem: string; built: string; veri
   },
   "mukalang": {
     "problem": "매일 공부할 내용이 너무 많으면 짧게라도 연습하기 어려웠습니다.",
-    "built": "영어 패턴 두 개와 표현 하나를 보여주는 학습 흐름을 만들고 있습니다.",
+    "built": "영어는 단계별 핵심 표현, 일본어는 가나부터 문장까지 이어지는 하루 10분 학습 흐름을 한 앱에 만들고 있습니다.",
     "verified": "제작 중인 개인 앱입니다. 학습 효과를 검증했다는 의미는 아닙니다."
   },
   "nia-world": {
