@@ -38,6 +38,7 @@ function SiteLayout() {
         <Route path="/work/:slug" element={<PortfolioDetail kind="work" />} />
         <Route path="/projects" element={<PortfolioIndex kind="projects" />} />
         <Route path="/projects/nia-work" element={<Navigate to="/projects/nia-world" replace />} />
+        <Route path="/projects/dm-office" element={<Navigate to="/projects" replace />} />
         <Route path="/projects/:slug" element={<PortfolioDetail kind="projects" />} />
         <Route path="/story" element={<StoryPage />} />
         <Route path="*" element={<NotFoundPage />} />
