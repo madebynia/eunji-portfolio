@@ -15,7 +15,10 @@ export function ResumePage() {
     <div className="resume-layout">
       <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
       <div className="resume-toolbar">
-        <Link className="back-link" to="/">← EUNJI 홈</Link>
+        <nav className="resume-nav" aria-label="포트폴리오로 이동">
+          <Link className="back-link" to="/">← 포트폴리오 홈</Link>
+          <Link className="back-link" to="/#projects">프로젝트 보기</Link>
+        </nav>
         <button className="button" type="button" onClick={() => window.print()}>PDF로 저장</button>
       </div>
       <main id="main-content" className="resume" tabIndex={-1}>

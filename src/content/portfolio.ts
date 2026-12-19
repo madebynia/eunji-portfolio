@@ -11,6 +11,7 @@ export type PortfolioEntry = {
   tags: string[];
   sections: { title: string; body: string }[];
   note: string;
+  status?: string;
   screen?: { src: string; width: number; height: number; alt: string; caption: string };
 };
 
@@ -45,6 +46,7 @@ export const portfolio: PortfolioEntry[] = [
   },
   {
     slug: 'dm-tool', kind: 'projects', group: 'tools', number: '02',
+    status: '제작 중',
     title: 'DM Tool', label: 'DM WORK / DESKTOP TOOL',
     summary: '검증 규칙과 데이터 정의서를 대조해 차이가 나는 항목을 표로 보여주는 데스크톱 도구입니다.',
     tags: ['Tauri', 'Rust', 'Anonymization'],
@@ -57,6 +59,7 @@ export const portfolio: PortfolioEntry[] = [
   },
   {
     slug: 'ddf-knowledge', kind: 'projects', group: 'tools', number: '03',
+    status: '학습 색인',
     title: 'DDF Knowledge', label: 'STANDARDS / LEARNING',
     summary: '임상시험 데이터 표준을 다시 찾기 쉽게, CDISC·DDF·USDM·ICH M11의 출처와 버전을 기록한 색인입니다.',
     tags: ['CDISC', 'DDF · USDM', 'ICH M11'],
@@ -68,6 +71,7 @@ export const portfolio: PortfolioEntry[] = [
   },
   {
     slug: 'aka', kind: 'projects', group: 'products', number: '01',
+    status: '제작 중',
     title: 'AKA', label: 'PERSONAL PRODUCT / ANDROID',
     summary: '일정과 메모를 휴대폰 안의 AI로 분류해, 흩어진 생활 기록을 주제별로 다시 찾는 Android 앱입니다.',
     tags: ['React Native · Expo', 'On-device AI', 'Android'],
@@ -81,6 +85,7 @@ export const portfolio: PortfolioEntry[] = [
   },
   {
     slug: 'mukalang', kind: 'projects', group: 'products', number: '02',
+    status: '제작 중',
     title: '무카랭', label: 'PERSONAL PRODUCT / LANGUAGE LEARNING',
     summary: '매일 영어 패턴 두 개와 표현 하나를 연습하는 언어 학습 앱입니다. 학습용 AI는 기기 안에서 실행합니다.',
     tags: ['React Native · Expo', 'On-device AI', 'Language Learning'],
@@ -94,6 +99,7 @@ export const portfolio: PortfolioEntry[] = [
   },
   {
     slug: 'nia-world', kind: 'projects', group: 'products', number: '03',
+    status: '테스트 빌드',
     title: 'Nia World', label: 'PERSONAL PRODUCT / ANDROID',
     summary: '여러 AI 비서의 의견을 한 업무방에서 모으고, 휴대폰에서 대화와 진행 상황을 확인하는 개인용 앱입니다.',
     tags: ['Android', 'Capacitor', 'AI Collaboration'],
