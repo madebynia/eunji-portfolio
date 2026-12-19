@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { AIHighlights } from '../components/AIHighlights';
 import { entryPath, portfolio } from '../content/portfolio';
 import { profile } from '../content/profile';
-import { experience, skillGroups } from '../content/work';
+import { resume } from '../content/resume';
+import { experience } from '../content/work';
 
 const resumeProjects = ['dm-tool', 'dm-skills', 'ddf-knowledge', 'nia-world'];
 
@@ -21,7 +22,7 @@ export function ResumePage() {
         <header className="resume-head">
           <div>
             <h1>{profile.name}</h1>
-            <p className="resume-role">{profile.role}</p>
+            <p className="resume-role">{resume.role}</p>
           </div>
           <div>
             <a className="resume-email" href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -29,10 +30,10 @@ export function ResumePage() {
           </div>
         </header>
 
-        <p className="resume-summary">{profile.intro.join(' ')}</p>
+        <p className="resume-summary">{resume.summary.join(' ')}</p>
 
         <dl className="stats resume-stats">
-          {profile.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
+          {resume.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
         </dl>
 
         <section className="resume-block" aria-labelledby="resume-experience">
@@ -54,7 +55,7 @@ export function ResumePage() {
         <section className="resume-block" aria-labelledby="resume-skills">
           <h2 id="resume-skills">역량</h2>
           <dl className="row-list skill-rows">
-            {skillGroups.map(group => (
+            {resume.skillGroups.map(group => (
               <div key={group.title}>
                 <dt>{group.title}</dt>
                 <dd><ul className="chips">{group.items.map(item => <li className="chip" key={item}>{item}</li>)}</ul></dd>

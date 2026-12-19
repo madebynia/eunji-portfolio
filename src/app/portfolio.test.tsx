@@ -135,3 +135,16 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('heading', { level: 1, name: /임상 데이터의 반복 검증을/ })).toBeInTheDocument();
   });
 });
+
+describe('separate resume and home copy', () => {
+  it('reads the resume lead from resume.ts and the home lead from profile.ts', async () => {
+    const { resume } = await import('../content/resume');
+    const { profile } = await import('../content/profile');
+    renderRoute('/resume');
+    expect(screen.getByText(resume.role)).toBeInTheDocument();
+    expect(screen.getByText(resume.summary.join(' '))).toBeInTheDocument();
+    cleanup();
+    renderRoute('/');
+    expect(screen.getByText(profile.intro[0])).toBeInTheDocument();
+  });
+});
