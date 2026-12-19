@@ -136,6 +136,20 @@ describe('portfolio routes', () => {
   });
 });
 
+describe('project screenshots', () => {
+  it.each([['aka', 'AKA Android 앱의 캘린더'], ['mukalang', '무카랭 앱에서'], ['nia-world', 'Nia World Android 앱의']])('shows a captioned app screen on %s', (slug, alt) => {
+    renderRoute('/projects/' + slug);
+    const img = screen.getByRole('img', { name: new RegExp(alt) });
+    expect(img).toHaveAttribute('src', `/images/projects/${slug}.webp`);
+    expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(/예시/);
+  });
+
+  it('shows no screen on projects without a public capture', () => {
+    renderRoute('/projects/dm-tool');
+    expect(document.querySelector('.project-screen')).toBeNull();
+  });
+});
+
 describe('separate resume and home copy', () => {
   it('reads the resume lead from resume.ts and the home lead from profile.ts', async () => {
     const { resume } = await import('../content/resume');

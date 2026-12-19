@@ -280,3 +280,9 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
  .featured-projects__card { padding:13px 15px; }
  .featured-projects__description { margin-bottom:8px; }
 }
+
+/* 프로젝트 상세의 실제 화면 캡처 */
+.project-screen { margin: 28px 0 0; padding: clamp(12px, 3vw, 20px); background: var(--accent-wash); border: 1px solid var(--accent-line); border-radius: var(--radius); }
+.project-screen img { display: block; width: auto; max-width: 100%; height: auto; max-height: 560px; margin: 0 auto; }
+.project-screen figcaption { margin-top: 12px; font-size: 13px; color: var(--text-2); text-align: center; }
+@media print { .project-screen { break-inside: avoid; } .project-screen img { max-height: 320px; } }

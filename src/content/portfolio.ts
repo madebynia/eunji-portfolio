@@ -11,6 +11,7 @@ export type PortfolioEntry = {
   tags: string[];
   sections: { title: string; body: string }[];
   note: string;
+  screen?: { src: string; width: number; height: number; alt: string; caption: string };
 };
 
 export const portfolio: PortfolioEntry[] = [
@@ -76,6 +77,7 @@ export const portfolio: PortfolioEntry[] = [
       { title: '일상에 붙는 기능', body: '공휴일에 맞춰 옮겨지는 업무 루틴, 일정 동기화, Android 홈 화면 위젯을 만들었습니다.' },
     ],
     note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
+    screen: { src: '/images/projects/aka.webp', width: 900, height: 892, alt: 'AKA Android 앱의 캘린더 화면과 자연어로 기록하는 채팅 화면', caption: '실기기 화면 · 예시 데이터. 캘린더(왼쪽)와 자연어로 기록하는 채팅(오른쪽).' },
   },
   {
     slug: 'mukalang', kind: 'projects', group: 'products', number: '02',
@@ -88,6 +90,7 @@ export const portfolio: PortfolioEntry[] = [
       { title: '무료로, 기기 안에서', body: '유료 AI API를 쓰지 않고, 학습용 AI는 기기 안에서 돌아가도록 만들고 있습니다.' },
     ],
     note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
+    screen: { src: '/images/projects/mukalang.webp', width: 480, height: 906, alt: '무카랭 앱에서 일본어 문장을 떠올린 뒤 카드로 확인하는 복습 화면', caption: '실기기 화면 · 예시 데이터. 문장을 먼저 떠올리고 카드로 확인하는 복습 화면.' },
   },
   {
     slug: 'nia-world', kind: 'projects', group: 'products', number: '03',
@@ -100,6 +103,7 @@ export const portfolio: PortfolioEntry[] = [
       { title: '정리와 최종 판단은 분리', body: '예를 들어 여러 비서가 공모전 후보를 모으면, 한 비서가 중복을 정리하고 사용자가 원문과 지원 여부를 확인합니다.' },
     ],
     note: '개인 프로젝트입니다. Android 테스트 APK 빌드를 확인했습니다. 실기기 검증과 회의 결과의 자동 게시 기능은 검증 범위에 포함하지 않습니다.',
+    screen: { src: '/images/projects/nia-world.webp', width: 1200, height: 840, alt: 'Nia World Android 앱의 업무방, 비서 대시보드, 스레드 브리핑 화면', caption: '실기기 화면 · 대화와 개인정보는 예시로 교체. 업무방, 비서 대시보드, 스레드 브리핑.' },
   },
 ];
 
