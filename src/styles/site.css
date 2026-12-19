@@ -285,6 +285,7 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .featured-projects__card--lead .featured-projects__link { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
   .featured-projects__card--lead .featured-projects__shot { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
   .featured-projects__card--lead .featured-projects__text { justify-content: center; padding: 24px; }
+  .featured-projects__card--lead .featured-projects__more { margin-top: 4px; }
 }
 @media (max-width: 640px) {
   .featured-projects__list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
