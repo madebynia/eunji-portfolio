@@ -151,7 +151,14 @@ describe('project screenshots', () => {
     renderRoute('/projects/' + slug);
     const img = screen.getByRole('img', { name: new RegExp(alt) });
     expect(img).toHaveAttribute('src', `/images/projects/${slug}.webp`);
-    expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(/예시/);
+    expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(/실기기 화면/);
+  });
+
+  it('presents 무카랭 as an English and Japanese app with both home screens', () => {
+    renderRoute('/projects/mukalang');
+    expect(screen.getByText(/영어와 일본어를 한 앱에서 바꿔 가며/, { selector: 'p.lead' })).toBeVisible();
+    expect(screen.getByRole('img', { name: /일본어 홈 화면과 영어 홈 화면/ })).toBeVisible();
+    expect(screen.queryByText(/영어 패턴 두 개와 표현 하나/)).not.toBeInTheDocument();
   });
 
   it('shows no screen on projects without a public capture', () => {
