@@ -309,6 +309,7 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 @media print { .resume-layout .resume-points { gap: 2px; font-size: 12px; } }
 
 /* 이력서 상단 이동 */
+.resume-toolbar .button { flex: none; white-space: nowrap; }
 .resume-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 
 /* 폰 상단 메뉴: 핵심 항목만, 넘치면 오른쪽이 흐려져 밀 수 있다는 걸 보여준다 */
