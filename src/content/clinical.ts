@@ -3,7 +3,7 @@
 export const clinical = {
   ko: {
     cycleTitle: '임상시험 DM 전주기 경험',
-    cycle: ['EDC Setup', 'Validation', '쿼리 · 데이터 클리닝', 'Medical Coding', 'SAE Reconciliation', 'DB Lock'],
+    cycle: ['EDC Setup', 'Validation', 'Query Management · Data Cleaning', 'Medical Coding', 'SAE Reconciliation', 'DB Lock'],
     edcTitle: 'EDC 경험',
     edc: [
       { note: 'EDC setup 자격 보유 · setup 경험', systems: ['CRScube'] },
@@ -13,7 +13,7 @@ export const clinical = {
   },
   en: {
     cycleTitle: 'Full Data Management Cycle',
-    cycle: ['EDC Setup', 'Validation', 'Queries · Data Cleaning', 'Medical Coding', 'SAE Reconciliation', 'Database Lock'],
+    cycle: ['EDC Setup', 'Validation', 'Query Management · Data Cleaning', 'Medical Coding', 'SAE Reconciliation', 'Database Lock'],
     edcTitle: 'EDC Systems',
     edc: [
       { note: 'Certified for study setup · setup experience', systems: ['CRScube'] },

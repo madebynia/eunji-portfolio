@@ -6,7 +6,7 @@ export const profile = {
   sidebarLead: '암 병동 간호사에서 임상 데이터 매니저로. 임상시험 DM 전주기를 경험하고, 반복되는 업무를 기준과 자동화로 줄입니다.',
   headline: ['임상 데이터의 반복 검증을,', '기준과 자동화로 줄입니다.'],
   intro: [
-    'EDC Setup과 Validation부터 Medical Coding, SAE Reconciliation, DB Lock까지 임상시험 DM 전주기를 경험했습니다. EDC는 CRScube, Maven CDMS, myTrial, iCReaT, Velos eResearch 5종을 다뤘습니다.',
+    'EDC Setup과 Validation부터 Query Management와 Data Cleaning, Medical Coding, SAE Reconciliation, DB Lock까지 임상시험 DM 전주기를 경험했습니다. EDC는 CRScube, Maven CDMS, myTrial, iCReaT, Velos eResearch 5종을 다뤘습니다.',
     '암 외과병동 간호사로 시작해 국립암센터에서 항암 임상연구를 다뤘고, 흩어진 업무 기준을 문서와 검증 규칙으로 정리했습니다. 반복되는 문서와 일정 업무는 Excel로 자동화해 줄여 왔습니다.',
   ],
   education: [
@@ -21,7 +21,7 @@ export const profile = {
   ],
   facts: [
     { label: '분야', value: 'Oncology · Clinical Data' },
-    { label: '현재', value: 'EDC Setup · 데이터 검증 · 쿼리' },
+    { label: '현재', value: 'EDC Setup · Validation · Query Management' },
     { label: '만드는 것', value: 'Excel 자동화 · 데스크톱/모바일 앱' },
     { label: '공부하는 것', value: 'CDISC 표준 · 로컬 AI' },
   ],

@@ -229,7 +229,7 @@ describe('full trial cycle and EDC experience', () => {
     const steps = within(screen.getByRole('region', { name: cycle })).getAllByRole('listitem').map(item => item.textContent);
     expect(steps).toHaveLength(6);
     expect(steps[0]).toBe('EDC Setup');
-    expect(steps).toEqual(expect.arrayContaining(['Medical Coding', 'SAE Reconciliation']));
+    expect(steps).toEqual(expect.arrayContaining(['Query Management · Data Cleaning', 'Medical Coding', 'SAE Reconciliation']));
     const systems = within(screen.getByRole('region', { name: edc })).getAllByRole('definition').map(item => item.textContent);
     expect(systems).toEqual(['CRScube', 'Maven CDMS', 'myTrial · iCReaT · Velos eResearch']);
   });
