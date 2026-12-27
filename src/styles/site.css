@@ -342,3 +342,19 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .dm-links div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media print { .related { display: none; } .detail-block { break-inside: avoid; } }
+
+/* 이력서 인쇄: A4 2쪽 안에 들어오게 간격만 줄인다 */
+@media print {
+  .resume-layout .resume-block { margin-top: 14px; }
+  .resume-layout .resume-block .row-list > li, .resume-layout .resume-block .row-list > div { padding: 8px 0; }
+  .resume-layout .resume-block .row-list > :first-child { padding-top: 0; }
+  .resume-layout .row-title, .resume-layout #ai-highlights .row-title, .resume-layout .resume-items h3, .resume-layout .resume-creds h3 { font-size: 13px; }
+  .resume-layout .row-meta, .resume-layout .period, .resume-layout .resume-email { font-size: 12px; }
+  .resume-layout .row-body, .resume-layout .resume-points { margin-top: 4px; }
+  .resume-layout .resume-items { gap: 8px; }
+  .resume-layout .resume-bullets, .resume-layout .resume-cred-meta { font-size: 11px; }
+  .resume-layout .resume-more { display: none; }
+  .resume-layout .resume-creds li { grid-template-columns: 150px minmax(0, 1fr) auto; padding: 4px 0; }
+  .resume-layout .resume-summary, .resume-layout .resume-stats { margin-top: 12px; }
+  .resume-layout .resume-head { padding-bottom: 12px; }
+}
