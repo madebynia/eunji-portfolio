@@ -17,7 +17,7 @@ export const profile = {
     { period: '', title: 'CRScube EDC setup 자격 보유', meta: 'EDC' },
     { period: '2015', title: '간호사 면허', meta: '보건복지부' },
     { period: '2018', title: 'TOEIC 830', meta: '영어' },
-    { period: '2023', title: 'aDSP 데이터분석 준전문가', meta: '한국데이터산업진흥원' },
+    { period: '2023', title: 'ADsP 데이터분석 준전문가', meta: '한국데이터산업진흥원' },
   ],
   facts: [
     { label: '분야', value: 'Oncology · Clinical Data' },
