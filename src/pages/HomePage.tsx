@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ClinicalExperience } from '../components/ClinicalExperience';
 import { AIHighlights } from '../components/AIHighlights';
 import { ProjectGroups } from '../components/EntryList';
 import { workPrinciples } from '../content/portfolio';
@@ -134,6 +135,7 @@ export function HomePage() {
       <section id="career" className="section" aria-labelledby="career-heading">
         <p className="eyebrow">Career</p>
         <h2 id="career-heading">경력</h2>
+        <ClinicalExperience level="h3" className="career-block" idPrefix="home" />
         <dl className="facts career-facts">
           {profile.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
         </dl>

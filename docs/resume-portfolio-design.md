@@ -5,7 +5,7 @@
 
 ## 구성
 - `/`: 이름, 소개, 단발 아바타, 경력 타임라인, 역량, WORK와 PROJECTS 대표 항목, 기존 공개 연락 링크.
-- `/work`: Clinical Data, 업무 표준화, 문서화, 자동화 업무 목록.
+- `/work`: 임상시험 DM 전주기와 EDC, 업무 표준화, 문서화, 자동화 업무 목록.
 - `/work/clinical-data`: 공개 가능한 기존 Clinical Data 및 표준화 경험.
 - `/work/automation`: 기존 Excel 자동화 경험과 접근 방식.
 - `/projects`: 업무에서 이어진 공부(DDF Knowledge), 제품(AKA, 무카랭, Nia World), 그 밖에 만들고 있는 것(상세 페이지 없는 짧은 목록).

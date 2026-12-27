@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { ClinicalExperience } from '../components/ClinicalExperience';
 import { Chips, EntryList, ProjectGroups } from '../components/EntryList';
 import { entryPath, findEntry, portfolio, projectCases } from '../content/portfolio';
 
@@ -10,7 +11,7 @@ export function PortfolioIndex({ kind }: { kind: 'work' | 'projects' }) {
       <header className="page-head">
         <p className="eyebrow">{isWork ? 'Work' : 'Projects'}</p>
         <h1>{isWork ? '업무 경험' : '프로젝트'}</h1>
-        <p className="lead">{isWork ? 'Clinical Data를 다루며, 일하는 방식을 더 낫게 만든 경험입니다.' : '어떤 문제를 보고 무엇을 만들었는지, 어디까지 확인했는지 프로젝트별로 정리했습니다.'}</p>
+        <p className="lead">{isWork ? 'EDC Setup부터 DB Lock까지 임상시험 DM 전주기를 경험하며, 일하는 방식을 더 낫게 만들었습니다.' : '어떤 문제를 보고 무엇을 만들었는지, 어디까지 확인했는지 프로젝트별로 정리했습니다.'}</p>
         {isWork && <p className="role-caption">Data Management Associate</p>}
       </header>
       {isWork ? <>
@@ -53,6 +54,7 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
           <div><dt>확인 범위</dt><dd>{projectCase.verified}</dd></div>
         </dl>
       </section>}
+      {entry.clinicalExperience && <ClinicalExperience className="detail-block" idPrefix="work" />}
       {entry.dmLinks && <section className="detail-block" aria-labelledby="dm-heading">
         <h2 id="dm-heading">{entry.dmLinks.title}</h2>
         <dl className="dm-links">

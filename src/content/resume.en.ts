@@ -1,15 +1,15 @@
 // 영문 이력서(/resume/en) 문구. 한글 이력서(resume.ts, work.ts, profile.ts)에 있는 사실만 옮긴다.
 // 한쪽 사실을 고치면 다른 쪽도 같이 고친다.
 export const resumeEn = {
-  role: 'Clinical Data Management · Study Setup, Data Validation, Database Lock',
+  role: 'Clinical Data Management · EDC Setup to Database Lock',
   summary: [
-    'Clinical data management professional with an oncology nursing background and hands-on experience from protocol review, eCRF design and database build through study setup, validation, query management, data cleaning and database lock.',
-    'At the National Cancer Center in Korea, performed logic QC of data validation checks for about 30 oncology studies and developed the SOPs and validation manual that standardized the work. Has also automated recurring document and scheduling work in Excel.',
+    'Clinical data management professional with experience across the full trial data cycle: EDC setup and validation, query management and data cleaning, medical coding, SAE reconciliation and database lock. Has worked in five EDC systems (CRScube, Maven CDMS, myTrial, iCReaT and Velos eResearch) and is certified for study setup in CRScube EDC.',
+    'At the National Cancer Center in Korea, performed logic QC of data validation checks for about 30 oncology studies and developed the SOPs and validation manual that standardized the work. Brings an oncology nursing background and an understanding of chemotherapy and its side effects to data review.',
   ],
   stats: [
     { value: 'About 30', label: 'Oncology studies: validation logic QC' },
     { value: '3 h → 1 h', label: 'Weekly recurring work, automated in Excel' },
-    { value: '3 EDC systems', label: 'myTrial · CRScube · Maven' },
+    { value: '5 EDC systems', label: 'Certified for study setup in CRScube' },
   ],
   experience: [
     {
@@ -17,7 +17,7 @@ export const resumeEn = {
       title: 'Data Management Associate',
       place: 'JNPMEDI · Data Management',
       points: [
-        'Carry out clinical data management work from study setup through data validation and query issuance.',
+        'Carry out clinical data management work from study setup through data validation and query issuance, using Maven CDMS.',
         'Recently responsible for the setup and validation of an investigator-initiated medical device trial.',
       ],
     },
@@ -26,7 +26,7 @@ export const resumeEn = {
       title: 'Oncology Clinical Research & Data',
       place: 'National Cancer Center, Korea · Center for Clinical Trials',
       points: [
-        'Carried out the full data management process, mainly for investigator-initiated trials (IITs): protocol review, eCRF design and database build, data cleaning and database lock.',
+        'Carried out the full data management process, mainly for investigator-initiated trials (IITs): protocol review, eCRF design and database build, data cleaning and database lock, using myTrial, iCReaT and Velos eResearch.',
         'Performed logic QC of data validation checks for about 30 oncology studies, including anticancer drug, medical device and aspirin studies.',
         'Developed SOPs, a data validation specification (DVS) manual and DVS logic to standardize how the team worked.',
         'Worked with sponsors, CRAs, principal investigators and CRCs, and also handled study administration, contracts and hiring.',
@@ -45,15 +45,11 @@ export const resumeEn = {
   skillGroups: [
     {
       title: 'Data Management',
-      items: ['Protocol Review', 'eCRF Design · Database Build', 'Study Setup · Validation', 'DVS Logic QC (Edit Checks)', 'UAT Scripts', 'Query Management', 'Data Cleaning · Database Lock'],
+      items: ['Protocol Review', 'eCRF Design · Database Build', 'EDC Setup · Validation', 'DVS Logic QC (Edit Checks)', 'UAT Scripts', 'Query Management · Data Cleaning', 'Medical Coding', 'SAE Reconciliation', 'Database Lock'],
     },
     {
       title: 'Study',
       items: ['Oncology', 'Investigator-Initiated Trials', 'Post-Marketing Surveillance', 'Medical Devices', 'CDISC Standards (studying)'],
-    },
-    {
-      title: 'EDC',
-      items: ['myTrial', 'CRScube', 'Maven'],
     },
     {
       title: 'Process',
@@ -84,6 +80,7 @@ export const resumeEn = {
   ],
   education: [
     { period: '2011 — 2015', title: 'The University of Suwon, Department of Nursing', meta: 'Graduated' },
+    { period: '', title: 'Certified for study setup in CRScube EDC', meta: 'EDC' },
     { period: '2015', title: 'Registered Nurse License', meta: 'Ministry of Health and Welfare, Korea' },
     { period: '2018', title: 'TOEIC 830', meta: 'English' },
     { period: '2023', title: 'ADsP (Advanced Data Analytics Semi-Professional)', meta: 'Korea Data Agency' },

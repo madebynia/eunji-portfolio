@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ClinicalExperience } from '../components/ClinicalExperience';
 import { AIHighlights } from '../components/AIHighlights';
 import { entryPath, portfolio } from '../content/portfolio';
 import { profile } from '../content/profile';
@@ -32,7 +33,9 @@ export function ResumePage() {
           </div>
         </header>
 
-        <p className="resume-summary">{resume.summary.join(' ')}</p>
+        <div className="resume-summary">{resume.summary.map(text => <p key={text}>{text}</p>)}</div>
+
+        <ClinicalExperience className="resume-block" idPrefix="resume" />
 
         <dl className="stats resume-stats">
           {resume.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}

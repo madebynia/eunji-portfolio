@@ -119,7 +119,7 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'EUNJI' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).toBeNull();
     expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent))
-      .toEqual(['Experience', 'Skills', 'Projects', 'AI Awards & Competitions', 'Education & Credentials']);
+      .toEqual(['Full Data Management Cycle', 'EDC Systems', 'Experience', 'Skills', 'Projects', 'AI Awards & Competitions', 'Education & Credentials']);
     expect(screen.getByRole('button', { name: 'Save as PDF' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'DDF Knowledge' })).toHaveAttribute('href', '/projects/ddf-knowledge');
     expect(screen.queryByText(/010-|1992|naver|DM Office|Momo Files|Nia Teams/)).toBeNull();
@@ -218,6 +218,31 @@ describe('project details tied to data management work', () => {
   });
 });
 
+describe('full trial cycle and EDC experience', () => {
+  it.each([
+    ['/', '임상시험 DM 전주기 경험', 'EDC 경험'],
+    ['/work/clinical-data', '임상시험 DM 전주기 경험', 'EDC 경험'],
+    ['/resume', '임상시험 DM 전주기 경험', 'EDC 경험'],
+    ['/resume/en', 'Full Data Management Cycle', 'EDC Systems'],
+  ])('shows the same steps and systems on %s', (path, cycle, edc) => {
+    renderRoute(path);
+    const steps = within(screen.getByRole('region', { name: cycle })).getAllByRole('listitem').map(item => item.textContent);
+    expect(steps).toHaveLength(6);
+    expect(steps[0]).toBe('EDC Setup');
+    expect(steps).toEqual(expect.arrayContaining(['Medical Coding', 'SAE Reconciliation']));
+    const systems = within(screen.getByRole('region', { name: edc })).getAllByRole('definition').map(item => item.textContent);
+    expect(systems).toEqual(['CRScube', 'Maven CDMS', 'myTrial · iCReaT · Velos eResearch']);
+  });
+
+  it('lists the CRScube setup certification without a made-up title or year', () => {
+    renderRoute('/resume');
+    expect(screen.getByRole('heading', { name: 'CRScube EDC setup 자격 보유' }).closest('li')).not.toHaveTextContent(/\d{4}/);
+    cleanup();
+    renderRoute('/resume/en');
+    expect(screen.getByRole('heading', { name: 'Certified for study setup in CRScube EDC' }).closest('li')).not.toHaveTextContent(/\d{4}/);
+  });
+});
+
 describe('unreleased work tools stay off the site', () => {
   const unreleased = /DM Tool|DM Skills|dm-tool|dm-skills/;
 
@@ -240,7 +265,7 @@ describe('separate resume and home copy', () => {
     const { profile } = await import('../content/profile');
     renderRoute('/resume');
     expect(screen.getByText(resume.role)).toBeInTheDocument();
-    expect(screen.getByText(resume.summary.join(' '))).toBeInTheDocument();
+    expect(screen.getByText(resume.summary[0])).toBeInTheDocument();
     cleanup();
     renderRoute('/');
     expect(screen.getByText(profile.intro[0])).toBeInTheDocument();

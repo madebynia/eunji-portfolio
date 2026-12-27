@@ -358,3 +358,32 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .resume-layout .resume-summary, .resume-layout .resume-stats { margin-top: 12px; }
   .resume-layout .resume-head { padding-bottom: 12px; }
 }
+
+/* 임상시험 전주기 흐름: 넓은 화면과 인쇄는 왼쪽에서 오른쪽, 폰은 위에서 아래 */
+.trial-flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.trial-flow li { position: relative; padding: 20px 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.trial-flow li::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.trial-flow li::after { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 1px; background: var(--accent-line); }
+.trial-flow li:last-child::after { right: auto; width: 11px; }
+.edc-systems { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.resume-summary p + p { margin-top: 8px; }
+.career-block { margin: 0 0 28px; }
+.career-block h3 { margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+@media (max-width: 640px) {
+  .trial-flow { grid-template-columns: minmax(0, 1fr); }
+  .trial-flow li { padding: 0 0 12px 24px; font-size: 14px; }
+  .trial-flow li:last-child { padding-bottom: 0; }
+  .trial-flow li::before { top: 5px; }
+  .trial-flow li::after { top: 5px; right: auto; bottom: -5px; left: 5px; width: 1px; height: auto; }
+  .trial-flow li:last-child::after { display: none; }
+  .edc-systems { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .trial-flow { break-inside: avoid; }
+  .resume-layout .trial-flow li { padding-top: 17px; font-size: 11px; }
+  .trial-flow li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .edc-systems { break-inside: avoid; }
+  .resume-layout .edc-systems div { padding: 7px 12px; }
+  .resume-layout .edc-systems dt { font-size: 11px; }
+  .resume-layout .edc-systems dd { font-size: 12px; }
+}

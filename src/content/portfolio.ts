@@ -13,6 +13,8 @@ export type PortfolioEntry = {
   note: string;
   status?: string;
   screen?: { src: string; width: number; height: number; alt: string; caption: string };
+  // 임상시험 전주기 흐름과 EDC 목록을 상세 페이지에 보여준다
+  clinicalExperience?: boolean;
   // DM 업무와 이어지는 점
   dmLinks?: { title: string; items: { task: string; body: string }[] };
   // 같이 보면 좋은 페이지 (slug)
@@ -23,8 +25,9 @@ export const portfolio: PortfolioEntry[] = [
   {
     slug: 'clinical-data', kind: 'work', number: '01',
     title: 'Clinical Data & Standardization', label: 'CLINICAL DATA / SYSTEMS',
-    summary: '흩어진 업무 기준을 정리하고, 함께 사용할 수 있는 문서와 검증 로직으로 만듭니다.',
-    tags: ['Clinical Data', 'SOP / Manual', 'DVS Logic'],
+    summary: '임상시험 DM 전주기를 경험하며, 흩어진 업무 기준을 함께 쓸 수 있는 문서와 검증 로직으로 만들었습니다.',
+    tags: ['DM 전주기', 'EDC 5종', 'SOP / Manual', 'DVS Logic'],
+    clinicalExperience: true,
     sections: standardizationItems.map(item => ({ title: item.title, body: item.body })),
     note: '회사 내부 문서, 실제 Study 정보, 세부 검증 Logic과 사내 템플릿은 공개하지 않습니다.',
     related: ['automation', 'ddf-knowledge'],
