@@ -153,7 +153,7 @@ export const portfolio: PortfolioEntry[] = [
       { title: '밖으로 나가는 일은 내가 확인', body: '다른 비서에게 내용을 넘기기 전에 확인 카드로 한 번 더 묻습니다. 글은 Studio에서 제목 세 가지와 검수 결과를 보고 임시저장까지만 하고, 발행은 직접 합니다.' },
     ],
     dmLinks: {
-      title: 'DM 업무 방식에서 가져온 것',
+      title: 'DM 업무와 통하는 점',
       items: [
         { task: '독립 QC', body: '만든 쪽이 아닌 다른 쪽이 결과를 검수' },
         { task: '승인', body: '되돌리기 어려운 일은 사람이 확인한 뒤에 진행' },

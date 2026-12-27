@@ -43,7 +43,7 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
       </header>
       {entry.screen && <figure className="project-screen">
         <img src={entry.screen.src} width={entry.screen.width} height={entry.screen.height} alt={entry.screen.alt} loading="lazy" decoding="async" />
-        <figcaption>{entry.screen.caption}</figcaption>
+        <figcaption>{entry.screen.caption} <a className="screen-zoom" href={entry.screen.src}>크게 보기</a></figcaption>
       </figure>}
       {projectCase && <section className="case-summary" aria-labelledby="case-heading">
         <h2 id="case-heading">프로젝트 한눈에 보기</h2>

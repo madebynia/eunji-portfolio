@@ -182,6 +182,7 @@ describe('project screenshots', () => {
     const img = screen.getByRole('img', { name: new RegExp(alt) });
     expect(img).toHaveAttribute('src', `/images/projects/${slug}.webp`);
     expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(caption);
+    expect(screen.getByRole('link', { name: '크게 보기' })).toHaveAttribute('href', `/images/projects/${slug}.webp`);
   });
 
   it('presents 무카랭 as an English and Japanese app with both home screens', () => {

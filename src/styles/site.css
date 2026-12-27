@@ -325,6 +325,9 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 @media print { .project-screen { break-inside: avoid; } .project-screen img { max-height: 320px; } }
 
 /* 상세 페이지: 전후 예시, DM 업무 연결, 관련 페이지 */
+.page .detail-sections h2 { font-size: clamp(18px, 2vw, 21px); }
+.screen-zoom { display: inline-block; padding: 6px 4px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media print { .screen-zoom { display: none; } }
 .detail-block { margin: 0 0 42px; }
 .page .detail-block h2, .page .related h2 { margin: 0 0 14px; font-size: clamp(19px, 2.2vw, 24px); }
 .example-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
