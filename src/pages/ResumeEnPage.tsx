@@ -60,7 +60,7 @@ export function ResumeEnPage() {
         </section>
 
         <section className="resume-block" aria-labelledby="resume-en-projects">
-          <h2 id="resume-en-projects">Tools & Projects</h2>
+          <h2 id="resume-en-projects">Projects</h2>
           <ul className="resume-items">
             {resumeEn.projects.map(project => (
               <li key={project.slug}>

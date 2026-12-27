@@ -80,7 +80,7 @@ export function ResumePage() {
         </section>
 
         <section className="resume-block" aria-labelledby="resume-projects">
-          <h2 id="resume-projects">업무 도구와 대표 프로젝트</h2>
+          <h2 id="resume-projects">대표 프로젝트</h2>
           <ul className="resume-items">
             {projects.map(entry => (
               <li key={entry.slug}>

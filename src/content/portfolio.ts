@@ -3,7 +3,7 @@ import { automation, standardizationItems } from './work';
 export type PortfolioEntry = {
   slug: string;
   kind: 'work' | 'projects';
-  group?: 'tools' | 'products';
+  group?: 'study' | 'products';
   number: string;
   title: string;
   label: string;
@@ -13,9 +13,7 @@ export type PortfolioEntry = {
   note: string;
   status?: string;
   screen?: { src: string; width: number; height: number; alt: string; caption: string };
-  // 지어낸 값으로 보여주는 전후 예시. 실제 데이터는 넣지 않는다.
-  example?: { title: string; columns: [string, string, string]; rows: [string, string, string][]; caption: string };
-  // DM 업무 단계마다 이 프로젝트가 맡는 일
+  // DM 업무와 이어지는 점
   dmLinks?: { title: string; items: { task: string; body: string }[] };
   // 같이 보면 좋은 페이지 (slug)
   related?: string[];
@@ -29,7 +27,7 @@ export const portfolio: PortfolioEntry[] = [
     tags: ['Clinical Data', 'SOP / Manual', 'DVS Logic'],
     sections: standardizationItems.map(item => ({ title: item.title, body: item.body })),
     note: '회사 내부 문서, 실제 Study 정보, 세부 검증 Logic과 사내 템플릿은 공개하지 않습니다.',
-    related: ['dm-tool', 'dm-skills', 'ddf-knowledge'],
+    related: ['automation', 'ddf-knowledge'],
   },
   {
     slug: 'automation', kind: 'work', number: '02', title: automation.title,
@@ -39,67 +37,10 @@ export const portfolio: PortfolioEntry[] = [
       title: ['반복 입력 줄이기', '수정에 유연한 흐름', '확인 지점 명확히 하기'][index], body,
     })),
     note: '업무에서 접근한 방식만 소개합니다. 실제 업무 데이터, 수식과 사내 템플릿은 공개하지 않습니다.',
-    related: ['dm-tool', 'dm-skills'],
+    related: ['clinical-data'],
   },
   {
-    slug: 'dm-skills', kind: 'projects', group: 'tools', number: '01',
-    title: 'DM Skills', label: 'DM WORK / AI SKILLS',
-    summary: 'CRF 변수명 추천부터 UAT, 쿼리, SAE 연동 확인, 문서 검토까지 임상시험 DM 업무를 단계별 AI 스킬로 정리했습니다.',
-    tags: ['Clinical DM', 'CDASH · SDTM', 'AI Skills'],
-    dmLinks: {
-      title: 'DM 업무 단계별 스킬',
-      items: [
-        { task: '셋업', body: 'CRF 변수 코드 추천(CDASH·SDTM 우선), EDC 설정을 바꿀 때 영향받는 범위와 테스트 항목 정리' },
-        { task: 'UAT', body: '가상 대상자에 넣을 값 설계, 스크립트 작성, 결과와 이슈 정리' },
-        { task: '쿼리', body: 'DVS 기준 SAS 쿼리 작성과 결과 점검, 기관에 보낼 중립적인 Query Message 작성' },
-        { task: 'SAE', body: 'SAE 보고 항목과 eCRF·DB Spec의 연동 대조, 테스트용 영문 Narrative 작성' },
-        { task: '문서 · 소통', body: 'DMP·DVS 같은 문서 검토, 변경 절차 점검, 변경 문의와 주간 보고 정리' },
-      ],
-    },
-    sections: [
-      { title: '한 번에 하나씩, 업무 단위로', body: '큰 프롬프트 하나로 묶지 않고 실제로 자주 하는 일 단위로 나눴습니다. 스킬마다 언제 쓰는지, 무엇을 받아 무엇을 내놓는지, 비슷한 일은 어느 스킬로 넘기는지 적었습니다.' },
-      { title: '공개 표준을 기준으로', body: 'CDISC 같은 공개 표준과 일반적인 DM 절차를 기준으로 삼았습니다. AI는 초안을 만들고, 최종 확인과 판단은 사람이 합니다.' },
-    ],
-    note: '실제 과제 정보와 사내 문서는 이 페이지에 공개하지 않습니다.',
-    related: ['dm-tool', 'clinical-data'],
-  },
-  {
-    slug: 'dm-tool', kind: 'projects', group: 'tools', number: '02',
-    status: '제작 중',
-    title: 'DM Tool', label: 'DM WORK / DESKTOP TOOL',
-    summary: '문서 대조, 익명화, 테스트 케이스와 가상 데이터 만들기까지 DM의 반복 확인을 한곳에서 하는 Windows 데스크톱 도구입니다.',
-    tags: ['Tauri', 'Rust', 'Anonymization'],
-    example: {
-      title: '익명화 예시',
-      columns: ['항목', '바꾸기 전', '바꾼 뒤'],
-      rows: [
-        ['성명', '홍길동', '김가온'],
-        ['연락처', '010-1234-5678', '010-0000-0001'],
-        ['대상자번호', 'S-001-012', 'K-739-405'],
-        ['기관', '예시병원', '가상병원1'],
-        ['체중', '61.5', '61.5 (그대로)'],
-      ],
-      caption: '모두 지어낸 값입니다. 값의 모양은 남기고 사람과 기관을 알 수 있는 정보만 바꿉니다. 같은 값은 파일이 달라도 같은 가명이 되고, 나중에 원래 값으로 되돌릴 수 있습니다.',
-    },
-    dmLinks: {
-      title: 'DM 업무에서 맡는 일',
-      items: [
-        { task: '문서 대조', body: 'DB Spec과 DVS의 차이, 새 버전에서 바뀐 항목, 엑셀 파일의 전후 차이를 표로 표시' },
-        { task: '검증 준비', body: 'DVS 조건을 읽어 테스트 케이스 초안을 만들고, 규칙을 어긴 행의 정답표가 있는 가상 데이터 생성' },
-        { task: '자료 공유', body: '엑셀·CSV·워드 문서에서 식별정보를 가리고 되돌리기' },
-      ],
-    },
-    sections: [
-      { title: '규칙으로 찾을 수 있는 건 먼저 찾기', body: 'DVS와 DB Spec 사이의 차이처럼 규칙으로 확인할 수 있는 것은 도구가 먼저 찾아 표로 보여줍니다. 원본이나 양식은 자동으로 바꾸지 않고, 수정은 사람이 직접 합니다.' },
-      { title: '실제 값 대신 가상 데이터로', body: 'SAS 코드처럼 AI의 도움을 받을 일이 생기면 실제 값 대신 같은 형식의 가상 데이터를 씁니다. 규칙을 어긴 행을 미리 알고 있어서, 만든 코드가 맞게 찾아내는지 비교할 수 있습니다.' },
-      { title: '자료는 PC 안에서만', body: '넣은 파일은 PC 안에서만 처리하고, 원래 값과 가명을 잇는 대응표는 결과 파일과 따로 보관합니다.' },
-      { title: '놓칠 수 있다는 것도 알려주기', body: '이름과 회사명은 규칙과 사전으로 찾기 때문에 빠질 수 있습니다. 그래서 저장하기 전에 사람이 검토하고, 저장한 파일을 도구가 다시 읽어 남은 값을 알려주게 했습니다.' },
-    ],
-    note: '현재 제작 중인 개인 프로젝트입니다. 화면 시연과 기능 검증은 가상 문서로 합니다. 법에서 정한 가명처리 요건을 충족한다는 의미는 아닙니다.',
-    related: ['dm-skills', 'clinical-data'],
-  },
-  {
-    slug: 'ddf-knowledge', kind: 'projects', group: 'tools', number: '03',
+    slug: 'ddf-knowledge', kind: 'projects', group: 'study', number: '01',
     status: '학습 색인',
     title: 'DDF Knowledge', label: 'STANDARDS / LEARNING',
     summary: '임상시험 데이터 표준을 다시 찾기 쉽게, CDISC·DDF·USDM·ICH M11의 출처와 버전을 기록한 색인입니다.',
@@ -110,7 +51,7 @@ export const portfolio: PortfolioEntry[] = [
       { title: '버전의 관계까지 정리', body: 'USDM 버전과 ICH M11의 관계, 자주 나오는 용어를 노트로 정리했습니다. 보관하는 파일에는 원본 주소, 체크섬, 받은 날짜를 함께 남깁니다.' },
     ],
     note: '개인 학습용 색인이라 레포는 비공개로 둡니다.',
-    related: ['dm-skills', 'clinical-data'],
+    related: ['clinical-data'],
   },
   {
     slug: 'aka', kind: 'projects', group: 'products', number: '01',
@@ -162,7 +103,7 @@ export const portfolio: PortfolioEntry[] = [
     },
     note: '개인 프로젝트이며 공개 배포한 앱은 아닙니다. Android 앱과 Windows 앱을 직접 쓰면서 고치고 있습니다.',
     screen: { src: '/images/projects/nia-world.webp', width: 1800, height: 1260, alt: 'Nia World Android 앱의 업무방, 홈, 회의실 화면을 예시 데이터로 그린 모습', caption: '예시 데이터로 다시 그린 화면. 업무방, 홈, 회의실.' },
-    related: ['dm-tool', 'automation'],
+    related: ['automation'],
   },
 ];
 
@@ -175,7 +116,7 @@ export const alsoBuilding = [
 export const workPrinciples = [
   { title: '확인한 것만 완료라고 씁니다', body: '테스트, 실제 화면 확인, 아직 확인하지 못한 항목을 나눠 기록합니다. 실행해 보지 않은 것은 “미검증”으로 남깁니다.' },
   { title: '만든 쪽과 검토하는 쪽을 나눕니다', body: '개인 프로젝트의 개발 작업은 별도의 리뷰어가 독립적으로 QC하도록 하고, 지적된 내용을 고친 뒤에 마무리합니다.' },
-  { title: '공개할 것과 지킬 것을 먼저 정합니다', body: '공개 자료에는 실제 과제 정보와 사내 문서를 넣지 않고, 도구의 시연과 검증은 가상 데이터로 합니다.' },
+  { title: '공개할 것과 지킬 것을 먼저 정합니다', body: '공개 자료에는 실제 과제 정보와 사내 문서를 넣지 않고, 앱 화면은 예시 데이터로 보여줍니다.' },
 ];
 
 export const findEntry = (slug: string) => portfolio.find(entry => entry.slug === slug);
@@ -183,16 +124,6 @@ export const findEntry = (slug: string) => portfolio.find(entry => entry.slug ==
 export const entryPath = (entry: PortfolioEntry) => `/${entry.kind}/${entry.slug}`;
 
 export const projectCases: Record<string, { problem: string; built: string; verified: string }> = {
-  "dm-skills": {
-    "problem": "변수명이나 쿼리 문구를 만들 때마다 업무 기준을 다시 설명해야 했습니다.",
-    "built": "셋업, UAT, 쿼리, SAE 연동, 문서 검토까지 업무 단계별 절차를 AI 스킬로 정리했습니다.",
-    "verified": "공개 표준을 참고해 초안을 만들고 담당자가 최종 판단하도록 설계했습니다."
-  },
-  "dm-tool": {
-    "problem": "검증 규칙과 데이터 정의서를 오가며 같은 항목을 반복해서 확인했습니다.",
-    "built": "문서 대조, 익명화와 복원, 테스트 케이스와 가상 데이터 생성을 데스크톱 도구 하나로 묶었습니다.",
-    "verified": "화면과 기능은 가상 문서로 확인했습니다. 실제 과제 자료는 공개하지 않습니다."
-  },
   "ddf-knowledge": {
     "problem": "관련 표준과 도구를 다시 찾을 때 원본과 버전을 구별하기 어려웠습니다.",
     "built": "출처, 라이선스, 확인한 커밋을 기록하는 색인과 변경 확인 스크립트를 만들었습니다.",

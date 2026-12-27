@@ -83,22 +83,22 @@ export function HomePage() {
               </Link>
             </li>
             <li className="featured-projects__card">
-              <Link className="featured-projects__link" to="/projects/dm-tool">
+              <Link className="featured-projects__link" to="/#kakao-bot-project">
                 <div className="featured-projects__text">
-                  <p className="featured-projects__meta"><span aria-hidden="true">02</span> 데스크톱 도구</p>
-                  <h3>DM Tool</h3>
-                  <p className="featured-projects__description">검증 규칙과 데이터 정의서를 대조하고, 식별정보를 가렸다가 되돌리고, 검증용 가상 데이터를 만드는 도구입니다.</p>
-                  <p className="featured-projects__more" aria-hidden="true">대조 도구 보기 →</p>
+                  <p className="featured-projects__meta"><span aria-hidden="true">02</span> 대회 예선 프로젝트</p>
+                  <h3>AI TOP 100 카카오 봇</h3>
+                  <p className="featured-projects__description">Python으로 만든 봇을 Cloud Run에 배포하고, 실제 카카오 채널에서 답장을 확인했습니다.</p>
+                  <p className="featured-projects__more" aria-hidden="true">대회 프로젝트 보기 →</p>
                 </div>
               </Link>
             </li>
             <li className="featured-projects__card">
-              <Link className="featured-projects__link" to="/#kakao-bot-project">
+              <Link className="featured-projects__link" to="/projects/ddf-knowledge">
                 <div className="featured-projects__text">
-                  <p className="featured-projects__meta"><span aria-hidden="true">03</span> 대회 예선 프로젝트</p>
-                  <h3>AI TOP 100 카카오 봇</h3>
-                  <p className="featured-projects__description">Python으로 만든 봇을 Cloud Run에 배포하고, 실제 카카오 채널에서 답장을 확인했습니다.</p>
-                  <p className="featured-projects__more" aria-hidden="true">대회 프로젝트 보기 →</p>
+                  <p className="featured-projects__meta"><span aria-hidden="true">03</span> 데이터 표준 공부</p>
+                  <h3>DDF Knowledge</h3>
+                  <p className="featured-projects__description">CDISC 공개 레포와 ICH M11 자료를 용도별로 나누고, 출처와 버전, 바뀐 내용을 확인하는 색인입니다.</p>
+                  <p className="featured-projects__more" aria-hidden="true">색인 보기 →</p>
                 </div>
               </Link>
             </li>

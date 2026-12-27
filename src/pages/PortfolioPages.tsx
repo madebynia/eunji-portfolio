@@ -53,18 +53,6 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
           <div><dt>확인 범위</dt><dd>{projectCase.verified}</dd></div>
         </dl>
       </section>}
-      {entry.example && <section className="detail-block" aria-labelledby="example-heading">
-        <h2 id="example-heading">{entry.example.title}</h2>
-        <table className="example-table">
-          <thead><tr>{entry.example.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-          <tbody>
-            {entry.example.rows.map(([name, before, after]) => (
-              <tr key={name}><th scope="row">{name}</th><td>{before}</td><td>{after}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="example-caption">{entry.example.caption}</p>
-      </section>}
       {entry.dmLinks && <section className="detail-block" aria-labelledby="dm-heading">
         <h2 id="dm-heading">{entry.dmLinks.title}</h2>
         <dl className="dm-links">

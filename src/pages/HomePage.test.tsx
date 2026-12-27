@@ -41,25 +41,23 @@ describe('HomePage', () => {
     const nia = within(projects).getByRole('link', { name: /Nia World/ });
     expect(within(nia).getByText('사용하며 개선 중')).toBeInTheDocument();
     expect(nia.querySelector('img.entry-thumb')).toHaveAttribute('src', '/images/projects/nia-world.webp');
-    const tool = within(projects).getByRole('link', { name: /DM Tool/ });
-    expect(within(tool).getByText('제작 중')).toBeInTheDocument();
-    expect(tool.querySelector('img')).toBeNull();
+    const ddf = within(projects).getByRole('link', { name: /DDF Knowledge/ });
+    expect(within(ddf).getByText('학습 색인')).toBeInTheDocument();
+    expect(ddf.querySelector('img')).toBeNull();
   });
 
-  it('shows the work-born tools, side builds and working principles', () => {
+  it('shows the standards study, side builds and working principles', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>);
-    expect(screen.getByRole('heading', { name: '업무에서 시작한 도구' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '업무에서 이어진 공부' })).toBeInTheDocument();
     const projects = within(screen.getByRole('region', { name: '전체 프로젝트' }));
-    expect(projects.getByRole('link', { name: /DM Skills/ })).toHaveAttribute('href', '/projects/dm-skills');
-    expect(projects.getByRole('link', { name: /DM Tool/ })).toHaveAttribute('href', '/projects/dm-tool');
     expect(projects.getByRole('link', { name: /DDF Knowledge/ })).toHaveAttribute('href', '/projects/ddf-knowledge');
     expect(screen.getByText('Sticky Memo')).toBeInTheDocument();
-    expect(screen.queryByText(/Momo Files|DM Office/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Momo Files|DM Office|DM Tool|DM Skills/)).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '확인한 것만 완료라고 씁니다' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: '불편에서 시작한 제품' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '이메일 보내기' })).toHaveAttribute('href', 'mailto:eunji921020@gmail.com');
     expect(screen.getByRole('button', { name: '주소 복사' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 4 }).length).toBe(6);
+    expect(screen.getAllByRole('heading', { level: 4 }).length).toBe(4);
   });
 });
 
@@ -118,10 +116,10 @@ describe('reviewer-first homepage', () => {
     const feature = screen.getByRole('region', { name: '대표 프로젝트' });
     const cards = within(feature).getAllByRole('listitem');
     expect(cards.map(card => within(card).getByRole('heading', { level: 3 }).textContent))
-      .toEqual(['Nia World', 'DM Tool', 'AI TOP 100 카카오 봇']);
+      .toEqual(['Nia World', 'AI TOP 100 카카오 봇', 'DDF Knowledge']);
     expect(cards.map(card => within(card).getByRole('link').getAttribute('href')))
-      .toEqual(['/projects/nia-world', '/projects/dm-tool', '/#kakao-bot-project']);
-    expect(within(cards[2]).getByText(/대회 예선 프로젝트/)).toBeInTheDocument();
+      .toEqual(['/projects/nia-world', '/#kakao-bot-project', '/projects/ddf-knowledge']);
+    expect(within(cards[1]).getByText(/대회 예선 프로젝트/)).toBeInTheDocument();
     expect(document.getElementById('kakao-bot-project')).toHaveTextContent('AI TOP 100 2026 카카오 봇');
     expect(within(feature).queryByText(/Nia Teams|JNPMEDI|DM Office/)).not.toBeInTheDocument();
     expect(feature.querySelector('video')).toBeNull();

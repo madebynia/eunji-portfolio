@@ -4,7 +4,7 @@ export const resumeEn = {
   role: 'Clinical Data Management · Study Setup, Data Validation, Database Lock',
   summary: [
     'Clinical data management professional with an oncology nursing background and hands-on experience from protocol review, eCRF design and database build through study setup, validation, query management, data cleaning and database lock.',
-    'At the National Cancer Center in Korea, performed logic QC of data validation checks for about 30 oncology studies and developed the SOPs and validation manual that standardized the work. Also builds small tools that take over repetitive comparison and checking.',
+    'At the National Cancer Center in Korea, performed logic QC of data validation checks for about 30 oncology studies and developed the SOPs and validation manual that standardized the work. Has also automated recurring document and scheduling work in Excel.',
   ],
   stats: [
     { value: 'About 30', label: 'Oncology studies: validation logic QC' },
@@ -65,18 +65,6 @@ export const resumeEn = {
     },
   ],
   projects: [
-    {
-      slug: 'dm-tool',
-      title: 'DM Tool',
-      tags: 'Tauri · Rust · In development',
-      summary: 'Windows desktop tool that compares the DVS with the database specification, drafts test cases, generates mock data with a key of expected rule violations, and masks and restores identifying values. Files are processed on the PC only. Tested with mock documents only.',
-    },
-    {
-      slug: 'dm-skills',
-      title: 'DM Skills',
-      tags: 'CDASH · SDTM · AI skills',
-      summary: 'AI skills for each stage of data management: CRF variable naming (CDASH and SDTM first), UAT data and scripts, DVS-based SAS queries, query messages, SAE field mapping checks and document review. A person makes the final decision.',
-    },
     {
       slug: 'ddf-knowledge',
       title: 'DDF Knowledge',

@@ -324,19 +324,12 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .project-screen figcaption { margin-top: 12px; font-size: 13px; color: var(--text-2); text-align: center; }
 @media print { .project-screen { break-inside: avoid; } .project-screen img { max-height: 320px; } }
 
-/* 상세 페이지: 전후 예시, DM 업무 연결, 관련 페이지 */
+/* 상세 페이지: DM 업무 연결, 관련 페이지 */
 .page .detail-sections h2 { font-size: clamp(18px, 2vw, 21px); }
 .screen-zoom { display: inline-block; padding: 6px 4px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 @media print { .screen-zoom { display: none; } }
 .detail-block { margin: 0 0 42px; }
 .page .detail-block h2, .page .related h2 { margin: 0 0 14px; font-size: clamp(19px, 2.2vw, 24px); }
-.example-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
-.example-table th, .example-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.example-table thead th { font-size: 13px; font-weight: 600; color: var(--text-3); border-bottom-color: var(--line-strong); }
-.example-table tbody th { font-weight: 700; }
-.example-table td:nth-child(2) { color: var(--text-2); }
-.example-table td:last-child { font-weight: 600; color: var(--accent-hover); }
-.example-caption { margin-top: 12px; font-size: 13px; color: var(--text-2); }
 .dm-links { margin: 0; border-top: 1px solid var(--line); }
 .dm-links div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .dm-links dt { font-weight: 700; color: var(--accent-hover); }
@@ -346,7 +339,6 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .related a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; font-weight: 600; transition: border-color .15s ease, color .15s ease; }
 .related a:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 560px) {
-  .example-table th, .example-table td { padding: 10px 6px; font-size: 13px; }
   .dm-links div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media print { .related { display: none; } .detail-block { break-inside: avoid; } }
