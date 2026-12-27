@@ -51,7 +51,7 @@ export function AlsoList() {
 }
 
 const groups = [
-  { key: 'tools', title: '업무에서 시작한 도구', caption: 'DM 업무를 하며 눈에 띈 반복 작업을 개인 프로젝트로 도구화해 봅니다.' },
+  { key: 'study', title: '업무에서 이어진 공부', caption: 'DM 업무와 맞닿은 데이터 표준을 공부하며 정리합니다.' },
   { key: 'products', title: '불편에서 시작한 제품', caption: '직접 쓰려고 기획하고 만드는 앱입니다.' },
 ] as const;
 

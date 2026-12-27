@@ -4,6 +4,7 @@ import { HomePage } from '../pages/HomePage';
 import { StoryPage } from '../pages/StoryPage';
 import { WorkPage } from '../pages/WorkPage';
 import { NotFoundPage, PortfolioDetail, PortfolioIndex } from '../pages/PortfolioPages';
+import { ResumeEnPage } from '../pages/ResumeEnPage';
 import { ResumePage } from '../pages/ResumePage';
 import { RouteEffects } from './RouteEffects';
 
@@ -20,6 +21,7 @@ export function AppRoutes() {
     <>
       <Routes>
         <Route path="/resume" element={<ResumePage />} />
+        <Route path="/resume/en" element={<ResumeEnPage />} />
         <Route path="*" element={<SiteLayout />} />
       </Routes>
       <RouteEffects />
@@ -38,7 +40,9 @@ function SiteLayout() {
         <Route path="/work/:slug" element={<PortfolioDetail kind="work" />} />
         <Route path="/projects" element={<PortfolioIndex kind="projects" />} />
         <Route path="/projects/nia-work" element={<Navigate to="/projects/nia-world" replace />} />
-        <Route path="/projects/dm-office" element={<Navigate to="/projects" replace />} />
+        {['dm-office', 'dm-tool', 'dm-skills'].map(slug => (
+          <Route key={slug} path={`/projects/${slug}`} element={<Navigate to="/projects" replace />} />
+        ))}
         <Route path="/projects/:slug" element={<PortfolioDetail kind="projects" />} />
         <Route path="/story" element={<StoryPage />} />
         <Route path="*" element={<NotFoundPage />} />

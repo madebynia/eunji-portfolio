@@ -28,17 +28,17 @@ describe('portfolio routes', () => {
   });
 
 
-  it.each(['dm-tool','nia-world','aka','mukalang','ddf-knowledge','dm-skills'])('shows the problem, contribution, and validation scope for %s', slug => {
+  it.each(['nia-world','aka','mukalang','ddf-knowledge'])('shows the problem, contribution, and validation scope for %s', slug => {
     renderRoute('/projects/' + slug);
     const card = screen.getByRole('region', { name: '프로젝트 한눈에 보기' });
     for (const label of ['해결하려 한 문제', '직접 만든 것', '확인 범위']) {
       expect(within(card).getByText(label)).toBeVisible();
     }
   });
-  it('keeps the old Nia Work link useful and limits claims to the mobile prototype', async () => {
+  it('keeps the old Nia Work link useful and says the app is for personal use', async () => {
     renderRoute('/projects/nia-work');
     expect(await screen.findByRole('heading', { level: 1, name: 'Nia World' })).toBeVisible();
-    expect(screen.getByText(/Android 테스트 APK/)).toBeVisible();
+    expect(screen.getByText(/공개 배포한 앱은 아닙니다/)).toBeVisible();
     expect(screen.queryByText(/Nia Teams|실제 과제/)).not.toBeInTheDocument();
   });
 
@@ -48,7 +48,7 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('link', { name: /다음 프로젝트/ })).toHaveAttribute('href', '/projects/aka');
     cleanup();
     renderRoute('/projects/ddf-knowledge');
-    expect(screen.getByRole('link', { name: /다음 프로젝트/ })).toHaveAttribute('href', '/projects/dm-skills');
+    expect(screen.queryByRole('link', { name: /다음 프로젝트/ })).toBeNull();
   });
 
   it('sends the retired DM Office link to the projects index and keeps Nia Teams items off the site', () => {
@@ -57,17 +57,17 @@ describe('portfolio routes', () => {
     expect(screen.queryByText(/DM Office|Momo Files|Nia Teams/)).not.toBeInTheDocument();
   });
 
-  it('groups the projects index into tools, products and other builds', () => {
+  it('groups the projects index into study, products and other builds', () => {
     renderRoute('/projects');
     const groups = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent ?? '');
-    expect(groups).toEqual(expect.arrayContaining(['업무에서 시작한 도구', '불편에서 시작한 제품', '그 밖에 만들고 있는 것']));
+    expect(groups).toEqual(expect.arrayContaining(['업무에서 이어진 공부', '불편에서 시작한 제품', '그 밖에 만들고 있는 것']));
     const more = screen.getByText('3개 프로젝트 보기').closest('details');
     expect(more).not.toHaveAttribute('open');
     window.dispatchEvent(new Event('beforeprint'));
     expect(more).toHaveAttribute('open');
     window.dispatchEvent(new Event('afterprint'));
     expect(more).not.toHaveAttribute('open');
-    expect(screen.getAllByRole('heading', { level: 3 }).length).toBe(6);
+    expect(screen.getAllByRole('heading', { level: 3 }).length).toBe(4);
     expect(screen.getByText('Sticky Memo').closest('ul')?.children.length).toBe(3);
     expect(screen.queryByText('Momo Files')).not.toBeInTheDocument();
   });
@@ -108,9 +108,39 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('heading', { name: '수원대학교 간호학과' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '간호사 면허' })).toBeInTheDocument();
     expect(screen.queryByText(/010-|1992|naver/)).toBeNull();
-    const projects = screen.getByRole('heading', { name: '업무 도구와 대표 프로젝트' }).closest('section')!;
+    const projects = screen.getByRole('heading', { name: '대표 프로젝트' }).closest('section')!;
     expect(within(projects).getAllByRole('heading', { level: 3 }).map(h => h.querySelector('a')?.textContent))
-      .toEqual(['DM Skills', 'DM Tool', 'DDF Knowledge', 'Nia World']);
+      .toEqual(['DDF Knowledge', 'Nia World']);
+    expect(within(move).getByRole('link', { name: 'English' })).toHaveAttribute('href', '/resume/en');
+  });
+
+  it('opens the English resume with its own title and page language', async () => {
+    renderRoute('/resume/en');
+    expect(screen.getByRole('heading', { level: 1, name: 'EUNJI' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).toBeNull();
+    expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent))
+      .toEqual(['Full Data Management Cycle', 'EDC Systems', 'Experience', 'Skills', 'Projects', 'AI Awards & Competitions', 'Education & Credentials']);
+    expect(screen.getByRole('button', { name: 'Save as PDF' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'DDF Knowledge' })).toHaveAttribute('href', '/projects/ddf-knowledge');
+    expect(screen.queryByText(/010-|1992|naver|DM Office|Momo Files|Nia Teams/)).toBeNull();
+    await waitFor(() => expect(document.title).toBe('EUNJI Resume — Clinical Data Management'));
+    expect(document.documentElement.lang).toBe('en');
+    fireEvent.click(screen.getByRole('link', { name: '한국어 이력서' }));
+    expect(await screen.findByRole('heading', { name: '경력' })).toBeInTheDocument();
+    await waitFor(() => expect(document.documentElement.lang).toBe('ko'));
+  });
+
+  it('keeps the Korean and English resumes on the same facts', async () => {
+    const { resume } = await import('../content/resume');
+    const { resumeEn } = await import('../content/resume.en');
+    const { experience } = await import('../content/work');
+    const { profile } = await import('../content/profile');
+    const years = (text: string) => text.match(/\d{4}/g);
+    expect(resumeEn.experience.map(item => years(item.period))).toEqual([...experience].reverse().map(item => years(item.period)));
+    expect(resumeEn.projects.map(project => project.slug)).toEqual(resume.projects);
+    expect(resumeEn.stats).toHaveLength(resume.stats.length);
+    expect(resumeEn.skillGroups.map(group => group.items.length)).toEqual(resume.skillGroups.map(group => group.items.length));
+    expect(resumeEn.education.map(item => years(item.period))).toEqual([...profile.education, ...profile.credentials].map(item => years(item.period)));
   });
 
   it('moves to the top of the resume when it is opened from the home page', async () => {
@@ -147,11 +177,12 @@ describe('portfolio routes', () => {
 });
 
 describe('project screenshots', () => {
-  it.each([['aka', 'AKA Android 앱의 캘린더'], ['mukalang', '무카랭 앱에서'], ['nia-world', 'Nia World Android 앱의']])('shows a captioned app screen on %s', (slug, alt) => {
+  it.each([['aka', 'AKA Android 앱의 캘린더', /실기기 화면/], ['mukalang', '무카랭 앱에서', /실기기 화면/], ['nia-world', 'Nia World Android 앱의 업무방, 홈, 회의실', /예시 데이터로 다시 그린 화면/]] as const)('shows a captioned app screen on %s', (slug, alt, caption) => {
     renderRoute('/projects/' + slug);
     const img = screen.getByRole('img', { name: new RegExp(alt) });
     expect(img).toHaveAttribute('src', `/images/projects/${slug}.webp`);
-    expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(/실기기 화면/);
+    expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(caption);
+    expect(screen.getByRole('link', { name: '크게 보기' })).toHaveAttribute('href', `/images/projects/${slug}.webp`);
   });
 
   it('presents 무카랭 as an English and Japanese app with both home screens', () => {
@@ -162,8 +193,69 @@ describe('project screenshots', () => {
   });
 
   it('shows no screen on projects without a public capture', () => {
-    renderRoute('/projects/dm-tool');
+    renderRoute('/projects/ddf-knowledge');
     expect(document.querySelector('.project-screen')).toBeNull();
+  });
+});
+
+describe('project details tied to data management work', () => {
+  it('ties Nia World to data management habits', () => {
+    renderRoute('/projects/nia-world');
+    const block = screen.getByRole('region', { name: 'DM 업무와 통하는 점' });
+    expect(within(block).getAllByRole('term').map(term => term.textContent)).toEqual(['독립 QC', '승인', '기록']);
+  });
+
+  it('links work and project pages to each other', () => {
+    renderRoute('/work/clinical-data');
+    const related = screen.getByRole('navigation', { name: '같이 보면 좋은 페이지' });
+    fireEvent.click(within(related).getByRole('link', { name: 'DDF Knowledge' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'DDF Knowledge' })).toBeInTheDocument();
+  });
+
+  it('only points related links at pages that exist', async () => {
+    const { findEntry, portfolio } = await import('../content/portfolio');
+    for (const slug of portfolio.flatMap(entry => entry.related ?? [])) expect(findEntry(slug)).toBeDefined();
+  });
+});
+
+describe('full trial cycle and EDC experience', () => {
+  it.each([
+    ['/', '임상시험 DM 전주기 경험', 'EDC 경험'],
+    ['/work/clinical-data', '임상시험 DM 전주기 경험', 'EDC 경험'],
+    ['/resume', '임상시험 DM 전주기 경험', 'EDC 경험'],
+    ['/resume/en', 'Full Data Management Cycle', 'EDC Systems'],
+  ])('shows the same steps and systems on %s', (path, cycle, edc) => {
+    renderRoute(path);
+    const steps = within(screen.getByRole('region', { name: cycle })).getAllByRole('listitem').map(item => item.textContent);
+    expect(steps).toHaveLength(6);
+    expect(steps[0]).toBe('EDC Setup');
+    expect(steps).toEqual(expect.arrayContaining(['Query Management · Data Cleaning', 'Medical Coding', 'SAE Reconciliation']));
+    const systems = within(screen.getByRole('region', { name: edc })).getAllByRole('definition').map(item => item.textContent);
+    expect(systems).toEqual(['CRScube', 'Maven CDMS', 'myTrial · iCReaT · Velos eResearch']);
+  });
+
+  it('lists the CRScube setup certification without a made-up title or year', () => {
+    renderRoute('/resume');
+    expect(screen.getByRole('heading', { name: 'CRScube EDC setup 자격 보유' }).closest('li')).not.toHaveTextContent(/\d{4}/);
+    cleanup();
+    renderRoute('/resume/en');
+    expect(screen.getByRole('heading', { name: 'Certified for study setup in CRScube EDC' }).closest('li')).not.toHaveTextContent(/\d{4}/);
+  });
+});
+
+describe('unreleased work tools stay off the site', () => {
+  const unreleased = /DM Tool|DM Skills|dm-tool|dm-skills/;
+
+  it.each(['/', '/work', '/work/clinical-data', '/work/automation', '/projects', '/projects/ddf-knowledge', '/projects/nia-world', '/projects/aka', '/projects/mukalang', '/story', '/resume', '/resume/en'])('does not mention them on %s', path => {
+    renderRoute(path);
+    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(document.body.innerHTML).not.toMatch(unreleased);
+  });
+
+  it.each(['/projects/dm-tool', '/projects/dm-skills'])('sends the old %s address to the projects index', path => {
+    renderRoute(path);
+    expect(screen.getByRole('heading', { level: 1, name: '프로젝트' })).toBeInTheDocument();
+    expect(document.body.innerHTML).not.toMatch(unreleased);
   });
 });
 
@@ -173,7 +265,7 @@ describe('separate resume and home copy', () => {
     const { profile } = await import('../content/profile');
     renderRoute('/resume');
     expect(screen.getByText(resume.role)).toBeInTheDocument();
-    expect(screen.getByText(resume.summary.join(' '))).toBeInTheDocument();
+    expect(screen.getByText(resume.summary[0])).toBeInTheDocument();
     cleanup();
     renderRoute('/');
     expect(screen.getByText(profile.intro[0])).toBeInTheDocument();

@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom';
+import { ClinicalExperience } from '../components/ClinicalExperience';
 import { AIHighlights } from '../components/AIHighlights';
 import { entryPath, portfolio } from '../content/portfolio';
 import { profile } from '../content/profile';
 import { resume } from '../content/resume';
 import { experience } from '../content/work';
 
-const resumeProjects = ['dm-tool', 'dm-skills', 'ddf-knowledge', 'nia-world'];
-
 export function ResumePage() {
   const work = portfolio.filter(entry => entry.kind === 'work');
-  const projects = portfolio.filter(entry => resumeProjects.includes(entry.slug));
+  const projects = resume.projects.flatMap(slug => portfolio.filter(entry => entry.slug === slug));
 
   return (
     <div className="resume-layout">
@@ -18,6 +17,7 @@ export function ResumePage() {
         <nav className="resume-nav" aria-label="포트폴리오로 이동">
           <Link className="back-link" to="/">← 포트폴리오 홈</Link>
           <Link className="back-link" to="/#projects">프로젝트 보기</Link>
+          <Link className="back-link" to="/resume/en" hrefLang="en" lang="en">English</Link>
         </nav>
         <button className="button" type="button" onClick={() => window.print()}>PDF로 저장</button>
       </div>
@@ -33,7 +33,9 @@ export function ResumePage() {
           </div>
         </header>
 
-        <p className="resume-summary">{resume.summary.join(' ')}</p>
+        <div className="resume-summary">{resume.summary.map(text => <p key={text}>{text}</p>)}</div>
+
+        <ClinicalExperience className="resume-block" idPrefix="resume" />
 
         <dl className="stats resume-stats">
           {resume.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
@@ -81,7 +83,7 @@ export function ResumePage() {
         </section>
 
         <section className="resume-block" aria-labelledby="resume-projects">
-          <h2 id="resume-projects">업무 도구와 대표 프로젝트</h2>
+          <h2 id="resume-projects">대표 프로젝트</h2>
           <ul className="resume-items">
             {projects.map(entry => (
               <li key={entry.slug}>

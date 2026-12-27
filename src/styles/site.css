@@ -303,7 +303,13 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .entry-thumb { width: 64px; height: 64px; }
 }
 
+/* 영문 이력서의 업무 목록 */
+.resume-points { display: grid; gap: 4px; margin: 8px 0 0; padding-left: 18px; list-style: disc; font-size: 15px; color: var(--text-2); }
+.resume-points li::marker { color: var(--text-3); }
+@media print { .resume-layout .resume-points { gap: 2px; font-size: 12px; } }
+
 /* 이력서 상단 이동 */
+.resume-toolbar .button { flex: none; white-space: nowrap; }
 .resume-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 
 /* 폰 상단 메뉴: 핵심 항목만, 넘치면 오른쪽이 흐려져 밀 수 있다는 걸 보여준다 */
@@ -317,3 +323,67 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .project-screen img { display: block; width: auto; max-width: 100%; height: auto; max-height: 560px; margin: 0 auto; }
 .project-screen figcaption { margin-top: 12px; font-size: 13px; color: var(--text-2); text-align: center; }
 @media print { .project-screen { break-inside: avoid; } .project-screen img { max-height: 320px; } }
+
+/* 상세 페이지: DM 업무 연결, 관련 페이지 */
+.page .detail-sections h2 { font-size: clamp(18px, 2vw, 21px); }
+.screen-zoom { display: inline-block; padding: 6px 4px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media print { .screen-zoom { display: none; } }
+.detail-block { margin: 0 0 42px; }
+.page .detail-block h2, .page .related h2 { margin: 0 0 14px; font-size: clamp(19px, 2.2vw, 24px); }
+.dm-links { margin: 0; border-top: 1px solid var(--line); }
+.dm-links div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.dm-links dt { font-weight: 700; color: var(--accent-hover); }
+.dm-links dd { margin: 0; font-size: 15px; color: var(--text-2); }
+.related { margin-top: 36px; }
+.related ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.related a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; font-weight: 600; transition: border-color .15s ease, color .15s ease; }
+.related a:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) {
+  .dm-links div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media print { .related { display: none; } .detail-block { break-inside: avoid; } }
+
+/* 이력서 인쇄: A4 2쪽 안에 들어오게 간격만 줄인다 */
+@media print {
+  .resume-layout .resume-block { margin-top: 14px; }
+  .resume-layout .resume-block .row-list > li, .resume-layout .resume-block .row-list > div { padding: 8px 0; }
+  .resume-layout .resume-block .row-list > :first-child { padding-top: 0; }
+  .resume-layout .row-title, .resume-layout #ai-highlights .row-title, .resume-layout .resume-items h3, .resume-layout .resume-creds h3 { font-size: 13px; }
+  .resume-layout .row-meta, .resume-layout .period, .resume-layout .resume-email { font-size: 12px; }
+  .resume-layout .row-body, .resume-layout .resume-points { margin-top: 4px; }
+  .resume-layout .resume-items { gap: 8px; }
+  .resume-layout .resume-bullets, .resume-layout .resume-cred-meta { font-size: 11px; }
+  .resume-layout .resume-more { display: none; }
+  .resume-layout .resume-creds li { grid-template-columns: 150px minmax(0, 1fr) auto; padding: 4px 0; }
+  .resume-layout .resume-summary, .resume-layout .resume-stats { margin-top: 12px; }
+  .resume-layout .resume-head { padding-bottom: 12px; }
+}
+
+/* 임상시험 전주기 흐름: 넓은 화면과 인쇄는 왼쪽에서 오른쪽, 폰은 위에서 아래 */
+.trial-flow { display: grid; grid-template-columns: .85fr .85fr 1.3fr 1.05fr 1.2fr .85fr; margin: 0; padding: 0; list-style: none; }
+.trial-flow li { position: relative; padding: 20px 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.trial-flow li::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.trial-flow li::after { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 1px; background: var(--accent-line); }
+.trial-flow li:last-child::after { right: auto; width: 11px; }
+.edc-systems { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.resume-summary p + p { margin-top: 8px; }
+.career-block { margin: 0 0 28px; }
+.career-block h3 { margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+@media (max-width: 640px) {
+  .trial-flow { grid-template-columns: minmax(0, 1fr); }
+  .trial-flow li { padding: 0 0 12px 24px; font-size: 14px; }
+  .trial-flow li:last-child { padding-bottom: 0; }
+  .trial-flow li::before { top: 5px; }
+  .trial-flow li::after { top: 5px; right: auto; bottom: -5px; left: 5px; width: 1px; height: auto; }
+  .trial-flow li:last-child::after { display: none; }
+  .edc-systems { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .trial-flow { break-inside: avoid; }
+  .resume-layout .trial-flow li { padding-top: 17px; font-size: 11px; }
+  .trial-flow li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .edc-systems { break-inside: avoid; }
+  .resume-layout .edc-systems div { padding: 7px 12px; }
+  .resume-layout .edc-systems dt { font-size: 11px; }
+  .resume-layout .edc-systems dd { font-size: 12px; }
+}

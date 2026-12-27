@@ -3,7 +3,7 @@ import { automation, standardizationItems } from './work';
 export type PortfolioEntry = {
   slug: string;
   kind: 'work' | 'projects';
-  group?: 'tools' | 'products';
+  group?: 'study' | 'products';
   number: string;
   title: string;
   label: string;
@@ -13,16 +13,24 @@ export type PortfolioEntry = {
   note: string;
   status?: string;
   screen?: { src: string; width: number; height: number; alt: string; caption: string };
+  // 임상시험 전주기 흐름과 EDC 목록을 상세 페이지에 보여준다
+  clinicalExperience?: boolean;
+  // DM 업무와 이어지는 점
+  dmLinks?: { title: string; items: { task: string; body: string }[] };
+  // 같이 보면 좋은 페이지 (slug)
+  related?: string[];
 };
 
 export const portfolio: PortfolioEntry[] = [
   {
     slug: 'clinical-data', kind: 'work', number: '01',
     title: 'Clinical Data & Standardization', label: 'CLINICAL DATA / SYSTEMS',
-    summary: '흩어진 업무 기준을 정리하고, 함께 사용할 수 있는 문서와 검증 로직으로 만듭니다.',
-    tags: ['Clinical Data', 'SOP / Manual', 'DVS Logic'],
+    summary: '임상시험 DM 전주기를 경험하며, 흩어진 업무 기준을 함께 쓸 수 있는 문서와 검증 로직으로 만들었습니다.',
+    tags: ['DM 전주기', 'EDC 5종', 'SOP / Manual', 'DVS Logic'],
+    clinicalExperience: true,
     sections: standardizationItems.map(item => ({ title: item.title, body: item.body })),
     note: '회사 내부 문서, 실제 Study 정보, 세부 검증 Logic과 사내 템플릿은 공개하지 않습니다.',
+    related: ['automation', 'ddf-knowledge'],
   },
   {
     slug: 'automation', kind: 'work', number: '02', title: automation.title,
@@ -32,42 +40,21 @@ export const portfolio: PortfolioEntry[] = [
       title: ['반복 입력 줄이기', '수정에 유연한 흐름', '확인 지점 명확히 하기'][index], body,
     })),
     note: '업무에서 접근한 방식만 소개합니다. 실제 업무 데이터, 수식과 사내 템플릿은 공개하지 않습니다.',
+    related: ['clinical-data'],
   },
   {
-    slug: 'dm-skills', kind: 'projects', group: 'tools', number: '01',
-    title: 'DM Skills', label: 'DM WORK / AI SKILLS',
-    summary: '변수 이름 추천, 쿼리 문구 작성, 문서 검토에 같은 기준을 적용하도록 임상시험 DM 업무를 AI 스킬로 정리했습니다.',
-    tags: ['Clinical DM', 'CDASH · SDTM', 'AI Skills'],
-    sections: [
-      { title: '무엇을 담았나', body: 'CRF 변수 코드 추천(CDASH·SDTM 우선), DM 문서 검토, Query Message 작성, EDC 변경 절차 점검, UAT 스크립트와 결과 정리, 주간 보고처럼 실제로 자주 하는 일을 스킬 단위로 나눴습니다.' },
-      { title: '공개 표준을 기준으로', body: 'CDISC 같은 공개 표준과 일반적인 DM 절차를 기준으로 삼았습니다. AI는 초안을 만들고, 최종 확인과 판단은 사람이 합니다.' },
-    ],
-    note: '실제 과제 정보와 사내 문서는 이 페이지에 공개하지 않습니다.',
-  },
-  {
-    slug: 'dm-tool', kind: 'projects', group: 'tools', number: '02',
-    status: '제작 중',
-    title: 'DM Tool', label: 'DM WORK / DESKTOP TOOL',
-    summary: '검증 규칙과 데이터 정의서를 대조해 차이가 나는 항목을 표로 보여주는 데스크톱 도구입니다.',
-    tags: ['Tauri', 'Rust', 'Anonymization'],
-    sections: [
-      { title: '규칙으로 찾을 수 있는 건 먼저 찾기', body: 'DVS와 DB Spec 사이의 차이처럼 규칙으로 확인할 수 있는 것은 도구가 먼저 찾아 표로 보여줍니다. 문서 수정은 사람이 직접 합니다.' },
-      { title: '가리고 되돌리는 익명화', body: '과제명, 약물명, 사람 이름 같은 값을 자동으로 가렸다가 결과를 받은 뒤 원래 값으로 되돌리는 익명화 기능을 Rust로 만들었습니다. 기능 검증은 가상 문서로 합니다.' },
-      { title: '검토와 수정은 구분', body: '비교 결과는 검토 자료로 사용하고, 원본이나 사내 양식을 자동으로 변경하지 않습니다.' },
-    ],
-    note: '현재 제작 중인 개인 프로젝트입니다. 화면 시연과 기능 검증은 가상 문서로 합니다.',
-  },
-  {
-    slug: 'ddf-knowledge', kind: 'projects', group: 'tools', number: '03',
+    slug: 'ddf-knowledge', kind: 'projects', group: 'study', number: '01',
     status: '학습 색인',
     title: 'DDF Knowledge', label: 'STANDARDS / LEARNING',
     summary: '임상시험 데이터 표준을 다시 찾기 쉽게, CDISC·DDF·USDM·ICH M11의 출처와 버전을 기록한 색인입니다.',
     tags: ['CDISC', 'DDF · USDM', 'ICH M11'],
     sections: [
-      { title: '공부하면서 만든 지도', body: '외부 레포는 복사하지 않고 용도, 라이선스, 확인한 커밋만 목록으로 관리하다가 필요할 때 내려받습니다.' },
-      { title: '출처를 남기는 습관', body: '보관하는 파일마다 원본 주소, 체크섬, 받은 날짜를 함께 기록합니다.' },
+      { title: '공부하면서 만든 지도', body: 'CDISC가 공개한 레포를 표준, 적합성 규칙, 데이터 교환, 분석, 교육 자료처럼 용도별로 나눴습니다. 복사하지 않고 용도, 라이선스, 확인한 커밋만 목록으로 관리하다가 필요할 때 내려받습니다.' },
+      { title: '바뀐 것 알아채기', body: '원본이 업데이트됐는지 한 번에 확인하고, 확인한 시점을 기록하는 Python 스크립트를 만들었습니다.' },
+      { title: '버전의 관계까지 정리', body: 'USDM 버전과 ICH M11의 관계, 자주 나오는 용어를 노트로 정리했습니다. 보관하는 파일에는 원본 주소, 체크섬, 받은 날짜를 함께 남깁니다.' },
     ],
     note: '개인 학습용 색인이라 레포는 비공개로 둡니다.',
+    related: ['clinical-data'],
   },
   {
     slug: 'aka', kind: 'projects', group: 'products', number: '01',
@@ -99,48 +86,50 @@ export const portfolio: PortfolioEntry[] = [
   },
   {
     slug: 'nia-world', kind: 'projects', group: 'products', number: '03',
-    status: '테스트 빌드',
-    title: 'Nia World', label: 'PERSONAL PRODUCT / ANDROID',
-    summary: '여러 AI 비서의 의견을 한 업무방에서 모으고, 휴대폰에서 대화와 진행 상황을 확인하는 개인용 앱입니다.',
-    tags: ['Android', 'Capacitor', 'AI Collaboration'],
+    status: '사용하며 개선 중',
+    title: 'Nia World', label: 'PERSONAL PRODUCT / ANDROID · WINDOWS',
+    summary: '일을 맡기고, 여러 AI의 의견을 모으고, 진행 상황까지 휴대폰에서 확인하는 개인용 AI 업무 앱입니다.',
+    tags: ['Android · Windows', 'Capacitor · Tauri', 'AI Collaboration'],
     sections: [
-      { title: '앱을 오가지 않고 의견 모으기', body: '공용 업무방에 주제를 올리고, 필요한 비서를 불러 각자 다른 자료나 의견을 모으는 흐름을 만들었습니다.' },
-      { title: '요약을 먼저 보고, 필요한 대화만 열기', body: 'Android 앱의 비서진 탭에서 업무방 요약을 먼저 보고, 상세 대화가 필요할 때 들어가도록 구성했습니다.' },
-      { title: '정리와 최종 판단은 분리', body: '예를 들어 여러 비서가 공모전 후보를 모으면, 한 비서가 중복을 정리하고 사용자가 원문과 지원 여부를 확인합니다.' },
+      { title: '휴대폰에서 먼저, 다섯 칸으로', body: 'PC보다 휴대폰을 더 자주 본다는 점에서 출발해 화면을 다시 설계했습니다. 아래쪽 다섯 칸은 니아(대화), 업무방, 홈, 스레드, 회의실이고, 홈에서 오늘 일정과 진행 중인 일을 먼저 봅니다.' },
+      { title: '여러 AI의 의견은 업무방에서', body: '업무방에 주제를 올리고 필요한 비서를 불러 서로 다른 자료와 의견을 모읍니다. 한 비서가 정리해 업무 카드로 남기고, 지난 대화는 태그와 검색으로 찾습니다.' },
+      { title: '역할을 나눈 AI 직원', body: '리서치, UI/UX, 개발, QC처럼 역할을 나누고, 회의실에서 누가 무슨 일을 하는지 보여줍니다. 결과를 만든 직원과 검수하는 직원은 서로 다른 AI 모델을 쓰도록 했습니다.' },
+      { title: '밖으로 나가는 일은 내가 확인', body: '다른 비서에게 내용을 넘기기 전에 확인 카드로 한 번 더 묻습니다. 글은 Studio에서 제목 세 가지와 검수 결과를 보고 임시저장까지만 하고, 발행은 직접 합니다.' },
     ],
-    note: '개인 프로젝트입니다. Android 테스트 APK 빌드를 확인했습니다. 실기기 검증과 회의 결과의 자동 게시 기능은 검증 범위에 포함하지 않습니다.',
-    screen: { src: '/images/projects/nia-world.webp', width: 1200, height: 840, alt: 'Nia World Android 앱의 업무방, 비서 대시보드, 스레드 브리핑 화면', caption: '실기기 화면 · 대화와 개인정보는 예시로 교체. 업무방, 비서 대시보드, 스레드 브리핑.' },
+    dmLinks: {
+      title: 'DM 업무와 통하는 점',
+      items: [
+        { task: '독립 QC', body: '만든 쪽이 아닌 다른 쪽이 결과를 검수' },
+        { task: '승인', body: '되돌리기 어려운 일은 사람이 확인한 뒤에 진행' },
+        { task: '기록', body: '누가 무엇을 했는지 업무 카드와 타임라인에 남기기' },
+      ],
+    },
+    note: '개인 프로젝트이며 공개 배포한 앱은 아닙니다. Android 앱과 Windows 앱을 직접 쓰면서 고치고 있습니다.',
+    screen: { src: '/images/projects/nia-world.webp', width: 1800, height: 1260, alt: 'Nia World Android 앱의 업무방, 홈, 회의실 화면을 예시 데이터로 그린 모습', caption: '예시 데이터로 다시 그린 화면. 업무방, 홈, 회의실.' },
+    related: ['automation'],
   },
 ];
 
 export const alsoBuilding = [
   { title: 'Sticky Memo', body: '작은 캐릭터가 있는 Windows 데스크톱 메모 앱', tags: 'Tauri 2' },
-  { title: 'AI Studio', body: '콘텐츠 제작 과정을 한 화면에 모으는 데스크톱 작업실 (프로토타입)', tags: 'Tauri · Rust' },
+  { title: 'AI Studio', body: '콘텐츠 제작 작업실 프로토타입. 지금은 Nia World의 Studio로 옮겨 이어 가고 있습니다', tags: 'Tauri · Rust' },
   { title: 'Personal AI Agents', body: '자료를 모으는 Knowledge Lab과 공모전을 찾는 Contest Hunter, 두 개의 로컬 우선 에이전트 (MVP)', tags: 'Python' },
 ];
 
 export const workPrinciples = [
   { title: '확인한 것만 완료라고 씁니다', body: '테스트, 실제 화면 확인, 아직 확인하지 못한 항목을 나눠 기록합니다. 실행해 보지 않은 것은 “미검증”으로 남깁니다.' },
   { title: '만든 쪽과 검토하는 쪽을 나눕니다', body: '개인 프로젝트의 개발 작업은 별도의 리뷰어가 독립적으로 QC하도록 하고, 지적된 내용을 고친 뒤에 마무리합니다.' },
-  { title: '공개할 것과 지킬 것을 먼저 정합니다', body: '공개 자료에는 실제 과제 정보와 사내 문서를 넣지 않고, 도구의 시연과 검증은 가상 데이터로 합니다.' },
+  { title: '공개할 것과 지킬 것을 먼저 정합니다', body: '공개 자료에는 실제 과제 정보와 사내 문서를 넣지 않고, 앱 화면은 예시 데이터로 보여줍니다.' },
 ];
+
+export const findEntry = (slug: string) => portfolio.find(entry => entry.slug === slug);
 
 export const entryPath = (entry: PortfolioEntry) => `/${entry.kind}/${entry.slug}`;
 
 export const projectCases: Record<string, { problem: string; built: string; verified: string }> = {
-  "dm-skills": {
-    "problem": "변수명이나 쿼리 문구를 만들 때마다 업무 기준을 다시 설명해야 했습니다.",
-    "built": "CDASH·SDTM을 우선하는 변수명 추천과 쿼리·문서 검토 절차를 스킬로 정리했습니다.",
-    "verified": "공개 표준을 참고해 초안을 만들고 담당자가 최종 판단하도록 설계했습니다."
-  },
-  "dm-tool": {
-    "problem": "검증 규칙과 데이터 정의서를 오가며 같은 항목을 반복해서 확인했습니다.",
-    "built": "규칙 기반 문서 대조와 식별정보 가림·복원 기능을 데스크톱 도구로 구현했습니다.",
-    "verified": "화면과 기능은 가상 문서로 확인했습니다. 실제 과제 자료는 공개하지 않습니다."
-  },
   "ddf-knowledge": {
     "problem": "관련 표준과 도구를 다시 찾을 때 원본과 버전을 구별하기 어려웠습니다.",
-    "built": "출처, 라이선스, 확인한 커밋을 기록하는 개인 색인을 만들었습니다.",
+    "built": "출처, 라이선스, 확인한 커밋을 기록하는 색인과 변경 확인 스크립트를 만들었습니다.",
     "verified": "개인 학습 자료입니다. 회사 적용이나 공식 표준 적합성 검증을 의미하지 않습니다."
   },
   "aka": {
@@ -155,7 +144,7 @@ export const projectCases: Record<string, { problem: string; built: string; veri
   },
   "nia-world": {
     "problem": "여러 AI 앱에 같은 내용을 설명하고, 서로 다른 답을 다시 모아 비교해야 했습니다.",
-    "built": "공용 업무방을 Android 앱에 연결하고, 요약을 먼저 보고 대화에 들어가는 흐름을 만들었습니다.",
-    "verified": "Android 테스트 빌드를 확인했습니다. 공개 시연에는 가상 대화만 사용합니다."
+    "built": "일을 맡기는 대화, 의견을 모으는 업무방, 진행 상황을 보는 홈과 회의실을 휴대폰 앱 하나로 만들었습니다.",
+    "verified": "본인 휴대폰과 PC에서 쓰면서 확인합니다. 공개 화면에는 예시 데이터만 사용합니다."
   }
 };
