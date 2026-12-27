@@ -5,11 +5,9 @@ import { profile } from '../content/profile';
 import { resume } from '../content/resume';
 import { experience } from '../content/work';
 
-const resumeProjects = ['dm-tool', 'dm-skills', 'ddf-knowledge', 'nia-world'];
-
 export function ResumePage() {
   const work = portfolio.filter(entry => entry.kind === 'work');
-  const projects = portfolio.filter(entry => resumeProjects.includes(entry.slug));
+  const projects = resume.projects.flatMap(slug => portfolio.filter(entry => entry.slug === slug));
 
   return (
     <div className="resume-layout">
@@ -18,6 +16,7 @@ export function ResumePage() {
         <nav className="resume-nav" aria-label="포트폴리오로 이동">
           <Link className="back-link" to="/">← 포트폴리오 홈</Link>
           <Link className="back-link" to="/#projects">프로젝트 보기</Link>
+          <Link className="back-link" to="/resume/en" hrefLang="en" lang="en">English</Link>
         </nav>
         <button className="button" type="button" onClick={() => window.print()}>PDF로 저장</button>
       </div>

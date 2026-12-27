@@ -303,6 +303,11 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .entry-thumb { width: 64px; height: 64px; }
 }
 
+/* 영문 이력서의 업무 목록 */
+.resume-points { display: grid; gap: 4px; margin: 8px 0 0; padding-left: 18px; list-style: disc; font-size: 15px; color: var(--text-2); }
+.resume-points li::marker { color: var(--text-3); }
+@media print { .resume-layout .resume-points { gap: 2px; font-size: 12px; } }
+
 /* 이력서 상단 이동 */
 .resume-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 

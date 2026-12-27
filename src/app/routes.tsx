@@ -4,6 +4,7 @@ import { HomePage } from '../pages/HomePage';
 import { StoryPage } from '../pages/StoryPage';
 import { WorkPage } from '../pages/WorkPage';
 import { NotFoundPage, PortfolioDetail, PortfolioIndex } from '../pages/PortfolioPages';
+import { ResumeEnPage } from '../pages/ResumeEnPage';
 import { ResumePage } from '../pages/ResumePage';
 import { RouteEffects } from './RouteEffects';
 
@@ -20,6 +21,7 @@ export function AppRoutes() {
     <>
       <Routes>
         <Route path="/resume" element={<ResumePage />} />
+        <Route path="/resume/en" element={<ResumeEnPage />} />
         <Route path="*" element={<SiteLayout />} />
       </Routes>
       <RouteEffects />

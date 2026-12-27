@@ -110,7 +110,37 @@ describe('portfolio routes', () => {
     expect(screen.queryByText(/010-|1992|naver/)).toBeNull();
     const projects = screen.getByRole('heading', { name: '업무 도구와 대표 프로젝트' }).closest('section')!;
     expect(within(projects).getAllByRole('heading', { level: 3 }).map(h => h.querySelector('a')?.textContent))
-      .toEqual(['DM Skills', 'DM Tool', 'DDF Knowledge', 'Nia World']);
+      .toEqual(['DM Tool', 'DM Skills', 'DDF Knowledge', 'Nia World']);
+    expect(within(move).getByRole('link', { name: 'English' })).toHaveAttribute('href', '/resume/en');
+  });
+
+  it('opens the English resume with its own title and page language', async () => {
+    renderRoute('/resume/en');
+    expect(screen.getByRole('heading', { level: 1, name: 'EUNJI' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).toBeNull();
+    expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent))
+      .toEqual(['Experience', 'Skills', 'Tools & Projects', 'AI Awards & Competitions', 'Education & Credentials']);
+    expect(screen.getByRole('button', { name: 'Save as PDF' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'DM Tool' })).toHaveAttribute('href', '/projects/dm-tool');
+    expect(screen.queryByText(/010-|1992|naver|DM Office|Momo Files|Nia Teams/)).toBeNull();
+    await waitFor(() => expect(document.title).toBe('EUNJI Resume — Clinical Data Management'));
+    expect(document.documentElement.lang).toBe('en');
+    fireEvent.click(screen.getByRole('link', { name: '한국어 이력서' }));
+    expect(await screen.findByRole('heading', { name: '경력' })).toBeInTheDocument();
+    await waitFor(() => expect(document.documentElement.lang).toBe('ko'));
+  });
+
+  it('keeps the Korean and English resumes on the same facts', async () => {
+    const { resume } = await import('../content/resume');
+    const { resumeEn } = await import('../content/resume.en');
+    const { experience } = await import('../content/work');
+    const { profile } = await import('../content/profile');
+    const years = (text: string) => text.match(/\d{4}/g);
+    expect(resumeEn.experience.map(item => years(item.period))).toEqual([...experience].reverse().map(item => years(item.period)));
+    expect(resumeEn.projects.map(project => project.slug)).toEqual(resume.projects);
+    expect(resumeEn.stats).toHaveLength(resume.stats.length);
+    expect(resumeEn.skillGroups.map(group => group.items.length)).toEqual(resume.skillGroups.map(group => group.items.length));
+    expect(resumeEn.education.map(item => years(item.period))).toEqual([...profile.education, ...profile.credentials].map(item => years(item.period)));
   });
 
   it('moves to the top of the resume when it is opened from the home page', async () => {
