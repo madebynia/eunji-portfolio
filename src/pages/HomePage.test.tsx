@@ -39,7 +39,7 @@ describe('HomePage', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>);
     const projects = screen.getByRole('region', { name: '전체 프로젝트' });
     const nia = within(projects).getByRole('link', { name: /Nia World/ });
-    expect(within(nia).getByText('테스트 빌드')).toBeInTheDocument();
+    expect(within(nia).getByText('사용하며 개선 중')).toBeInTheDocument();
     expect(nia.querySelector('img.entry-thumb')).toHaveAttribute('src', '/images/projects/nia-world.webp');
     const tool = within(projects).getByRole('link', { name: /DM Tool/ });
     expect(within(tool).getByText('제작 중')).toBeInTheDocument();

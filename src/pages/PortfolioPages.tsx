@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Chips, EntryList, ProjectGroups } from '../components/EntryList';
-import { entryPath, portfolio, projectCases } from '../content/portfolio';
+import { entryPath, findEntry, portfolio, projectCases } from '../content/portfolio';
 
 export function PortfolioIndex({ kind }: { kind: 'work' | 'projects' }) {
   const isWork = kind === 'work';
@@ -30,6 +30,7 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
   const siblings = entries.filter(item => item.group === entry.group);
   const other = siblings.length > 1 ? siblings[(siblings.indexOf(entry) + 1) % siblings.length] : undefined;
   const projectCase = kind === 'projects' ? projectCases[entry.slug] : undefined;
+  const related = (entry.related ?? []).flatMap(item => findEntry(item) ?? []);
   const noun = kind === 'work' ? '작업' : '프로젝트';
   return (
     <main id="main-content" className="page" tabIndex={-1}>
@@ -52,6 +53,24 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
           <div><dt>확인 범위</dt><dd>{projectCase.verified}</dd></div>
         </dl>
       </section>}
+      {entry.example && <section className="detail-block" aria-labelledby="example-heading">
+        <h2 id="example-heading">{entry.example.title}</h2>
+        <table className="example-table">
+          <thead><tr>{entry.example.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+          <tbody>
+            {entry.example.rows.map(([name, before, after]) => (
+              <tr key={name}><th scope="row">{name}</th><td>{before}</td><td>{after}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="example-caption">{entry.example.caption}</p>
+      </section>}
+      {entry.dmLinks && <section className="detail-block" aria-labelledby="dm-heading">
+        <h2 id="dm-heading">{entry.dmLinks.title}</h2>
+        <dl className="dm-links">
+          {entry.dmLinks.items.map(item => <div key={item.task}><dt>{item.task}</dt><dd>{item.body}</dd></div>)}
+        </dl>
+      </section>}
       <ol className="detail-sections">
         {entry.sections.map((section, index) => (
           <li key={section.title}>
@@ -61,6 +80,12 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
         ))}
       </ol>
       <aside className="note">{entry.note}</aside>
+      {related.length > 0 && <nav className="related" aria-labelledby="related-heading">
+        <h2 id="related-heading">같이 보면 좋은 페이지</h2>
+        <ul>
+          {related.map(item => <li key={item.slug}><Link to={entryPath(item)}>{item.title}</Link></li>)}
+        </ul>
+      </nav>}
       {other && <Link className="next-entry" to={entryPath(other)}><span>다음 {noun}</span><strong>{other.title} →</strong></Link>}
     </main>
   );

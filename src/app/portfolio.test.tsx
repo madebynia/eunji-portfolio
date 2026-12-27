@@ -35,10 +35,10 @@ describe('portfolio routes', () => {
       expect(within(card).getByText(label)).toBeVisible();
     }
   });
-  it('keeps the old Nia Work link useful and limits claims to the mobile prototype', async () => {
+  it('keeps the old Nia Work link useful and says the app is for personal use', async () => {
     renderRoute('/projects/nia-work');
     expect(await screen.findByRole('heading', { level: 1, name: 'Nia World' })).toBeVisible();
-    expect(screen.getByText(/Android 테스트 APK/)).toBeVisible();
+    expect(screen.getByText(/공개 배포한 앱은 아닙니다/)).toBeVisible();
     expect(screen.queryByText(/Nia Teams|실제 과제/)).not.toBeInTheDocument();
   });
 
@@ -177,11 +177,11 @@ describe('portfolio routes', () => {
 });
 
 describe('project screenshots', () => {
-  it.each([['aka', 'AKA Android 앱의 캘린더'], ['mukalang', '무카랭 앱에서'], ['nia-world', 'Nia World Android 앱의']])('shows a captioned app screen on %s', (slug, alt) => {
+  it.each([['aka', 'AKA Android 앱의 캘린더', /실기기 화면/], ['mukalang', '무카랭 앱에서', /실기기 화면/], ['nia-world', 'Nia World Android 앱의 업무방, 홈, 회의실', /예시 데이터로 다시 그린 화면/]] as const)('shows a captioned app screen on %s', (slug, alt, caption) => {
     renderRoute('/projects/' + slug);
     const img = screen.getByRole('img', { name: new RegExp(alt) });
     expect(img).toHaveAttribute('src', `/images/projects/${slug}.webp`);
-    expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(/실기기 화면/);
+    expect(img.closest('figure')?.querySelector('figcaption')).toHaveTextContent(caption);
   });
 
   it('presents 무카랭 as an English and Japanese app with both home screens', () => {
@@ -194,6 +194,35 @@ describe('project screenshots', () => {
   it('shows no screen on projects without a public capture', () => {
     renderRoute('/projects/dm-tool');
     expect(document.querySelector('.project-screen')).toBeNull();
+  });
+});
+
+describe('project details tied to data management work', () => {
+  it('shows a made-up before and after table for DM Tool masking', () => {
+    renderRoute('/projects/dm-tool');
+    const table = screen.getByRole('table');
+    expect(within(table).getAllByRole('columnheader').map(cell => cell.textContent)).toEqual(['항목', '바꾸기 전', '바꾼 뒤']);
+    expect(within(table).getByRole('rowheader', { name: '체중' }).closest('tr')).toHaveTextContent('61.5 (그대로)');
+    expect(screen.getByText(/모두 지어낸 값입니다/)).toBeVisible();
+  });
+
+  it('lists the DM stages covered by DM Skills', () => {
+    renderRoute('/projects/dm-skills');
+    const block = screen.getByRole('region', { name: 'DM 업무 단계별 스킬' });
+    expect(within(block).getAllByRole('term').map(term => term.textContent)).toEqual(['셋업', 'UAT', '쿼리', 'SAE', '문서 · 소통']);
+  });
+
+  it('links work and tool pages to each other', () => {
+    renderRoute('/work/clinical-data');
+    const related = screen.getByRole('navigation', { name: '같이 보면 좋은 페이지' });
+    expect(within(related).getByRole('link', { name: 'DM Tool' })).toHaveAttribute('href', '/projects/dm-tool');
+    fireEvent.click(within(related).getByRole('link', { name: 'DM Skills' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'DM Skills' })).toBeInTheDocument();
+  });
+
+  it('only points related links at pages that exist', async () => {
+    const { findEntry, portfolio } = await import('../content/portfolio');
+    for (const slug of portfolio.flatMap(entry => entry.related ?? [])) expect(findEntry(slug)).toBeDefined();
   });
 });
 

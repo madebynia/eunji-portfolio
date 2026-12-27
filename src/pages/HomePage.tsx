@@ -73,11 +73,11 @@ export function HomePage() {
           <ol className="featured-projects__list" role="list">
             <li className="featured-projects__card featured-projects__card--lead">
               <Link className="featured-projects__link" to="/projects/nia-world">
-                <img className="featured-projects__shot" src="/images/projects/nia-world.webp" width={1200} height={840} alt="Nia World 업무방, 비서 대시보드, 스레드 브리핑 화면" />
+                <img className="featured-projects__shot" src="/images/projects/nia-world.webp" width={1800} height={1260} alt="Nia World 업무방, 홈, 회의실 화면 (예시 데이터)" />
                 <div className="featured-projects__text">
-                  <p className="featured-projects__meta"><span aria-hidden="true">01</span> Android 프로토타입</p>
+                  <p className="featured-projects__meta"><span aria-hidden="true">01</span> Android · Windows 앱</p>
                   <h3>Nia World</h3>
-                  <p className="featured-projects__description">여러 AI 비서의 의견을 한 업무방에 모으고, 요약을 보고 대화에 들어가는 앱입니다.</p>
+                  <p className="featured-projects__description">일을 맡기고, 여러 AI의 의견을 모으고, 진행 상황까지 휴대폰에서 확인하는 앱입니다.</p>
                   <p className="featured-projects__more" aria-hidden="true">협업 흐름 보기 →</p>
                 </div>
               </Link>
@@ -87,7 +87,7 @@ export function HomePage() {
                 <div className="featured-projects__text">
                   <p className="featured-projects__meta"><span aria-hidden="true">02</span> 데스크톱 도구</p>
                   <h3>DM Tool</h3>
-                  <p className="featured-projects__description">검증 규칙과 데이터 정의서를 대조해 차이를 표로 보여주고, 식별정보를 가렸다가 되돌리는 도구입니다.</p>
+                  <p className="featured-projects__description">검증 규칙과 데이터 정의서를 대조하고, 식별정보를 가렸다가 되돌리고, 검증용 가상 데이터를 만드는 도구입니다.</p>
                   <p className="featured-projects__more" aria-hidden="true">대조 도구 보기 →</p>
                 </div>
               </Link>
