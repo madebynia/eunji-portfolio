@@ -31,7 +31,7 @@ describe('portfolio routes', () => {
   it.each(['nia-world','aka','mukalang','ddf-knowledge'])('shows the problem, contribution, and validation scope for %s', slug => {
     renderRoute('/projects/' + slug);
     const card = screen.getByRole('region', { name: '프로젝트 한눈에 보기' });
-    for (const label of ['해결하려 한 문제', '직접 만든 것', '확인 범위']) {
+    for (const label of ['문제', '역할', '해결', '데모', '진행 상태']) {
       expect(within(card).getByText(label)).toBeVisible();
     }
   });
@@ -83,6 +83,7 @@ describe('portfolio routes', () => {
     renderRoute('/');
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
     expect(within(nav).getByRole('link', { name: 'How I work' }).closest('li')).toHaveClass('nav-item--wide');
+    expect(within(nav).getByRole('link', { name: 'Results' }).closest('li')).toHaveClass('nav-item--wide');
     expect(within(nav).getByRole('link', { name: 'Story' }).closest('li')).not.toHaveClass('nav-item--wide');
   });
 
@@ -172,7 +173,7 @@ describe('portfolio routes', () => {
     renderRoute(path);
     expect(screen.getByRole('heading', { name: '페이지를 찾을 수 없어요.' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: '홈으로 돌아가기 →' }));
-    expect(screen.getByRole('heading', { level: 1, name: /임상 데이터의 반복 검증을/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /Setup부터 DB Lock까지/ })).toBeInTheDocument();
   });
 });
 

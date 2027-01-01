@@ -5,6 +5,7 @@ import { AIHighlights } from '../components/AIHighlights';
 import { ProjectGroups } from '../components/EntryList';
 import { workPrinciples } from '../content/portfolio';
 import { profile } from '../content/profile';
+import { results, resultsNote } from '../content/results';
 import { experience } from '../content/work';
 
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -69,50 +70,37 @@ export function HomePage() {
         <p className="eyebrow">About</p>
         <h1 id="about-heading">{profile.headline[0]}<br />{profile.headline[1]}</h1>
         <div className="prose">{profile.intro.map(text => <p key={text}>{text}</p>)}</div>
-        <section className="featured-projects" aria-labelledby="featured-projects-heading">
-          <h2 id="featured-projects-heading">대표 프로젝트</h2>
-          <ol className="featured-projects__list" role="list">
-            <li className="featured-projects__card featured-projects__card--lead">
-              <Link className="featured-projects__link" to="/projects/nia-world">
-                <img className="featured-projects__shot" src="/images/projects/nia-world.webp" width={1800} height={1260} alt="Nia World 업무방, 홈, 회의실 화면 (예시 데이터)" />
-                <div className="featured-projects__text">
-                  <p className="featured-projects__meta"><span aria-hidden="true">01</span> Android · Windows 앱</p>
-                  <h3>Nia World</h3>
-                  <p className="featured-projects__description">일을 맡기고, 여러 AI의 의견을 모으고, 진행 상황까지 휴대폰에서 확인하는 앱입니다.</p>
-                  <p className="featured-projects__more" aria-hidden="true">협업 흐름 보기 →</p>
-                </div>
-              </Link>
-            </li>
-            <li className="featured-projects__card">
-              <Link className="featured-projects__link" to="/#kakao-bot-project">
-                <div className="featured-projects__text">
-                  <p className="featured-projects__meta"><span aria-hidden="true">02</span> 대회 예선 프로젝트</p>
-                  <h3>AI TOP 100 카카오 봇</h3>
-                  <p className="featured-projects__description">Python으로 만든 봇을 Cloud Run에 배포하고, 실제 카카오 채널에서 답장을 확인했습니다.</p>
-                  <p className="featured-projects__more" aria-hidden="true">대회 프로젝트 보기 →</p>
-                </div>
-              </Link>
-            </li>
-            <li className="featured-projects__card">
-              <Link className="featured-projects__link" to="/projects/ddf-knowledge">
-                <div className="featured-projects__text">
-                  <p className="featured-projects__meta"><span aria-hidden="true">03</span> 데이터 표준 공부</p>
-                  <h3>DDF Knowledge</h3>
-                  <p className="featured-projects__description">CDISC 공개 레포와 ICH M11 자료를 용도별로 나누고, 출처와 버전, 바뀐 내용을 확인하는 색인입니다.</p>
-                  <p className="featured-projects__more" aria-hidden="true">색인 보기 →</p>
-                </div>
-              </Link>
-            </li>
-          </ol>
-        </section>
         <div className="actions">
-          <Link className="button button-primary" to="/#projects">전체 프로젝트 보기</Link>
+          <Link className="button button-primary" to="/resume">이력서 보기</Link>
+          <Link className="button" to="/#projects">프로젝트 보기</Link>
         </div>
+        <div className="about-experience">
+          <ClinicalExperience className="career-block" idPrefix="home" />
+        </div>
+      </section>
+
+      <section id="results" className="section" aria-labelledby="results-heading">
+        <p className="eyebrow">Automation & QC</p>
+        <h2 id="results-heading">자동화와 QC 성과</h2>
+        <ul className="result-list">
+          {results.map(item => (
+            <li key={item.title}>
+              <p className="result-figure">{item.figure}</p>
+              <h3><Link to={item.to}>{item.title}</Link></h3>
+              <dl className="entry-brief">
+                <div><dt>문제</dt><dd>{item.problem}</dd></div>
+                <div><dt>한 일</dt><dd>{item.action}</dd></div>
+                <div><dt>범위</dt><dd>{item.scope}</dd></div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <aside className="note">{resultsNote}</aside>
       </section>
 
       <section id="projects" className="section" aria-labelledby="projects-heading">
         <p className="eyebrow">Projects</p>
-        <h2 id="projects-heading">전체 프로젝트</h2>
+        <h2 id="projects-heading">직접 만든 프로젝트</h2>
         <ProjectGroups level="h3" />
       </section>
 
@@ -135,7 +123,6 @@ export function HomePage() {
       <section id="career" className="section" aria-labelledby="career-heading">
         <p className="eyebrow">Career</p>
         <h2 id="career-heading">경력</h2>
-        <ClinicalExperience level="h3" className="career-block" idPrefix="home" />
         <dl className="facts career-facts">
           {profile.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
         </dl>

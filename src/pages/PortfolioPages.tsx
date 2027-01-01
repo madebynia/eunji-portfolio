@@ -11,7 +11,7 @@ export function PortfolioIndex({ kind }: { kind: 'work' | 'projects' }) {
       <header className="page-head">
         <p className="eyebrow">{isWork ? 'Work' : 'Projects'}</p>
         <h1>{isWork ? '업무 경험' : '프로젝트'}</h1>
-        <p className="lead">{isWork ? 'EDC Setup부터 DB Lock까지 임상시험 DM 전주기를 경험하며, 일하는 방식을 더 낫게 만들었습니다.' : '어떤 문제를 보고 무엇을 만들었는지, 어디까지 확인했는지 프로젝트별로 정리했습니다.'}</p>
+        <p className="lead">{isWork ? 'EDC Setup부터 DB Lock까지 임상시험 DM 전주기를 경험하며, 일하는 방식을 더 낫게 만들었습니다.' : '문제, 역할, 해결, 데모, 진행 상태를 프로젝트마다 같은 순서로 정리했습니다.'}</p>
         {isWork && <p className="role-caption">Data Management Associate</p>}
       </header>
       {isWork ? <>
@@ -49,9 +49,11 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
       {projectCase && <section className="case-summary" aria-labelledby="case-heading">
         <h2 id="case-heading">프로젝트 한눈에 보기</h2>
         <dl>
-          <div><dt>해결하려 한 문제</dt><dd>{projectCase.problem}</dd></div>
-          <div><dt>직접 만든 것</dt><dd>{projectCase.built}</dd></div>
-          <div><dt>확인 범위</dt><dd>{projectCase.verified}</dd></div>
+          <div><dt>문제</dt><dd>{projectCase.problem}</dd></div>
+          <div><dt>역할</dt><dd>{projectCase.role}</dd></div>
+          <div><dt>해결</dt><dd>{projectCase.built}</dd></div>
+          <div><dt>데모</dt><dd>{projectCase.demo}</dd></div>
+          <div><dt>진행 상태</dt><dd>{entry.status && <strong className="case-status">{entry.status}</strong>}{projectCase.verified}</dd></div>
         </dl>
       </section>}
       {entry.clinicalExperience && <ClinicalExperience className="detail-block" idPrefix="work" />}

@@ -1,4 +1,4 @@
-// 임상시험 DM 전주기와 EDC 경험. 홈 Career, /work/clinical-data, 한글·영문 이력서가 같이 쓴다.
+// 임상시험 DM 전주기와 EDC 경험. 홈 About, /work/clinical-data, 한글·영문 이력서가 같이 쓴다.
 // 단계별 건수나 기간처럼 확인하지 않은 내용은 적지 않는다.
 export const clinical = {
   ko: {

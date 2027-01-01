@@ -12,7 +12,7 @@ export type PortfolioEntry = {
   sections: { title: string; body: string }[];
   note: string;
   status?: string;
-  screen?: { src: string; width: number; height: number; alt: string; caption: string };
+  screen?: { src: string; width: number; height: number; alt: string; caption: string; lead?: boolean };
   // 임상시험 전주기 흐름과 EDC 목록을 상세 페이지에 보여준다
   clinicalExperience?: boolean;
   // DM 업무와 이어지는 점
@@ -57,35 +57,7 @@ export const portfolio: PortfolioEntry[] = [
     related: ['clinical-data'],
   },
   {
-    slug: 'aka', kind: 'projects', group: 'products', number: '01',
-    status: '제작 중',
-    title: 'AKA', label: 'PERSONAL PRODUCT / ANDROID',
-    summary: '일정과 메모를 휴대폰 안의 AI로 분류해, 흩어진 생활 기록을 주제별로 다시 찾는 Android 앱입니다.',
-    tags: ['React Native · Expo', 'On-device AI', 'Android'],
-    sections: [
-      { title: '기록에서 흐름으로', body: '하루의 기록을 주제와 흐름으로 묶고, 삶의 다섯 영역으로 나눈 트리로 보여줍니다.' },
-      { title: '휴대폰 안에서 도는 AI', body: '작은 언어 모델을 기기에서 직접 돌리고, 모델이 약한 부분은 한국어 규칙 기반 파서로 보완했습니다.' },
-      { title: '일상에 붙는 기능', body: '공휴일에 맞춰 옮겨지는 업무 루틴, 일정 동기화, Android 홈 화면 위젯을 만들었습니다.' },
-    ],
-    note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
-    screen: { src: '/images/projects/aka.webp', width: 900, height: 892, alt: 'AKA Android 앱의 캘린더 화면과 자연어로 기록하는 채팅 화면', caption: '실기기 화면 · 예시 데이터. 캘린더(왼쪽)와 자연어로 기록하는 채팅(오른쪽).' },
-  },
-  {
-    slug: 'mukalang', kind: 'projects', group: 'products', number: '02',
-    status: '제작 중',
-    title: '무카랭', label: 'PERSONAL PRODUCT / LANGUAGE LEARNING',
-    summary: '영어와 일본어를 한 앱에서 바꿔 가며 매일 10분씩 연습하는 언어 학습 앱입니다. 학습용 AI는 기기 안에서 실행합니다.',
-    tags: ['React Native · Expo', 'On-device AI', 'Language Learning'],
-    sections: [
-      { title: '영어와 일본어를 한 앱에서', body: '오른쪽 위 버튼으로 언어를 바꿉니다. 영어는 단계별 핵심 표현과 패턴 노트로, 일본어는 가나부터 시작해 문장과 문법 노트로 이어집니다.' },
-      { title: '주제가 있는 연습', body: '홈에서 주간 테마에 맞춘 오늘의 추천 연습을 보여줍니다.' },
-      { title: '무료로, 기기 안에서', body: '유료 AI API를 쓰지 않고, 학습용 AI는 기기 안에서 돌아가도록 만들고 있습니다.' },
-    ],
-    note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
-    screen: { src: '/images/projects/mukalang.webp', width: 912, height: 900, alt: '무카랭 앱에서 일본어 홈 화면과 영어 홈 화면을 나란히 놓은 모습', caption: '실기기 화면. 일본어 홈(왼쪽)과 영어 홈(오른쪽), 오른쪽 위 버튼으로 언어를 바꿉니다.' },
-  },
-  {
-    slug: 'nia-world', kind: 'projects', group: 'products', number: '03',
+    slug: 'nia-world', kind: 'projects', group: 'products', number: '01',
     status: '사용하며 개선 중',
     title: 'Nia World', label: 'PERSONAL PRODUCT / ANDROID · WINDOWS',
     summary: '일을 맡기고, 여러 AI의 의견을 모으고, 진행 상황까지 휴대폰에서 확인하는 개인용 AI 업무 앱입니다.',
@@ -105,8 +77,36 @@ export const portfolio: PortfolioEntry[] = [
       ],
     },
     note: '개인 프로젝트이며 공개 배포한 앱은 아닙니다. Android 앱과 Windows 앱을 직접 쓰면서 고치고 있습니다.',
-    screen: { src: '/images/projects/nia-world.webp', width: 1800, height: 1260, alt: 'Nia World Android 앱의 업무방, 홈, 회의실 화면을 예시 데이터로 그린 모습', caption: '예시 데이터로 다시 그린 화면. 업무방, 홈, 회의실.' },
+    screen: { src: '/images/projects/nia-world.webp', width: 1800, height: 1260, alt: 'Nia World Android 앱의 업무방, 홈, 회의실 화면을 예시 데이터로 그린 모습', caption: '예시 데이터로 다시 그린 화면. 업무방, 홈, 회의실.', lead: true },
     related: ['automation'],
+  },
+  {
+    slug: 'aka', kind: 'projects', group: 'products', number: '02',
+    status: '제작 중',
+    title: 'AKA', label: 'PERSONAL PRODUCT / ANDROID',
+    summary: '일정과 메모를 휴대폰 안의 AI로 분류해, 흩어진 생활 기록을 주제별로 다시 찾는 Android 앱입니다.',
+    tags: ['React Native · Expo', 'On-device AI', 'Android'],
+    sections: [
+      { title: '기록에서 흐름으로', body: '하루의 기록을 주제와 흐름으로 묶고, 삶의 다섯 영역으로 나눈 트리로 보여줍니다.' },
+      { title: '휴대폰 안에서 도는 AI', body: '작은 언어 모델을 기기에서 직접 돌리고, 모델이 약한 부분은 한국어 규칙 기반 파서로 보완했습니다.' },
+      { title: '일상에 붙는 기능', body: '공휴일에 맞춰 옮겨지는 업무 루틴, 일정 동기화, Android 홈 화면 위젯을 만들었습니다.' },
+    ],
+    note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
+    screen: { src: '/images/projects/aka.webp', width: 900, height: 892, alt: 'AKA Android 앱의 캘린더 화면과 자연어로 기록하는 채팅 화면', caption: '실기기 화면 · 예시 데이터. 캘린더(왼쪽)와 자연어로 기록하는 채팅(오른쪽).' },
+  },
+  {
+    slug: 'mukalang', kind: 'projects', group: 'products', number: '03',
+    status: '제작 중',
+    title: '무카랭', label: 'PERSONAL PRODUCT / LANGUAGE LEARNING',
+    summary: '영어와 일본어를 한 앱에서 바꿔 가며 매일 10분씩 연습하는 언어 학습 앱입니다. 학습용 AI는 기기 안에서 실행합니다.',
+    tags: ['React Native · Expo', 'On-device AI', 'Language Learning'],
+    sections: [
+      { title: '영어와 일본어를 한 앱에서', body: '오른쪽 위 버튼으로 언어를 바꿉니다. 영어는 단계별 핵심 표현과 패턴 노트로, 일본어는 가나부터 시작해 문장과 문법 노트로 이어집니다.' },
+      { title: '주제가 있는 연습', body: '홈에서 주간 테마에 맞춘 오늘의 추천 연습을 보여줍니다.' },
+      { title: '무료로, 기기 안에서', body: '유료 AI API를 쓰지 않고, 학습용 AI는 기기 안에서 돌아가도록 만들고 있습니다.' },
+    ],
+    note: '현재 제작 중인 개인 프로젝트입니다. 공개 가능한 화면과 상세 제작 기록을 준비하고 있습니다.',
+    screen: { src: '/images/projects/mukalang.webp', width: 912, height: 900, alt: '무카랭 앱에서 일본어 홈 화면과 영어 홈 화면을 나란히 놓은 모습', caption: '실기기 화면. 일본어 홈(왼쪽)과 영어 홈(오른쪽), 오른쪽 위 버튼으로 언어를 바꿉니다.' },
   },
 ];
 
@@ -126,25 +126,36 @@ export const findEntry = (slug: string) => portfolio.find(entry => entry.slug ==
 
 export const entryPath = (entry: PortfolioEntry) => `/${entry.kind}/${entry.slug}`;
 
-export const projectCases: Record<string, { problem: string; built: string; verified: string }> = {
-  "ddf-knowledge": {
-    "problem": "관련 표준과 도구를 다시 찾을 때 원본과 버전을 구별하기 어려웠습니다.",
-    "built": "출처, 라이선스, 확인한 커밋을 기록하는 색인과 변경 확인 스크립트를 만들었습니다.",
-    "verified": "개인 학습 자료입니다. 회사 적용이나 공식 표준 적합성 검증을 의미하지 않습니다."
+// 프로젝트마다 같은 순서로 보여준다: 문제, 역할, 해결, 데모, 진행 상태(확인 범위).
+export type ProjectCase = { problem: string; role: string; built: string; demo: string; verified: string };
+
+export const projectCases: Record<string, ProjectCase> = {
+  'ddf-knowledge': {
+    problem: '관련 표준과 도구를 다시 찾을 때 원본과 버전을 구별하기 어려웠습니다.',
+    role: '자료 선정과 분류, 변경 확인 스크립트 제작',
+    built: '출처, 라이선스, 확인한 커밋을 기록하는 색인과 변경 확인 스크립트를 만들었습니다.',
+    demo: '개인 학습용 레포라 공개 화면이 없습니다.',
+    verified: '개인 학습 자료입니다. 회사 적용이나 공식 표준 적합성 검증을 의미하지 않습니다.',
   },
-  "aka": {
-    "problem": "캘린더와 메모에 흩어진 기록을 맥락별로 다시 보기 어려웠습니다.",
-    "built": "기기 내 AI와 한국어 규칙으로 생활 기록을 주제별 트리로 정리하도록 만들었습니다.",
-    "verified": "Android 위젯과 일정 기능을 개발 중입니다. 공개 가능한 데모는 준비 중입니다."
+  'nia-world': {
+    problem: '여러 AI 앱에 같은 내용을 설명하고, 서로 다른 답을 다시 모아 비교해야 했습니다.',
+    role: '기획과 제작, 직접 쓰면서 고칠 점 확인',
+    built: '일을 맡기는 대화, 의견을 모으는 업무방, 진행 상황을 보는 홈과 회의실을 휴대폰 앱 하나로 만들었습니다.',
+    demo: '예시 데이터로 다시 그린 화면',
+    verified: '본인 휴대폰과 PC에서 쓰면서 확인합니다. 공개 화면에는 예시 데이터만 사용합니다.',
   },
-  "mukalang": {
-    "problem": "매일 공부할 내용이 너무 많으면 짧게라도 연습하기 어려웠습니다.",
-    "built": "영어는 단계별 핵심 표현, 일본어는 가나부터 문장까지 이어지는 하루 10분 학습 흐름을 한 앱에 만들고 있습니다.",
-    "verified": "제작 중인 개인 앱입니다. 학습 효과를 검증했다는 의미는 아닙니다."
+  aka: {
+    problem: '캘린더와 메모에 흩어진 기록을 맥락별로 다시 보기 어려웠습니다.',
+    role: '기획과 제작',
+    built: '기기 내 AI와 한국어 규칙으로 생활 기록을 주제별 트리로 정리하도록 만들었습니다.',
+    demo: '실기기 화면 (예시 데이터)',
+    verified: 'Android 위젯과 일정 기능을 개발 중입니다. 공개 배포는 하지 않았습니다.',
   },
-  "nia-world": {
-    "problem": "여러 AI 앱에 같은 내용을 설명하고, 서로 다른 답을 다시 모아 비교해야 했습니다.",
-    "built": "일을 맡기는 대화, 의견을 모으는 업무방, 진행 상황을 보는 홈과 회의실을 휴대폰 앱 하나로 만들었습니다.",
-    "verified": "본인 휴대폰과 PC에서 쓰면서 확인합니다. 공개 화면에는 예시 데이터만 사용합니다."
-  }
+  mukalang: {
+    problem: '매일 공부할 내용이 너무 많으면 짧게라도 연습하기 어려웠습니다.',
+    role: '기획과 제작',
+    built: '영어는 단계별 핵심 표현, 일본어는 가나부터 문장까지 이어지는 하루 10분 학습 흐름을 한 앱에 만들고 있습니다.',
+    demo: '실기기 화면',
+    verified: '제작 중인 개인 앱입니다. 학습 효과를 검증했다는 의미는 아닙니다.',
+  },
 };

@@ -4,6 +4,7 @@ import { profile } from '../content/profile';
 
 export const homeSections = [
   { id: 'about', label: 'About' },
+  { id: 'results', label: 'Results' },
   { id: 'projects', label: 'Projects' },
   { id: 'principles', label: 'How I work' },
   { id: 'career', label: 'Career' },
@@ -79,7 +80,7 @@ export function Sidebar() {
         <nav className="sidebar-nav" aria-label="Primary navigation" ref={navRef}>
           <ul>
             {navItems.map(item => (
-              <li key={item.key} className={item.key === 'principles' ? 'nav-item--wide' : undefined}>
+              <li key={item.key} className={['results', 'principles'].includes(item.key) ? 'nav-item--wide' : undefined}>
                 <Link
                   className={active === item.key ? 'nav-link is-active' : 'nav-link'}
                   aria-current={active === item.key ? (isHome ? 'location' : 'true') : undefined}

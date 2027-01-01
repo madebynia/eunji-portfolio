@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { alsoBuilding, entryPath, portfolio, type PortfolioEntry } from '../content/portfolio';
+import { alsoBuilding, entryPath, portfolio, projectCases, type PortfolioEntry } from '../content/portfolio';
 
 type Level = 'h2' | 'h3' | 'h4';
 
@@ -14,9 +14,11 @@ export function EntryList({ entries, level = 'h3' }: { entries: PortfolioEntry[]
     <ul className="entry-list">
       {entries.map(entry => {
         const id = `entry-${entry.slug}`;
+        const brief = projectCases[entry.slug];
         return (
           <li key={entry.slug}>
-            <Link className={entry.screen ? 'entry has-thumb' : 'entry'} to={entryPath(entry)} aria-labelledby={id} aria-describedby={`${id}-summary`}>
+            <Link className={entry.screen?.lead ? 'entry has-shot' : entry.screen ? 'entry has-thumb' : 'entry'} to={entryPath(entry)} aria-labelledby={id} aria-describedby={`${id}-summary`}>
+              {entry.screen?.lead && <img className="entry-shot" src={entry.screen.src} alt="" width={entry.screen.width} height={entry.screen.height} loading="lazy" decoding="async" />}
               <div className="entry-body">
                 <p className="entry-label">{entry.label}</p>
                 <div className="entry-head">
@@ -25,9 +27,15 @@ export function EntryList({ entries, level = 'h3' }: { entries: PortfolioEntry[]
                 </div>
                 {entry.status && <span className="entry-status">{entry.status}</span>}
                 <p className="entry-summary" id={`${id}-summary`}>{entry.summary}</p>
-                <Chips items={entry.tags} />
+                {!brief && <Chips items={entry.tags} />}
               </div>
-              {entry.screen && <img className="entry-thumb" src={entry.screen.src} alt="" width={96} height={96} loading="lazy" decoding="async" />}
+              {entry.screen && !entry.screen.lead && <img className="entry-thumb" src={entry.screen.src} alt="" width={96} height={96} loading="lazy" decoding="async" />}
+              {brief && <dl className="entry-brief">
+                <div><dt>문제</dt><dd>{brief.problem}</dd></div>
+                <div><dt>역할</dt><dd>{brief.role}</dd></div>
+                <div><dt>해결</dt><dd>{brief.built}</dd></div>
+                <div><dt>데모</dt><dd>{brief.demo}</dd></div>
+              </dl>}
             </Link>
           </li>
         );
