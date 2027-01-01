@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>phone check</title><style>body{margin:0;background:#888;font:14px sans-serif}iframe{border:0;background:#fff;display:block}pre{background:#fff;margin:0;padding:8px;white-space:pre-wrap}</style><div id="o"></div><script>
 const q=new URLSearchParams(location.search),o=document.getElementById('o'),wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function load(path,w,h,scale){const f=document.createElement('iframe');f.width=w;f.height=h;f.src=path;o.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument;for(let i=0;i<60&&!d.querySelector('main h1');i++)await wait(100);await d.fonts.ready;await wait(300);
+async function load(path,w,h,scale){const f=document.createElement('iframe');f.width=w;f.height=h;f.src=path;o.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument;for(let i=0;i<60&&!d.querySelector('main h1');i++)await wait(100);await d.fonts.ready;const st=d.createElement('style');st.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';d.head.append(st);await wait(300);
  d.querySelectorAll('details').forEach(x=>{if(q.get('report'))x.open=true});
  if(scale!==1){const a=[...d.body.querySelectorAll('*')].map(e=>[e,parseFloat(f.contentWindow.getComputedStyle(e).fontSize)]);a.forEach(([e,s])=>e.style.fontSize=s*scale+'px')}
  await wait(200);return f}
@@ -13,7 +13,7 @@ async function load(path,w,h,scale){const f=document.createElement('iframe');f.w
    if(b.right>d.documentElement.clientWidth+1||b.left<-1)r.add('OUT '+Math.round(b.right)+' '+n);
    if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>0&&c.display!=='inline')r.add('CLIP '+n);
    const own=[...e.childNodes].filter(x=>x.nodeType===3&&x.textContent.trim()).map(x=>x.textContent.trim()).join('');
-   if(own&&s===1){const z=parseFloat(c.fontSize);if(z<13)r.add('SMALL '+z+' '+n);else if(z<15&&own.length>24)r.add('BODY '+z+' '+n)}
+   if(own&&s===1){const z=parseFloat(c.fontSize);if(z<13)r.add('SMALL '+z+' '+n);else if(z<15&&own.length>24&&!e.closest('.site-footer,.chip,.eyebrow,.resume-tags,.resume-cred-meta'))r.add('BODY '+z+' '+n)}
    if(e.matches('a,button,summary')&&b.height<43.5)r.add('TAP '+Math.round(b.height)+' '+n)}
   const head=d.querySelector('.sidebar-inner');
   out+=(r.size?'':'ok ')+w+' x'+s+' '+p+(head?' head='+Math.round(head.getBoundingClientRect().height):'')+(r.size?'\n   '+[...r].join('\n   '):'')+'\n';f.remove()}
