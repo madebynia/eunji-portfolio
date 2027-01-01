@@ -433,7 +433,10 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .sidebar-nav ul { justify-content: space-between; gap: 0; padding: 0 0 2px; }
   .nav-link { padding: 4px 8px; font-size: 14px; letter-spacing: 0; text-transform: none; }
   .nav-link.is-active { background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
-  .eyebrow, .entry-label, .period, .facts dt, .stats dt, .entry-status, .chip, .also-tags, .resume-tags, .resume-bullets, .resume-cred-meta, .project-screen figcaption, .site-footer, .demo-limits { font-size: 13px; }
+  .identity { min-height: 44px; }
+  .eyebrow, .entry-label, .stats dt, .entry-status, .also-tags, .site-footer { font-size: 13px; }
+  .chip, .resume-tags, .resume-cred-meta { font-size: 14px; }
+  .facts dt, .trial-flow li, .role-caption, .resume-bullets, .project-screen figcaption, .demo-limits, .related a { font-size: 15px; }
   .entry-label { letter-spacing: .02em; }
   .period { font-size: 14px; }
   .facts dd, .group-caption, .row-meta, .note, .principle-list p, .also-list li, .resume-items p, .resume-more, .contact-text, .dm-links dd, .button, .also-more > summary { font-size: 15px; }
