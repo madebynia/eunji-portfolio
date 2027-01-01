@@ -386,7 +386,7 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .privacy-preview > div:last-child { background: var(--accent-soft); }
 .privacy-label { margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--text-2); }
 .pii { padding: 1px 3px; border-radius: 4px; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.pii.is-masked { background: var(--accent); color: var(--on-accent); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pii.is-masked { white-space: nowrap; background: var(--accent); color: var(--on-accent); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .privacy-text { font-size: 17px; line-height: 1.8; }
 .privacy-caption { margin-top: 10px; font-size: 15px; color: var(--text-2); }
 @media (max-width: 640px) { .privacy-preview { grid-template-columns: minmax(0, 1fr); } .entry--lead .entry-summary { font-size: 16px; } .entry-demo { font-size: 15px; } }
