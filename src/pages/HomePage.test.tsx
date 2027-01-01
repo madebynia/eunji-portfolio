@@ -57,7 +57,7 @@ describe('HomePage', () => {
     const projects = screen.getByRole('region', { name: '직접 만든 프로젝트' });
     const nia = within(projects).getByRole('link', { name: /Nia World/ });
     expect(within(nia).getByText('사용하며 개선 중')).toBeInTheDocument();
-    expect(nia.querySelector('img.entry-shot')).toHaveAttribute('src', '/images/projects/nia-world.webp');
+    expect(nia.querySelector('img.entry-thumb')).toHaveAttribute('src', '/images/projects/nia-world.webp');
     const ddf = within(projects).getByRole('link', { name: /DDF Knowledge/ });
     expect(within(ddf).getByText('학습 색인')).toBeInTheDocument();
     expect(ddf.querySelector('img')).toBeNull();
@@ -74,7 +74,7 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 3, name: '불편에서 시작한 제품' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '이메일 보내기' })).toHaveAttribute('href', 'mailto:eunji921020@gmail.com');
     expect(screen.getByRole('button', { name: '주소 복사' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 4 }).length).toBe(4);
+    expect(screen.getAllByRole('heading', { level: 4 }).length).toBe(5);
   });
 });
 
@@ -134,15 +134,16 @@ describe('reviewer-first homepage', () => {
       .toEqual(['about', 'results', 'projects', 'ai-highlights', 'principles', 'career', 'contact']);
   });
 
-  it('describes every project in the same order of fields', () => {
+  it('puts Every Privacy Shield first as the one large project and keeps the rest small', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>);
     const projects = screen.getByRole('region', { name: '직접 만든 프로젝트' });
     const cards = [...projects.querySelectorAll('.entry')];
-    expect(cards.map(card => card.querySelector('h4')?.textContent)).toEqual(['DDF Knowledge', 'Nia World', 'AKA', '무카랭']);
-    for (const card of cards) {
-      expect([...card.querySelectorAll('dt')].map(term => term.textContent)).toEqual(['문제', '역할', '해결', '데모']);
-      expect(card.querySelector('.entry-status')).not.toBeNull();
-    }
+    expect(cards.map(card => card.querySelector('h4')?.textContent)).toEqual(['Every Privacy Shield', 'DDF Knowledge', 'Nia World', 'AKA', '무카랭']);
+    expect(projects.querySelectorAll('.entry--lead').length).toBe(1);
+    expect(cards[0]).toHaveClass('entry--lead');
+    expect([...cards[0].querySelectorAll('dt')].map(term => term.textContent)).toEqual(['문제', '역할', '해결', '데모']);
+    for (const card of cards) expect(card.querySelector('.entry-status')).not.toBeNull();
+    for (const card of cards.slice(1)) expect(card.querySelector('dt')).toBeNull();
     expect(projects).not.toHaveTextContent(/Nia Teams|DM Office/);
   });
 });

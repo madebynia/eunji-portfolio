@@ -3,7 +3,7 @@ import { automation, standardizationItems } from './work';
 export type PortfolioEntry = {
   slug: string;
   kind: 'work' | 'projects';
-  group?: 'study' | 'products';
+  group?: 'lead' | 'study' | 'products';
   number: string;
   title: string;
   label: string;
@@ -12,9 +12,11 @@ export type PortfolioEntry = {
   sections: { title: string; body: string }[];
   note: string;
   status?: string;
-  screen?: { src: string; width: number; height: number; alt: string; caption: string; lead?: boolean };
+  screen?: { src: string; width: number; height: number; alt: string; caption: string };
   // 임상시험 전주기 흐름과 EDC 목록을 상세 페이지에 보여준다
   clinicalExperience?: boolean;
+  // 상세 페이지에서 직접 눌러 볼 수 있는 데모
+  demo?: 'study' | 'privacy';
   // DM 업무와 이어지는 점
   dmLinks?: { title: string; items: { task: string; body: string }[] };
   // 같이 보면 좋은 페이지 (slug)
@@ -43,6 +45,30 @@ export const portfolio: PortfolioEntry[] = [
     related: ['clinical-data'],
   },
   {
+    slug: 'every-privacy-shield', kind: 'projects', group: 'lead', number: '01',
+    status: '개발 중',
+    title: 'Every Privacy Shield', label: 'PRIVACY / LOCAL TOOL',
+    summary: 'AI에 문서를 맡기기 전에 개인정보를 이름표로 바꾸고, 답을 받은 뒤 내 컴퓨터에서 되돌리는 도구입니다.',
+    tags: ['가명화 · 복원', '로컬 처리', 'Python · Rust'],
+    demo: 'privacy',
+    sections: [
+      { title: '가리기', body: '문서를 내 컴퓨터에서 읽어 이름, 전화번호, 대상자번호 같은 값을 이름표로 바꿉니다. 형식이 있는 값은 규칙으로 찾고, 이름은 공개된 한국어 모델도 함께 씁니다.' },
+      { title: '사람이 확인하기', body: '가린 글은 사람이 먼저 읽고 빠진 값이 없는지 확인합니다. 도구가 처음에 놓친 값은 다시 검사해도 놓칠 수 있어서, 사람의 확인을 꼭 거치도록 했습니다.' },
+      { title: '되돌리기', body: '이름표와 원래 값의 짝은 암호화해 내 컴퓨터에 둡니다. 모르는 이름표가 섞이거나 비밀번호가 틀리면 복원을 멈춥니다.' },
+      { title: '시험 결과는 낮은 숫자까지', body: '목표는 개인정보의 95%를 찾아내는 것입니다. 따로 만든 가상 문서 80개(정답 140개)에서는 기본 설정 54.3%, 연구별 번호 형식을 알려 준 설정 60.0%였습니다(2027년 1월 1일). 무엇을 놓쳤는지 나눠서 고치고 있습니다.' },
+    ],
+    dmLinks: {
+      title: 'DM 업무와 통하는 점',
+      items: [
+        { task: '식별정보', body: '자료를 밖으로 보내기 전에 대상자를 알아볼 수 있는 값부터 확인' },
+        { task: '독립 QC', body: '만든 쪽이 아닌 다른 쪽이 만든 가상 자료로 시험' },
+        { task: '변경 관리', body: '원문이나 규칙이 바뀌면 다시 가리고 다시 확인' },
+      ],
+    },
+    note: '개발 중인 개인 프로젝트이며 공개 배포하지 않았습니다. 지어낸 자료로만 시험하고, 모든 개인정보를 찾아낸다고 보장하지 않습니다.',
+    related: ['ddf-knowledge', 'clinical-data'],
+  },
+  {
     slug: 'ddf-knowledge', kind: 'projects', group: 'study', number: '01',
     status: '학습 색인',
     title: 'DDF Knowledge', label: 'STANDARDS / LEARNING',
@@ -51,9 +77,11 @@ export const portfolio: PortfolioEntry[] = [
     sections: [
       { title: '공부하면서 만든 지도', body: 'CDISC가 공개한 레포를 표준, 적합성 규칙, 데이터 교환, 분석, 교육 자료처럼 용도별로 나눴습니다. 복사하지 않고 용도, 라이선스, 확인한 커밋만 목록으로 관리하다가 필요할 때 내려받습니다.' },
       { title: '바뀐 것 알아채기', body: '원본이 업데이트됐는지 한 번에 확인하고, 확인한 시점을 기록하는 Python 스크립트를 만들었습니다.' },
+      { title: '계획서에서 쿼리까지 이어 보기', body: '지어낸 연구 하나를 계획서 요약, USDM v4.0 형식의 JSON, 방문별 폼, edit check로 이었습니다. 허용 기간을 코드가 아니라 연구 정의에서 읽기 때문에, 계획서가 바뀌면 쿼리도 따라 바뀝니다.' },
       { title: '버전의 관계까지 정리', body: 'USDM 버전과 ICH M11의 관계, 자주 나오는 용어를 노트로 정리했습니다. 보관하는 파일에는 원본 주소, 체크섬, 받은 날짜를 함께 남깁니다.' },
     ],
     note: '개인 학습용 색인이라 레포는 비공개로 둡니다.',
+    demo: 'study',
     related: ['clinical-data'],
   },
   {
@@ -77,7 +105,7 @@ export const portfolio: PortfolioEntry[] = [
       ],
     },
     note: '개인 프로젝트이며 공개 배포한 앱은 아닙니다. Android 앱과 Windows 앱을 직접 쓰면서 고치고 있습니다.',
-    screen: { src: '/images/projects/nia-world.webp', width: 1800, height: 1260, alt: 'Nia World Android 앱의 업무방, 홈, 회의실 화면을 예시 데이터로 그린 모습', caption: '예시 데이터로 다시 그린 화면. 업무방, 홈, 회의실.', lead: true },
+    screen: { src: '/images/projects/nia-world.webp', width: 1800, height: 1260, alt: 'Nia World Android 앱의 업무방, 홈, 회의실 화면을 예시 데이터로 그린 모습', caption: '예시 데이터로 다시 그린 화면. 업무방, 홈, 회의실.' },
     related: ['automation'],
   },
   {
@@ -130,31 +158,38 @@ export const entryPath = (entry: PortfolioEntry) => `/${entry.kind}/${entry.slug
 export type ProjectCase = { problem: string; role: string; built: string; demo: string; verified: string };
 
 export const projectCases: Record<string, ProjectCase> = {
+  'every-privacy-shield': {
+    problem: 'AI에 문서를 맡기려면 이름이나 번호 같은 개인정보부터 가려야 합니다.',
+    role: '기획과 품질 기준 설정, AI 개발 도구와 함께 제작',
+    built: '내 컴퓨터에서 개인정보를 이름표로 바꾸고, AI의 답을 받은 뒤 다시 되돌립니다.',
+    demo: '지어낸 문장으로 눌러 보기',
+    verified: '지어낸 문서로 시험하며 고치는 중입니다. 찾아내는 비율이 아직 목표에 못 미쳐 실제 자료에는 쓰지 않습니다.',
+  },
   'ddf-knowledge': {
-    problem: '관련 표준과 도구를 다시 찾을 때 원본과 버전을 구별하기 어려웠습니다.',
-    role: '자료 선정과 분류, 변경 확인 스크립트 제작',
-    built: '출처, 라이선스, 확인한 커밋을 기록하는 색인과 변경 확인 스크립트를 만들었습니다.',
-    demo: '개인 학습용 레포라 공개 화면이 없습니다.',
+    problem: '표준과 도구를 다시 찾을 때 원본과 버전이 헷갈렸습니다.',
+    role: '자료 분류, 스크립트와 예제 제작',
+    built: '출처와 버전을 색인에 기록하고, 가상 연구로 계획서에서 쿼리까지 이었습니다.',
+    demo: '가상 연구로 직접 눌러 보기',
     verified: '개인 학습 자료입니다. 회사 적용이나 공식 표준 적합성 검증을 의미하지 않습니다.',
   },
   'nia-world': {
-    problem: '여러 AI 앱에 같은 내용을 설명하고, 서로 다른 답을 다시 모아 비교해야 했습니다.',
-    role: '기획과 제작, 직접 쓰면서 고칠 점 확인',
-    built: '일을 맡기는 대화, 의견을 모으는 업무방, 진행 상황을 보는 홈과 회의실을 휴대폰 앱 하나로 만들었습니다.',
+    problem: '여러 AI의 답을 하나씩 옮겨 가며 비교해야 했습니다.',
+    role: '기획과 제작',
+    built: '일을 맡기고 의견을 모으고 진행 상황을 보는 일을 앱 하나로 합쳤습니다.',
     demo: '예시 데이터로 다시 그린 화면',
     verified: '본인 휴대폰과 PC에서 쓰면서 확인합니다. 공개 화면에는 예시 데이터만 사용합니다.',
   },
   aka: {
-    problem: '캘린더와 메모에 흩어진 기록을 맥락별로 다시 보기 어려웠습니다.',
+    problem: '캘린더와 메모에 흩어진 기록을 다시 찾기 어려웠습니다.',
     role: '기획과 제작',
-    built: '기기 내 AI와 한국어 규칙으로 생활 기록을 주제별 트리로 정리하도록 만들었습니다.',
+    built: '기기 안의 AI와 한국어 규칙이 기록을 주제별로 묶습니다.',
     demo: '실기기 화면 (예시 데이터)',
     verified: 'Android 위젯과 일정 기능을 개발 중입니다. 공개 배포는 하지 않았습니다.',
   },
   mukalang: {
-    problem: '매일 공부할 내용이 너무 많으면 짧게라도 연습하기 어려웠습니다.',
+    problem: '공부할 양이 많으면 매일 이어 가기 어려웠습니다.',
     role: '기획과 제작',
-    built: '영어는 단계별 핵심 표현, 일본어는 가나부터 문장까지 이어지는 하루 10분 학습 흐름을 한 앱에 만들고 있습니다.',
+    built: '영어와 일본어를 하루 10분씩 연습하는 흐름을 만들고 있습니다.',
     demo: '실기기 화면',
     verified: '제작 중인 개인 앱입니다. 학습 효과를 검증했다는 의미는 아닙니다.',
   },

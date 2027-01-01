@@ -12,7 +12,7 @@ export function AIHighlights({ variant = 'home' }: Props) {
           <div>
             <h3 className="row-title">엄마보다 먼저 온 달</h3>
             <p className="row-meta">Meta와 함께하는 AI 페스티벌 · 그림책</p>
-            <p className="row-body"><span className="chip">장려상</span>{' '}<a href="https://sites.google.com/cdledu.org/metaaifesta/수상작-보기">공식 수상작 보기</a></p>
+            <p className="row-body"><span className="chip">장려상</span>{' '}<a className="text-link" href="https://sites.google.com/cdledu.org/metaaifesta/수상작-보기">공식 수상작 보기</a></p>
           </div>
         </li>
         <li>

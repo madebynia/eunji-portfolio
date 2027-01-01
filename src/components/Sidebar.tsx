@@ -73,7 +73,7 @@ export function Sidebar() {
           <img className="avatar" src="/images/eunji-avatar-720.webp" alt="" width="64" height="64" />
           <span>
             <span className="identity-name">{profile.name}</span>
-            <span className="identity-role">{profile.role.split(' · ').map((part, i) => <span className="role-part" key={part}>{i > 0 && <span className="sr-only">, </span>}{part}</span>)}</span>
+            <span className="identity-role">{profile.role.split(' · ').map((part, i) => <span className={i > 0 ? 'role-part role-part--more' : 'role-part'} key={part}>{i > 0 && <span className="sr-only">, </span>}{part}</span>)}</span>
           </span>
         </Link>
         <p className="sidebar-lead">{profile.sidebarLead}</p>
@@ -94,7 +94,7 @@ export function Sidebar() {
         </nav>
         <ul className="sidebar-links">
           <li><Link to="/resume">이력서</Link></li>
-          <li><a href={`mailto:${profile.email}`}>Email</a></li>
+          <li className="sidebar-email"><a href={`mailto:${profile.email}`}>Email</a></li>
         </ul>
       </div>
     </header>

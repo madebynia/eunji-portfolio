@@ -28,7 +28,7 @@ describe('portfolio routes', () => {
   });
 
 
-  it.each(['nia-world','aka','mukalang','ddf-knowledge'])('shows the problem, contribution, and validation scope for %s', slug => {
+  it.each(['every-privacy-shield','nia-world','aka','mukalang','ddf-knowledge'])('shows the problem, contribution, and validation scope for %s', slug => {
     renderRoute('/projects/' + slug);
     const card = screen.getByRole('region', { name: '프로젝트 한눈에 보기' });
     for (const label of ['문제', '역할', '해결', '데모', '진행 상태']) {
@@ -67,7 +67,7 @@ describe('portfolio routes', () => {
     expect(more).toHaveAttribute('open');
     window.dispatchEvent(new Event('afterprint'));
     expect(more).not.toHaveAttribute('open');
-    expect(screen.getAllByRole('heading', { level: 3 }).length).toBe(4);
+    expect(screen.getAllByRole('heading', { level: 3 }).length).toBe(5);
     expect(screen.getByText('Sticky Memo').closest('ul')?.children.length).toBe(3);
     expect(screen.queryByText('Momo Files')).not.toBeInTheDocument();
   });
@@ -244,10 +244,57 @@ describe('full trial cycle and EDC experience', () => {
   });
 });
 
+describe('Every Privacy Shield', () => {
+  it('says it is in development and makes no promise about finding everything', () => {
+    renderRoute('/projects/every-privacy-shield');
+    const main = screen.getByRole('main');
+    expect(within(main).getByText('개발 중')).toBeVisible();
+    expect(main).toHaveTextContent('실제 자료에는 쓰지 않습니다');
+    expect(main).toHaveTextContent('모든 개인정보를 찾아낸다고 보장하지 않습니다');
+    // 결과를 적을 때는 목표와 낮은 숫자를 같이 적는다.
+    for (const number of ['95%', '54.3%', '60.0%']) expect(main).toHaveTextContent(number);
+    expect(main).not.toHaveTextContent(/완벽|100%|Nia Teams|Every privacy/);
+  });
+
+  it('walks through an invented sentence from source to masked text to restored answer', () => {
+    renderRoute('/projects/every-privacy-shield');
+    const demo = screen.getByRole('region', { name: '데모: 가리고, 맡기고, 되돌리기' });
+    expect(within(demo).getByText(/지어낸 문장으로 만든 예시/)).toBeVisible();
+    expect(within(demo).getByRole('status')).toHaveTextContent('홍길동');
+    fireEvent.click(within(demo).getByRole('button', { name: 'AI가 보는 글' }));
+    expect(within(demo).getByRole('status')).toHaveTextContent('[이름 1]');
+    expect(within(demo).getByRole('status')).not.toHaveTextContent(/홍길동|010|S01/);
+    fireEvent.click(within(demo).getByRole('button', { name: '되돌린 답' }));
+    expect(within(demo).getByRole('status')).toHaveTextContent('홍길동 님은');
+  });
+});
+
+describe('invented study demo on DDF Knowledge', () => {
+  it('says the study is invented and lists every query the example found', async () => {
+    const { ddfQueries } = await import('../content/ddfDemo');
+    renderRoute('/projects/ddf-knowledge');
+    const demo = screen.getByRole('region', { name: '데모: 가상 연구 DEMO-101' });
+    expect(within(demo).getByText(/모두 지어낸 예시입니다/)).toBeVisible();
+    expect(within(demo).getByText(/CDISC CORE 엔진으로는 검증하지 않았고/)).toBeVisible();
+    expect(ddfQueries).toHaveLength(18);
+    expect(new Set(ddfQueries.map(item => item.check)).size).toBe(18);
+  });
+
+  it('drops the visit query when the planned window is one day wider', () => {
+    renderRoute('/projects/ddf-knowledge');
+    const demo = screen.getByRole('region', { name: '데모: 가상 연구 DEMO-101' });
+    expect(within(demo).getByRole('status')).toHaveTextContent('쿼리 발생');
+    expect(within(demo).getByText('2026-04-26부터 2026-05-02까지')).toBeInTheDocument();
+    fireEvent.click(within(demo).getByRole('button', { name: '앞뒤 4일' }));
+    expect(within(demo).getByRole('status')).toHaveTextContent('쿼리 없음');
+    expect(within(demo).getByText('2026-04-25부터 2026-05-03까지')).toBeInTheDocument();
+  });
+});
+
 describe('unreleased work tools stay off the site', () => {
   const unreleased = /DM Tool|DM Skills|dm-tool|dm-skills/;
 
-  it.each(['/', '/work', '/work/clinical-data', '/work/automation', '/projects', '/projects/ddf-knowledge', '/projects/nia-world', '/projects/aka', '/projects/mukalang', '/story', '/resume', '/resume/en'])('does not mention them on %s', path => {
+  it.each(['/', '/work', '/work/clinical-data', '/work/automation', '/projects', '/projects/every-privacy-shield', '/projects/ddf-knowledge', '/projects/nia-world', '/projects/aka', '/projects/mukalang', '/story', '/resume', '/resume/en'])('does not mention them on %s', path => {
     renderRoute(path);
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(document.body.innerHTML).not.toMatch(unreleased);

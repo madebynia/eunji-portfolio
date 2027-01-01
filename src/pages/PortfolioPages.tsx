@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ClinicalExperience } from '../components/ClinicalExperience';
 import { Chips, EntryList, ProjectGroups } from '../components/EntryList';
+import { PrivacyDemo } from '../components/PrivacyDemo';
+import { StudyDemo } from '../components/StudyDemo';
 import { entryPath, findEntry, portfolio, projectCases } from '../content/portfolio';
 
 export function PortfolioIndex({ kind }: { kind: 'work' | 'projects' }) {
@@ -56,6 +58,8 @@ export function PortfolioDetail({ kind }: { kind: 'work' | 'projects' }) {
           <div><dt>진행 상태</dt><dd>{entry.status && <strong className="case-status">{entry.status}</strong>}{projectCase.verified}</dd></div>
         </dl>
       </section>}
+      {entry.demo === 'privacy' && <PrivacyDemo />}
+      {entry.demo === 'study' && <StudyDemo />}
       {entry.clinicalExperience && <ClinicalExperience className="detail-block" idPrefix="work" />}
       {entry.dmLinks && <section className="detail-block" aria-labelledby="dm-heading">
         <h2 id="dm-heading">{entry.dmLinks.title}</h2>

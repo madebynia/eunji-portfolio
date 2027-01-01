@@ -65,7 +65,7 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .facts dt { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--text-3); }
 .facts dd { margin-top: 2px; font-size: 14px; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.button { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: border-color .15s ease, color .15s ease, background-color .15s ease; }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); transition: border-color .15s ease, color .15s ease, background-color .15s ease; }
 .button:hover { border-color: var(--accent); color: var(--accent); }
 .button-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
@@ -95,7 +95,7 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .group-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 .group-caption { margin: 2px 0 14px; font-size: 14px; color: var(--text-3); }
 .also-more { margin-top: 14px; }
-.also-more > summary { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; list-style: none; transition: border-color .15s ease, color .15s ease; }
+.also-more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; list-style: none; transition: border-color .15s ease, color .15s ease; }
 .also-more > summary::-webkit-details-marker { display: none; }
 .also-more > summary::after { content: "▾"; content: "▾" / ""; color: var(--accent); transition: transform .15s ease; }
 .also-more[open] > summary::after { transform: rotate(180deg); }
@@ -286,10 +286,12 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .resume-toolbar .button { flex: none; white-space: nowrap; }
 .resume-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 
-/* 폰 상단 메뉴: 핵심 항목만, 넘치면 오른쪽이 흐려져 밀 수 있다는 걸 보여준다 */
+/* 좁은 화면의 상단 메뉴: 핵심 항목만. 자리가 모자라면 잘리지 않고 다음 줄로 넘긴다 */
 @media (max-width: 960px) {
   .nav-item--wide { display: none; }
-  .sidebar-nav { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+  .sidebar-nav { overflow: visible; }
+  .sidebar-nav ul { flex-wrap: wrap; width: auto; }
+  .nav-link { min-height: 44px; }
 }
 
 /* 프로젝트 상세의 실제 화면 캡처 */
@@ -372,9 +374,22 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .entry-brief div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 12px; }
 .entry-brief dt { font-weight: 700; color: var(--accent-hover); }
 .entry-brief dd { color: var(--text-2); }
-.entry > .entry-brief { padding-top: 14px; border-top: 1px solid var(--line); }
-.entry.has-thumb > .entry-brief { grid-column: 1 / -1; }
-.entry-shot { width: 100%; height: auto; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); }
+
+/* 프로젝트 카드: 대표 하나는 크게, 나머지는 작게 */
+.entry--lead { padding: clamp(20px, 4vw, 30px); border: 2px solid var(--accent-line); }
+.page .entry--lead .entry-title { font-size: clamp(23px, 3.4vw, 30px); }
+.entry--lead .entry-summary { font-size: 17px; color: var(--text); }
+.entry-demo { font-size: 14px; color: var(--text-2); }
+.entry-demo strong { margin-right: 6px; color: var(--accent-hover); }
+.privacy-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 20px; font-size: 15px; line-height: 1.75; }
+.privacy-preview > div { padding: 14px 16px; border-radius: 8px; background: var(--surface); }
+.privacy-preview > div:last-child { background: var(--accent-soft); }
+.privacy-label { margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.pii { padding: 1px 3px; border-radius: 4px; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.pii.is-masked { background: var(--accent); color: var(--on-accent); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.privacy-text { font-size: 17px; line-height: 1.8; }
+.privacy-caption { margin-top: 10px; font-size: 15px; color: var(--text-2); }
+@media (max-width: 640px) { .privacy-preview { grid-template-columns: minmax(0, 1fr); } .entry--lead .entry-summary { font-size: 16px; } .entry-demo { font-size: 15px; } }
 .case-status { display: block; color: var(--accent); }
 
 /* 홈 성과: 숫자를 먼저, 근거를 바로 아래에 */
@@ -389,3 +404,51 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
   .result-figure { grid-row: auto; font-size: 24px; }
 }
 @media print { .result-list > li { break-inside: avoid; } }
+
+/* DDF Knowledge 데모 */
+.demo-disclaimer { padding: 12px 16px; border: 1px solid var(--accent-line); border-radius: var(--radius); background: var(--accent-wash); font-size: 15px; font-weight: 600; }
+.demo-stats { margin-top: 16px; }
+.demo-steps { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 20px 0; font-size: 15px; font-weight: 600; }
+.demo-steps li:not(:last-child)::after { content: "→"; margin: 0 8px; color: var(--text-3); }
+.demo-try { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); }
+.demo-try > .demo-options:first-child { margin-top: 0; }
+.demo-try h3 { font-size: 17px; line-height: 1.45; }
+.demo-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.demo-options .button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.demo-verdict { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--line-strong); background: var(--surface); font-size: 15px; }
+.demo-verdict.is-query { border-left-color: var(--accent); background: var(--accent-soft); }
+.demo-queries ul { margin-top: 12px; border-top: 1px solid var(--line); }
+.demo-queries li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.demo-queries li span { display: block; font-size: 13px; font-weight: 700; color: var(--accent-hover); }
+.demo-limits { margin-top: 14px; font-size: 14px; color: var(--text-3); }
+
+/* 폰: 첫 줄은 이름과 짧은 직함만. 본문은 15px 이상, 누르는 곳은 44px 이상 */
+@media (max-width: 640px) {
+  .sidebar-inner { padding: 8px 16px 0; gap: 2px 12px; }
+  .identity-name { font-size: 18px; }
+  .identity-role { font-size: 13px; }
+  .role-part--more, .sidebar-email { display: none; }
+  .sidebar-links a { min-height: 44px; height: auto; padding: 4px 16px; font-size: 14px; white-space: nowrap; }
+  .sidebar-nav { margin: 0 -8px; }
+  .sidebar-nav ul { justify-content: space-between; gap: 0; padding: 0 0 2px; }
+  .nav-link { padding: 4px 8px; font-size: 14px; letter-spacing: 0; text-transform: none; }
+  .nav-link.is-active { background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .eyebrow, .entry-label, .period, .facts dt, .stats dt, .entry-status, .chip, .also-tags, .resume-tags, .resume-bullets, .resume-cred-meta, .project-screen figcaption, .site-footer, .demo-limits { font-size: 13px; }
+  .entry-label { letter-spacing: .02em; }
+  .period { font-size: 14px; }
+  .facts dd, .group-caption, .row-meta, .note, .principle-list p, .also-list li, .resume-items p, .resume-more, .contact-text, .dm-links dd, .button, .also-more > summary { font-size: 15px; }
+  .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 12px; font-size: 15px; }
+  .screen-zoom, .row-body .text-link, .resume-email, .resume-items h3 a, .resume-more a, .result-list h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+  .screen-zoom { padding: 0 8px; }
+  .row-body .text-link { border-bottom: 0; text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 4px; }
+  .result-list h3 { margin-bottom: 0; }
+  .resume-toolbar { flex-wrap: wrap; gap: 4px 12px; }
+  .resume-toolbar .back-link { margin: 0; }
+  .demo-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .demo-stats div { padding: 12px 10px; }
+  .demo-stats dd { font-size: 18px; }
+  .entry-brief { gap: 6px; }
+  .entry-brief div { grid-template-columns: max-content minmax(0, 1fr); gap: 10px; }
+  .entry-brief dt { min-width: 2.2em; }
+  #ai-highlights, #kakao-bot-project { scroll-margin-top: 110px; }
+}
