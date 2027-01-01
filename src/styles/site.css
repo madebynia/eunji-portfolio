@@ -410,6 +410,7 @@ button.button { background: var(--bg); font-family: inherit; cursor: pointer; }
 .demo-stats { margin-top: 16px; }
 .demo-steps { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 20px 0; font-size: 15px; font-weight: 600; }
 .demo-steps li:not(:last-child)::after { content: "→"; margin: 0 8px; color: var(--text-3); }
+.demo-disclaimer + .demo-try { margin-top: 12px; }
 .demo-try { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); }
 .demo-try > .demo-options:first-child { margin-top: 0; }
 .demo-try h3 { font-size: 17px; line-height: 1.45; }
